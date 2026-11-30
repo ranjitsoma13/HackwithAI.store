@@ -3,7 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>HackWithAI — AI Tools for Engineers</title>
+  <title>HackWithAI — AI Prompt Packs & Debugging Guides for Embedded Engineers</title>
+  <meta name="description" content="AI prompt packs, debugging guides and a weekly Predict-the-Bug challenge for embedded systems and Linux kernel engineers. PCIe, DMA, GPIO, kernel debugging — from 15 years in the trenches." />
+  <link rel="canonical" href="https://hackwithai.store/" />
+  <meta name="theme-color" content="#0D1117" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HackWithAI" />
+  <meta property="og:url" content="https://hackwithai.store/" />
+  <meta property="og:title" content="HackWithAI — AI tools for engineers who ship real things" />
+  <meta property="og:description" content="Prompt packs, debugging guides and a weekly embedded-systems bug challenge. PCIe, DMA, GPIO and Linux kernel debugging with AI." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="HackWithAI — AI tools for embedded engineers" />
+  <meta name="twitter:description" content="Prompt packs, debugging guides and a weekly Predict-the-Bug challenge for embedded and Linux engineers." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D1117'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%2300D4FF'%3E%3E_%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -194,6 +206,7 @@
       background: transparent; border: 1px solid var(--border);
       color: var(--text); padding: 0.35rem 0.85rem;
       cursor: pointer; transition: all 0.2s;
+      text-decoration: none; display: inline-block;
     }
     .pack-btn:hover { border-color: var(--cyan); color: var(--cyan); }
     .pack-badge {
@@ -295,6 +308,10 @@
     .predict-opt.wrong { border-color: var(--red); background: rgba(248,81,73,0.1); color: var(--red); }
     .predict-result { display: none; font-size: 0.82rem; color: var(--muted); padding: 1rem; border: 1px solid var(--border); background: var(--bg); margin-bottom: 1.5rem; }
     .predict-result.show { display: block; }
+    .predict-leaderboard a { color: var(--cyan); }
+    .waitlist-msg { margin-top: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; min-height: 1.2em; }
+    .waitlist-msg.ok { color: var(--green); }
+    .waitlist-msg.err { color: var(--red); }
     .predict-leaderboard { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted); }
 
     /* WAITLIST */
@@ -403,11 +420,11 @@
   </div>
   <div class="hero-stats">
     <div>
-      <span class="stat-num">12+</span>
+      <span class="stat-num">8</span>
       <span class="stat-label">Prompt packs</span>
     </div>
     <div>
-      <span class="stat-num">200+</span>
+      <span class="stat-num">185</span>
       <span class="stat-label">Curated prompts</span>
     </div>
     <div>
@@ -436,7 +453,7 @@
             <span class="pack-price">$19</span>
             <span class="pack-count">30 prompts</span>
           </div>
-          <button class="pack-btn">Get pack →</button>
+          <a class="pack-btn" href="#waitlist" data-buy="pcie-dma">Get pack →</a>
         </div>
       </div>
 
@@ -449,7 +466,7 @@
             <span class="pack-price">$15</span>
             <span class="pack-count">25 prompts</span>
           </div>
-          <button class="pack-btn">Get pack →</button>
+          <a class="pack-btn" href="#waitlist" data-buy="gpio-irq">Get pack →</a>
         </div>
       </div>
 
@@ -462,7 +479,7 @@
             <span class="pack-price">$17</span>
             <span class="pack-count">28 prompts</span>
           </div>
-          <button class="pack-btn">Get pack →</button>
+          <a class="pack-btn" href="#waitlist" data-buy="linux-kernel">Get pack →</a>
         </div>
       </div>
 
@@ -475,7 +492,7 @@
             <span class="pack-price">$9</span>
             <span class="pack-count">20 prompts</span>
           </div>
-          <button class="pack-btn">Get pack →</button>
+          <a class="pack-btn" href="#waitlist" data-buy="linux-setup">Get pack →</a>
         </div>
       </div>
 
@@ -488,7 +505,7 @@
             <span class="pack-price">$15</span>
             <span class="pack-count">22 prompts</span>
           </div>
-          <button class="pack-btn">Get pack →</button>
+          <a class="pack-btn" href="#waitlist" data-buy="c-code-review">Get pack →</a>
         </div>
       </div>
 
@@ -501,7 +518,7 @@
             <span class="pack-price">$9</span>
             <span class="pack-count">20 prompts</span>
           </div>
-          <button class="pack-btn">Get pack →</button>
+          <a class="pack-btn" href="#waitlist" data-buy="tech-writing">Get pack →</a>
         </div>
       </div>
 
@@ -514,7 +531,7 @@
             <span class="pack-price">$5</span>
             <span class="pack-count">15 prompts</span>
           </div>
-          <button class="pack-btn">Get pack →</button>
+          <a class="pack-btn" href="#waitlist" data-buy="ai-chef">Get pack →</a>
         </div>
       </div>
 
@@ -527,7 +544,7 @@
             <span class="pack-price">$12</span>
             <span class="pack-count">25 prompts</span>
           </div>
-          <button class="pack-btn">Get pack →</button>
+          <a class="pack-btn" href="#waitlist" data-buy="prompt-eng">Get pack →</a>
         </div>
       </div>
 
@@ -574,7 +591,7 @@
     <div class="predict-result" id="predict-result"></div>
 
     <div class="predict-leaderboard">
-      // this week: 47 engineers attempted · 31 correct (66%) · top streak: 8 weeks
+      // new puzzle every week · <a href="#waitlist">get it in your inbox →</a>
     </div>
   </div>
 </section>
@@ -593,7 +610,7 @@
         <p class="service-name">PCIe / DMA Debug Session</p>
         <p class="service-desc">1-hour live debugging session for PCIe link issues, DMA transfer failures, BAR mapping, or IOMMU problems. Screen share, root cause analysis, fix plan.</p>
         <span class="service-price">$150 / session</span>
-        <a href="#waitlist" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Book session →</a>
+        <a href="#waitlist" data-book="pcie-session" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Book session →</a>
       </div>
 
       <div class="service-card">
@@ -601,7 +618,7 @@
         <p class="service-name">Linux Environment Setup</p>
         <p class="service-desc">Full dev environment setup for embedded Linux — cross-compilation, Yocto, Buildroot, kernel config, and toolchain. Delivered in 48hrs.</p>
         <span class="service-price">$200 flat</span>
-        <a href="#waitlist" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Book service →</a>
+        <a href="#waitlist" data-book="linux-setup" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Book service →</a>
       </div>
 
       <div class="service-card">
@@ -609,7 +626,7 @@
         <p class="service-name">Code Review: Embedded C/C++</p>
         <p class="service-desc">Async review of up to 1000 lines of embedded C/C++. Memory safety, timing, interrupt handling, and AI-assisted refactor suggestions. 48hr turnaround.</p>
         <span class="service-price">$99 / review</span>
-        <a href="#waitlist" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Submit code →</a>
+        <a href="#waitlist" data-book="code-review" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Submit code →</a>
       </div>
 
       <div class="service-card">
@@ -617,7 +634,7 @@
         <p class="service-name">Landing Page Build</p>
         <p class="service-desc">A production-ready landing page like this one — custom design, hosted on GitHub Pages, with a lessons/blog JSON system. Live in 48hrs.</p>
         <span class="service-price">$149 flat</span>
-        <a href="#waitlist" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Get a page →</a>
+        <a href="#waitlist" data-book="landing-page" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Get a page →</a>
       </div>
 
       <div class="service-card">
@@ -625,7 +642,7 @@
         <p class="service-name">AI Workflow Consulting</p>
         <p class="service-desc">1-hour session on integrating AI tools into your engineering workflow — code review, documentation, debugging, and prompt engineering for your stack.</p>
         <span class="service-price">$120 / session</span>
-        <a href="#waitlist" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Book session →</a>
+        <a href="#waitlist" data-book="ai-consult" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Book session →</a>
       </div>
 
       <div class="service-card">
@@ -633,7 +650,7 @@
         <p class="service-name">Technical Resume Review</p>
         <p class="service-desc">Resume review for embedded/systems engineers targeting FAANG and top hardware companies. AI-assisted rewrite, ATS optimisation, and cover letter.</p>
         <span class="service-price">$79 flat</span>
-        <a href="#waitlist" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Submit resume →</a>
+        <a href="#waitlist" data-book="resume" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Submit resume →</a>
       </div>
 
     </div>
@@ -709,10 +726,12 @@
   <div class="waitlist-inner">
     <h2 class="waitlist-title">Get early access to<br>the <span class="cyan">PCIe cheat sheet</span></h2>
     <p class="waitlist-sub">The most complete AI-assisted PCIe debugging reference for Linux engineers. Launching soon — join the waitlist for 40% off.</p>
-    <div class="waitlist-form">
-      <input class="waitlist-input" type="email" placeholder="your@email.com" />
-      <button class="waitlist-btn">Join →</button>
-    </div>
+    <form class="waitlist-form" id="waitlist-form" method="post" novalidate>
+      <label for="waitlist-email" style="position:absolute;left:-9999px">Email address</label>
+      <input class="waitlist-input" id="waitlist-email" name="email" type="email" autocomplete="email" placeholder="your@email.com" required />
+      <button class="waitlist-btn" type="submit">Join →</button>
+    </form>
+    <p class="waitlist-msg" id="waitlist-msg" role="status" aria-live="polite"></p>
     <div class="waitlist-items">
       <span class="waitlist-item">✓ PCIe Debug Cheat Sheet</span>
       <span class="waitlist-item">✓ DMA Transfer Guide</span>
@@ -726,6 +745,98 @@
   <span class="footer-logo">hack<span>with</span>ai.store</span>
   <span class="footer-note">// built by an engineer · Bay Area · 2026</span>
 </footer>
+
+<script>
+  /* ================================================================
+     SITE CONFIG — the only place you need to edit.
+     Paste a URL in, commit, push. Anything left '' falls back to the
+     waitlist ("Notify me"), so the page never has a dead button.
+     ================================================================ */
+  const CONFIG = {
+    // Email list. Buttondown: 'https://buttondown.com/api/emails/embed-subscribe/YOUR_USERNAME'
+    // Kit/ConvertKit: 'https://app.kit.com/forms/FORM_ID/subscriptions'
+    waitlistAction: '',
+
+    // Analytics (free). GoatCounter: 'yourcode' → https://yourcode.goatcounter.com
+    goatcounter: '',
+
+    // Checkout links (Gumroad / Lemon Squeezy product URLs)
+    buy: {
+      'pcie-dma':      '',
+      'gpio-irq':      '',
+      'linux-kernel':  '',
+      'linux-setup':   '',
+      'c-code-review': '',
+      'tech-writing':  '',
+      'ai-chef':       '',
+      'prompt-eng':    '',
+    },
+
+    // Booking links (Cal.com / Calendly event URLs, or a Tally/Google form)
+    book: {
+      'pcie-session': '',
+      'linux-setup':  '',
+      'code-review':  '',
+      'landing-page': '',
+      'ai-consult':   '',
+      'resume':       '',
+    },
+  };
+
+  // Wire buy/book buttons: real link if configured, otherwise honest "Notify me".
+  document.querySelectorAll('[data-buy],[data-book]').forEach(a => {
+    const url = a.dataset.buy ? CONFIG.buy[a.dataset.buy] : CONFIG.book[a.dataset.book];
+    if (url) {
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+    } else {
+      a.href = '#waitlist';
+      a.textContent = a.dataset.buy ? 'Notify me →' : 'Request →';
+      a.addEventListener('click', () => {
+        setTimeout(() => document.getElementById('waitlist-email').focus(), 400);
+      });
+    }
+  });
+
+  // Waitlist: submit to the configured provider without leaving the page.
+  (function () {
+    const form = document.getElementById('waitlist-form');
+    const input = document.getElementById('waitlist-email');
+    const msg = document.getElementById('waitlist-msg');
+    const say = (text, cls) => { msg.textContent = text; msg.className = 'waitlist-msg ' + cls; };
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
+      if (!CONFIG.waitlistAction) return say('Signups open in a few days — check back soon.', 'err');
+      const btn = form.querySelector('button');
+      btn.disabled = true;
+      try {
+        const body = new FormData();
+        body.append('email', email);
+        body.append('email_address', email); // Kit uses this field name
+        await fetch(CONFIG.waitlistAction, { method: 'POST', body, mode: 'no-cors' });
+        say('✓ You\'re on the list. Check your inbox to confirm.', 'ok');
+        form.reset();
+        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'waitlist-signup', event: true });
+      } catch (err) {
+        say('Something went wrong — please try again.', 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  })();
+
+  // Analytics
+  if (CONFIG.goatcounter) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.dataset.goatcounter = 'https://' + CONFIG.goatcounter + '.goatcounter.com/count';
+    document.body.appendChild(s);
+  }
+</script>
 
 <script>
   function answer(el, correct) {
