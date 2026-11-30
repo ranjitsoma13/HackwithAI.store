@@ -758,7 +758,7 @@
     waitlistAction: 'https://app.kit.com/forms/10262468/subscriptions',
 
     // Analytics (free). GoatCounter: 'yourcode' → https://yourcode.goatcounter.com
-    goatcounter: '',
+    goatcounter: 'hackwithai',
 
     // Checkout links (Gumroad / Lemon Squeezy product URLs)
     buy: {
@@ -786,6 +786,11 @@
   // Wire buy/book buttons: real link if configured, otherwise honest "Notify me".
   document.querySelectorAll('[data-buy],[data-book]').forEach(a => {
     const url = a.dataset.buy ? CONFIG.buy[a.dataset.buy] : CONFIG.book[a.dataset.book];
+    // Demand signal: which pack/service people click, configured or not.
+    a.addEventListener('click', () => {
+      const name = (a.dataset.buy ? 'pack-' + a.dataset.buy : 'service-' + a.dataset.book);
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, event: true });
+    });
     if (url) {
       a.href = url;
       a.target = '_blank';

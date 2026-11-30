@@ -118,7 +118,9 @@ Do this:
       this.textContent = 'Press Ctrl+C';
     }
     setTimeout(() => { this.textContent = 'Copy prompt'; }, 2000);
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'prompt-copied', event: true });
   });
 </script>
+<script data-goatcounter="https://hackwithai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
