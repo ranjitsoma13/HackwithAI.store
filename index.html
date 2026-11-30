@@ -398,8 +398,6 @@
   <a class="nav-logo" href="#">hack<span>with</span>ai</a>
   <ul class="nav-links">
     <li><a href="#packs">Prompt Packs</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#courses">Courses</a></li>
     <li><a href="#predict">Predict the Bug</a></li>
     <li><a href="#waitlist" class="nav-cta">Join Waitlist</a></li>
   </ul>
@@ -412,7 +410,7 @@
     AI tools built<br>for <span class="cyan">engineers</span><br>who ship <span class="amber">real</span> things<span class="cursor"></span>
   </h1>
   <p class="hero-sub">
-    Prompt packs, debugging guides, and AI-powered courses for embedded systems engineers, Linux hackers, and technical builders. From someone who has spent years debugging PCIe and DMA in the trenches.
+    Prompt packs, debugging guides, and a weekly bug challenge for embedded systems engineers, Linux hackers, and technical builders. From someone who has spent years debugging PCIe and DMA in the trenches.
   </p>
   <div class="hero-actions">
     <a href="#packs" class="btn btn-primary">Browse prompt packs</a>
@@ -444,13 +442,11 @@
     <div class="packs-grid">
 
       <div class="pack-card">
-        <div class="pack-badge">BESTSELLER</div>
         <span class="pack-tag embed">Embedded</span>
         <p class="pack-name">PCIe & DMA Debugging Toolkit</p>
         <p class="pack-desc">30 battle-tested prompts for diagnosing PCIe link errors, DMA transfer failures, BAR mapping issues, and IOMMU problems. Cut your debug time in half.</p>
         <div class="pack-footer">
           <div>
-            <span class="pack-price">$19</span>
             <span class="pack-count">30 prompts</span>
           </div>
           <a class="pack-btn" href="#waitlist" data-buy="pcie-dma">Get pack →</a>
@@ -463,7 +459,6 @@
         <p class="pack-desc">25 prompts covering GPIO configuration, interrupt latency, race conditions, and debouncing. Works across Linux kernel and bare-metal environments.</p>
         <div class="pack-footer">
           <div>
-            <span class="pack-price">$15</span>
             <span class="pack-count">25 prompts</span>
           </div>
           <a class="pack-btn" href="#waitlist" data-buy="gpio-irq">Get pack →</a>
@@ -476,7 +471,6 @@
         <p class="pack-desc">Crash dumps, ftrace, perf, kgdb, and dmesg analysis. 28 prompts that help you navigate kernel panics, OOM killers, and scheduler issues with AI.</p>
         <div class="pack-footer">
           <div>
-            <span class="pack-price">$17</span>
             <span class="pack-count">28 prompts</span>
           </div>
           <a class="pack-btn" href="#waitlist" data-buy="linux-kernel">Get pack →</a>
@@ -489,7 +483,6 @@
         <p class="pack-desc">From fresh install to production-ready. 20 prompts covering shell setup, systemd, networking, SSH hardening, and dev environment configuration.</p>
         <div class="pack-footer">
           <div>
-            <span class="pack-price">$9</span>
             <span class="pack-count">20 prompts</span>
           </div>
           <a class="pack-btn" href="#waitlist" data-buy="linux-setup">Get pack →</a>
@@ -502,7 +495,6 @@
         <p class="pack-desc">22 prompts for using AI to review embedded C/C++ code — memory leaks, buffer overflows, timing bugs, and MISRA compliance checks.</p>
         <div class="pack-footer">
           <div>
-            <span class="pack-price">$15</span>
             <span class="pack-count">22 prompts</span>
           </div>
           <a class="pack-btn" href="#waitlist" data-buy="c-code-review">Get pack →</a>
@@ -515,7 +507,6 @@
         <p class="pack-desc">20 prompts for writing datasheets, design documents, runbooks, API docs, and post-mortems. Speak clearly to both engineers and managers.</p>
         <div class="pack-footer">
           <div>
-            <span class="pack-price">$9</span>
             <span class="pack-count">20 prompts</span>
           </div>
           <a class="pack-btn" href="#waitlist" data-buy="tech-writing">Get pack →</a>
@@ -528,7 +519,6 @@
         <p class="pack-desc">15 prompts for using AI to plan Indian meals, adapt recipes by ingredient availability, scale for family cooking, and create weekly meal plans.</p>
         <div class="pack-footer">
           <div>
-            <span class="pack-price">$5</span>
             <span class="pack-count">15 prompts</span>
           </div>
           <a class="pack-btn" href="#waitlist" data-buy="ai-chef">Get pack →</a>
@@ -541,7 +531,6 @@
         <p class="pack-desc">25 meta-prompts teaching you how to write better prompts across any domain. Chain-of-thought, few-shot examples, output formatting, and more.</p>
         <div class="pack-footer">
           <div>
-            <span class="pack-price">$12</span>
             <span class="pack-count">25 prompts</span>
           </div>
           <a class="pack-btn" href="#waitlist" data-buy="prompt-eng">Get pack →</a>
@@ -596,109 +585,6 @@
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="section" id="services">
-  <div class="section-inner">
-    <div class="section-head">
-      <h2 class="section-title"><span class="prompt">$ cat</span> ./services.md</h2>
-      <span class="section-sub">Book a session · Fixed-price packages</span>
-    </div>
-    <div class="services-grid">
-
-      <div class="service-card">
-        <span class="service-icon">⚡</span>
-        <p class="service-name">PCIe / DMA Debug Session</p>
-        <p class="service-desc">1-hour live debugging session for PCIe link issues, DMA transfer failures, BAR mapping, or IOMMU problems. Screen share, root cause analysis, fix plan.</p>
-        <span class="service-price">$150 / session</span>
-        <a href="#waitlist" data-book="pcie-session" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Book session →</a>
-      </div>
-
-      <div class="service-card">
-        <span class="service-icon">🐧</span>
-        <p class="service-name">Linux Environment Setup</p>
-        <p class="service-desc">Full dev environment setup for embedded Linux — cross-compilation, Yocto, Buildroot, kernel config, and toolchain. Delivered in 48hrs.</p>
-        <span class="service-price">$200 flat</span>
-        <a href="#waitlist" data-book="linux-setup" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Book service →</a>
-      </div>
-
-      <div class="service-card">
-        <span class="service-icon">🔍</span>
-        <p class="service-name">Code Review: Embedded C/C++</p>
-        <p class="service-desc">Async review of up to 1000 lines of embedded C/C++. Memory safety, timing, interrupt handling, and AI-assisted refactor suggestions. 48hr turnaround.</p>
-        <span class="service-price">$99 / review</span>
-        <a href="#waitlist" data-book="code-review" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Submit code →</a>
-      </div>
-
-      <div class="service-card">
-        <span class="service-icon">🌐</span>
-        <p class="service-name">Landing Page Build</p>
-        <p class="service-desc">A production-ready landing page like this one — custom design, hosted on GitHub Pages, with a lessons/blog JSON system. Live in 48hrs.</p>
-        <span class="service-price">$149 flat</span>
-        <a href="#waitlist" data-book="landing-page" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Get a page →</a>
-      </div>
-
-      <div class="service-card">
-        <span class="service-icon">🤖</span>
-        <p class="service-name">AI Workflow Consulting</p>
-        <p class="service-desc">1-hour session on integrating AI tools into your engineering workflow — code review, documentation, debugging, and prompt engineering for your stack.</p>
-        <span class="service-price">$120 / session</span>
-        <a href="#waitlist" data-book="ai-consult" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Book session →</a>
-      </div>
-
-      <div class="service-card">
-        <span class="service-icon">📄</span>
-        <p class="service-name">Technical Resume Review</p>
-        <p class="service-desc">Resume review for embedded/systems engineers targeting FAANG and top hardware companies. AI-assisted rewrite, ATS optimisation, and cover letter.</p>
-        <span class="service-price">$79 flat</span>
-        <a href="#waitlist" data-book="resume" class="btn btn-secondary" style="font-size:0.78rem;padding:0.6rem 1.2rem;">Submit resume →</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- COURSES -->
-<section class="section" id="courses" style="padding-top:0">
-  <div class="section-inner">
-    <div class="section-head">
-      <h2 class="section-title"><span class="prompt">$ ls</span> ./courses/</h2>
-      <span class="section-sub">Self-paced · Practical · No filler</span>
-    </div>
-    <div class="courses-list">
-      <div class="course-row">
-        <span class="course-status status-live">LIVE</span>
-        <span class="course-name">AI for Embedded Engineers — Zero to Useful</span>
-        <span class="course-meta">6 modules · 4hrs</span>
-        <span class="course-price">$49</span>
-      </div>
-      <div class="course-row">
-        <span class="course-status status-live">LIVE</span>
-        <span class="course-name">Linux Setup with AI Tools — Dev Environment Masterclass</span>
-        <span class="course-meta">5 modules · 3hrs</span>
-        <span class="course-price">$39</span>
-      </div>
-      <div class="course-row">
-        <span class="course-status status-beta">BETA</span>
-        <span class="course-name">PCIe from Scratch — Protocol to Driver</span>
-        <span class="course-meta">8 modules · 6hrs</span>
-        <span class="course-price">$69</span>
-      </div>
-      <div class="course-row">
-        <span class="course-status status-soon">SOON</span>
-        <span class="course-name">Prompt Engineering for Technical People</span>
-        <span class="course-meta">4 modules · 2.5hrs</span>
-        <span class="course-price">$29</span>
-      </div>
-      <div class="course-row">
-        <span class="course-status status-soon">SOON</span>
-        <span class="course-name">Debugging Embedded Linux — A Field Manual</span>
-        <span class="course-meta">7 modules · 5hrs</span>
-        <span class="course-price">$59</span>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ABOUT -->
 <section class="about-section">
   <div class="about-inner">
@@ -725,7 +611,7 @@
 <section class="waitlist-section" id="waitlist">
   <div class="waitlist-inner">
     <h2 class="waitlist-title">Get early access to<br>the <span class="cyan">PCIe cheat sheet</span></h2>
-    <p class="waitlist-sub">The most complete AI-assisted PCIe debugging reference for Linux engineers. Launching soon — join the waitlist for 40% off.</p>
+    <p class="waitlist-sub">The most complete AI-assisted PCIe debugging reference for Linux engineers. Launching soon. Join the list to get it first, plus a new embedded bug to solve every week.</p>
     <form class="waitlist-form" id="waitlist-form" method="post" novalidate>
       <label for="waitlist-email" style="position:absolute;left:-9999px">Email address</label>
       <input class="waitlist-input" id="waitlist-email" name="email" type="email" autocomplete="email" placeholder="your@email.com" required />
@@ -736,7 +622,7 @@
       <span class="waitlist-item">✓ PCIe Debug Cheat Sheet</span>
       <span class="waitlist-item">✓ DMA Transfer Guide</span>
       <span class="waitlist-item">✓ Weekly Bug Challenge</span>
-      <span class="waitlist-item">✓ Early pricing</span>
+      <span class="waitlist-item">✓ First look at new packs</span>
     </div>
   </div>
 </section>
