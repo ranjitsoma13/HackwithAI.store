@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Welcome to HackWithAI</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0D1117" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D1117'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%2300D4FF'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0D1117; --bg2: #161B22; --bg3: #21262D;
+      --cyan: #00D4FF; --amber: #F5A623; --green: #3FB950;
+      --text: #E6EDF3; --muted: #8B949E; --border: #30363D; --red: #F85149;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; line-height: 1.7; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    nav { padding: 1.2rem 1rem; border-bottom: 1px solid var(--border); }
+    nav a { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--cyan); text-decoration: none; }
+    nav a span { color: var(--text); }
+    main { max-width: 720px; margin: 0 auto; padding: 3rem 1rem 5rem; }
+    .label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--green); display: block; margin-bottom: 1rem; }
+    h1 { font-family: 'JetBrains Mono', monospace; font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.2; margin-bottom: 1rem; }
+    h1 .cyan { color: var(--cyan); }
+    h2 { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; margin: 3rem 0 1rem; }
+    h2 .prompt { color: var(--muted); font-weight: 400; }
+    p { color: var(--muted); margin-bottom: 1rem; }
+    p strong { color: var(--text); }
+    .card { background: var(--bg2); border: 1px solid var(--border); padding: 1.2rem; }
+    pre { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; line-height: 1.6; background: var(--bg2); border: 1px solid var(--border); padding: 1.2rem; overflow-x: auto; white-space: pre; color: var(--text); }
+    pre.wrap { white-space: pre-wrap; }
+    .comment { color: var(--muted); }
+    .keyword { color: #FF7B72; }
+    .fn { color: #D2A8FF; }
+    .add { color: var(--green); }
+    .del { color: var(--red); text-decoration: line-through; }
+    .copy-row { display: flex; justify-content: flex-end; margin-top: 0.5rem; }
+    button, .btn { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; background: transparent; color: var(--text); border: 1px solid var(--border); padding: 0.45rem 1rem; cursor: pointer; text-decoration: none; display: inline-block; }
+    button:hover, .btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-primary { background: var(--cyan); color: var(--bg); border-color: var(--cyan); font-weight: 700; }
+    .btn-primary:hover { color: var(--bg); opacity: 0.9; }
+    .reply { border-left: 3px solid var(--amber); }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+    footer { text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted); padding: 2rem 1rem; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+<nav><a href="/">hack<span>with</span>ai</a></nav>
+
+<main>
+  <span class="label">✓ subscription confirmed</span>
+  <h1>You're in. <span class="cyan">Here's what I promised.</span></h1>
+  <p>Thanks for joining. Every week you'll get one real embedded bug to solve, the answer to the previous one, and early pricing on new packs. No fluff.</p>
+
+  <h2><span class="prompt">$ cat</span> week-3-answer.md</h2>
+  <p><strong>B. The DMA buffer is unmapped before the transfer completes.</strong></p>
+  <p>Writing <span class="mono">DMA_START</span> only <em>kicks off</em> the transfer. The code calls <span class="mono">dma_unmap_single()</span> immediately afterwards, while the device may still be reading the buffer. On systems with an IOMMU the mapping disappears mid-transfer (you'll see IOMMU faults or AER errors); on non-coherent systems the CPU can reclaim or overwrite the buffer while DMA is still reading it. It works on your desk and corrupts data under load.</p>
+  <p><strong>The fix:</strong> wait for the hardware to finish before unmapping.</p>
+<pre><span class="fn">write_reg</span>(DMA_CTRL, DMA_START);
+
+<span class="del">// transfer complete — unmap</span>
+<span class="add">/* wait for the completion IRQ (or poll status) */</span>
+<span class="add"><span class="keyword">if</span> (!<span class="fn">wait_for_completion_timeout</span>(&amp;priv-&gt;dma_done, <span class="fn">msecs_to_jiffies</span>(100))) {</span>
+<span class="add">    <span class="fn">dmaengine_terminate_sync</span>(chan);   <span class="comment">/* or reset your engine */</span></span>
+<span class="add">    ret = -ETIMEDOUT;</span>
+<span class="add">}</span>
+<span class="fn">dma_unmap_single</span>(dev, dma_handle, len, DMA_TO_DEVICE);
+<span class="keyword">return</span> ret;</pre>
+  <p>Why not A? <span class="mono">dma_map_single()</span> already handles cache maintenance for <span class="mono">DMA_TO_DEVICE</span>, so no manual flush is needed.</p>
+
+  <h2><span class="prompt">$ cat</span> free-prompt.txt</h2>
+  <p>This is the prompt I reach for first when a PCIe device misbehaves. Paste it into Claude or ChatGPT and fill in the brackets.</p>
+<pre class="wrap" id="prompt">You are a senior PCIe and Linux kernel engineer helping me debug a device.
+
+Symptom: [e.g. link trains at Gen1 instead of Gen3 / device disappears after resume / DMA timeouts under load]
+Platform: [SoC or CPU, kernel version, device]
+
+Evidence:
+- lspci -vvv -s [BDF]:
+[paste]
+- Relevant dmesg lines (AER, IOMMU, driver):
+[paste]
+
+Do this:
+1. List the 5 most likely root causes, ranked by probability given THIS evidence.
+2. For each, quote the exact field that supports or rules it out (e.g. LnkCap vs LnkSta, DevSta, AER UESta/CESta, IOMMU fault address).
+3. Give the single next command, register read, or measurement that would confirm or eliminate it.
+4. If the evidence is insufficient, say exactly what extra data you need. Do not guess beyond the evidence.</pre>
+  <div class="copy-row"><button id="copy">Copy prompt</button></div>
+
+  <h2><span class="prompt">$</span> reply --to soma</h2>
+  <div class="card reply">
+    <p style="margin:0"><strong>One question:</strong> what's the last hardware or kernel bug that cost you a full day? Reply to my confirmation email and tell me. I read every reply, and the best ones become future challenges.</p>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="/#packs">Browse prompt packs →</a>
+    <a class="btn" href="/">Back to home</a>
+  </div>
+</main>
+
+<footer>// hackwithai.store · built by an engineer · Bay Area</footer>
+
+<script>
+  document.getElementById('copy').addEventListener('click', async function () {
+    const text = document.getElementById('prompt').innerText;
+    try {
+      await navigator.clipboard.writeText(text);
+      this.textContent = 'Copied ✓';
+    } catch (e) {
+      const r = document.createRange();
+      r.selectNodeContents(document.getElementById('prompt'));
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      this.textContent = 'Press Ctrl+C';
+    }
+    setTimeout(() => { this.textContent = 'Copy prompt'; }, 2000);
+  });
+</script>
+</body>
+</html>
