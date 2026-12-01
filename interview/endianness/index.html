@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>What is endianness, and how do you write endian-safe code? | Embedded Interview Questions</title>
+  <meta name="description" content="Big-endian vs little-endian explained for embedded engineers - detecting byte order, portable byte packing with shifts, htonl, cpu_to_le32 and sparse annotations." />
+  <link rel="canonical" href="https://hackwithai.store/interview/endianness/" />
+  <meta name="theme-color" content="#0D1117" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HackWithAI" />
+  <meta property="og:url" content="https://hackwithai.store/interview/endianness/" />
+  <meta property="og:title" content="What is endianness, and how do you write endian-safe code? | Embedded Interview Questions" />
+  <meta property="og:description" content="Big-endian vs little-endian explained for embedded engineers - detecting byte order, portable byte packing with shifts, htonl, cpu_to_le32 and sparse annotations." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D1117'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%2300D4FF'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+:root { --bg:#0D1117; --bg2:#161B22; --bg3:#21262D; --cyan:#00D4FF; --amber:#F5A623; --green:#3FB950;
+        --text:#E6EDF3; --muted:#8B949E; --border:#30363D; --red:#F85149; }
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.75; }
+a { color:var(--cyan); }
+nav { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.1rem 1rem;
+      border-bottom:1px solid var(--border); flex-wrap:wrap; }
+nav .logo { font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--cyan); text-decoration:none; }
+nav .logo span { color:var(--text); }
+nav ul { display:flex; gap:1.25rem; list-style:none; align-items:center; font-size:.85rem; flex-wrap:wrap; }
+nav ul a { color:var(--muted); text-decoration:none; }
+nav ul a:hover, nav ul a[aria-current] { color:var(--text); }
+nav ul a.cta { color:var(--bg); background:var(--cyan); padding:.35rem .8rem; font-weight:600; }
+main { max-width:760px; margin:0 auto; padding:2.5rem 1rem 4rem; }
+.crumbs { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--muted); margin-bottom:1.25rem; }
+.crumbs a { color:var(--muted); text-decoration:none; } .crumbs a:hover { color:var(--cyan); }
+h1 { font-family:'JetBrains Mono',monospace; font-size:clamp(1.4rem,4.5vw,2rem); line-height:1.25; margin-bottom:1rem; }
+.chips { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.75rem; }
+.chip { font-family:'JetBrains Mono',monospace; font-size:.68rem; padding:.15rem .55rem; border:1px solid var(--border); color:var(--muted); }
+.chip.level { color:var(--amber); border-color:rgba(245,166,35,.4); }
+.card { background:var(--bg2); border:1px solid var(--border); padding:1.1rem 1.25rem; margin-bottom:2rem; }
+.card .label { font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--green); display:block; margin-bottom:.35rem; }
+.card.short { border-left:3px solid var(--cyan); }
+.card.field { border-left:3px solid var(--amber); }
+.card.field .label { color:var(--amber); }
+.card p { margin:0; }
+article h2 { font-family:'JetBrains Mono',monospace; font-size:1.1rem; margin:2.25rem 0 .75rem; }
+article h3 { font-size:1rem; margin:1.5rem 0 .5rem; }
+article p, article li { color:#C9D1D9; }
+article p { margin-bottom:1rem; }
+article ul, article ol { margin:0 0 1rem 1.4rem; }
+article li { margin-bottom:.35rem; }
+article strong { color:var(--text); }
+article code { font-variant-ligatures:none; font-family:'JetBrains Mono',monospace; font-size:.85em; background:var(--bg3); padding:.05rem .3rem; }
+article pre { background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--cyan); padding:1rem 1.1rem;
+              overflow-x:auto; margin:0 0 1.25rem; line-height:1.55; }
+article pre code { background:none; padding:0; font-size:.8rem; }
+article table { border-collapse:collapse; width:100%; margin:0 0 1.25rem; font-size:.85rem; display:block; overflow-x:auto; }
+article th, article td { border:1px solid var(--border); padding:.45rem .65rem; text-align:left; vertical-align:top; }
+article th { background:var(--bg2); font-family:'JetBrains Mono',monospace; font-size:.75rem; }
+.related { margin-top:3rem; }
+.related h2, .signup h2 { font-family:'JetBrains Mono',monospace; font-size:1rem; margin-bottom:.75rem; }
+.related ul { list-style:none; }
+.related li { border-top:1px solid var(--border); }
+.related li a { display:block; padding:.6rem 0; color:var(--text); text-decoration:none; }
+.related li a:hover { color:var(--cyan); }
+.signup { margin-top:3rem; background:var(--bg2); border:1px solid var(--border); padding:1.5rem 1.25rem; }
+.signup p { color:var(--muted); margin-bottom:1rem; font-size:.9rem; }
+.signup form { display:flex; gap:.5rem; flex-wrap:wrap; }
+.signup input { flex:1 1 220px; background:var(--bg); border:1px solid var(--border); color:var(--text);
+                font-family:'JetBrains Mono',monospace; font-size:.85rem; padding:.6rem .8rem; }
+.signup input:focus { outline:none; border-color:var(--cyan); }
+.signup button { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:.8rem; background:var(--cyan);
+                 color:var(--bg); border:0; padding:.6rem 1.1rem; cursor:pointer; }
+.signup button:disabled { opacity:.6; }
+.signup .msg { margin:.75rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.78rem; min-height:1em; }
+.signup .msg.ok { color:var(--green); } .signup .msg.err { color:var(--red); }
+.topic { margin-top:2.5rem; }
+.topic h2 { font-family:'JetBrains Mono',monospace; font-size:1.05rem; margin-bottom:.5rem; }
+.topic h2 .prompt { color:var(--muted); font-weight:400; }
+.qlist { list-style:none; }
+.qlist li { border-top:1px solid var(--border); }
+.qlist a { display:block; padding:.85rem 0; text-decoration:none; }
+.qlist .q { color:var(--text); font-weight:600; display:block; }
+.qlist a:hover .q { color:var(--cyan); }
+.qlist .a { color:var(--muted); font-size:.85rem; display:block; margin-top:.2rem; }
+.qlist .lvl { font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--amber); margin-left:.5rem; font-weight:400; }
+.intro { color:var(--muted); }
+footer { text-align:center; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted);
+         padding:2rem 1rem; border-top:1px solid var(--border); }
+footer a { color:var(--muted); }
+</style>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "What is endianness, and how do you write endian-safe code?", "item": "https://hackwithai.store/interview/endianness/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "What is endianness, and how do you write endian-safe code?", "description": "Big-endian vs little-endian explained for embedded engineers - detecting byte order, portable byte packing with shifts, htonl, cpu_to_le32 and sparse annotations.", "dateModified": "2026-11-30", "mainEntityOfPage": "https://hackwithai.store/interview/endianness/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/">hack<span>with</span>ai</a>
+  <ul>
+    <li><a href="/interview/">Interview Qs</a></li>
+    <li><a href="/#packs">Prompt Packs</a></li>
+    <li><a href="/#predict">Predict the Bug</a></li>
+    <li><a class="cta" href="#signup">Weekly bug</a></li>
+  </ul>
+</nav>
+<main>
+<div class="crumbs"><a href="/">home</a> / <a href="/interview/">interview</a> / embedded c</div>
+<article>
+  <h1>What is endianness, and how do you write endian-safe code?</h1>
+  <div class="chips"><span class="chip">Embedded C</span><span class="chip level">Junior</span></div>
+  <div class="card short"><span class="label">// short answer</span><p>Endianness is the order in which a CPU stores the bytes of a multi-byte value. Little-endian puts the least significant byte first, big-endian the most significant. Write portable code by building values from bytes with shifts, or by converting at the boundary with htonl() or cpu_to_le32(), never by casting a byte buffer to an integer pointer.</p></div>
+  <h2>The definition, with a picture</h2>
+<p>The 32-bit value <code>0x12345678</code> stored at address <code>0x100</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>0x100</th>
+<th>0x101</th>
+<th>0x102</th>
+<th>0x103</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Little-endian (x86, most ARM, RISC-V)</td>
+<td>78</td>
+<td>56</td>
+<td>34</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Big-endian (network order, some PowerPC, MIPS, older ARM BE)</td>
+<td>12</td>
+<td>34</td>
+<td>56</td>
+<td>78</td>
+</tr>
+</tbody>
+</table>
+<h2>Where it bites</h2>
+<ul>
+<li><strong>Network protocols</strong> are big-endian ("network byte order").</li>
+<li><strong>PCI/PCIe registers and descriptors</strong> are little-endian.</li>
+<li><strong>Sensors on I2C/SPI</strong> often send MSB first.</li>
+<li><strong>File formats</strong> pick one (PNG big, BMP little).</li>
+</ul>
+<h2>Detecting at runtime (and why you rarely should)</h2>
+<pre><code class="language-c">static int is_little_endian(void)
+{
+        const uint16_t x = 1;
+        return *(const uint8_t *)&amp;x == 1;
+}
+</code></pre>
+<p>It works, but endian-portable code shouldn't need to know. Do the conversion in a way that is correct on both.</p>
+<h2>The portable way: shifts</h2>
+<pre><code class="language-c">uint32_t get_be32(const uint8_t *p)
+{
+        return ((uint32_t)p[0] &lt;&lt; 24) | ((uint32_t)p[1] &lt;&lt; 16) |
+               ((uint32_t)p[2] &lt;&lt; 8)  |  (uint32_t)p[3];
+}
+
+void put_le16(uint8_t *p, uint16_t v)
+{
+        p[0] = v &amp; 0xff;
+        p[1] = v &gt;&gt; 8;
+}
+</code></pre>
+<p>This works on any CPU, has no alignment problems, and compilers turn it into a single load plus byte-swap instruction where possible. Note the casts to <code>uint32_t</code> <strong>before</strong> shifting: <code>p[0] &lt;&lt; 24</code> is done in <code>int</code> and is undefined if bit 7 of <code>p[0]</code> is set.</p>
+<h2>Library helpers</h2>
+<ul>
+<li>POSIX: <code>htonl()</code>, <code>ntohl()</code>, <code>htons()</code>, <code>ntohs()</code>.</li>
+<li><code>&lt;endian.h&gt;</code>: <code>htobe32()</code>, <code>le32toh()</code>.</li>
+<li>Linux kernel: <code>cpu_to_le32()</code>, <code>le32_to_cpu()</code>, <code>get_unaligned_be32()</code>, plus typed <code>__le32</code> / <code>__be32</code> fields that the <strong>sparse</strong> checker uses to catch missing conversions:</li>
+</ul>
+<pre><code class="language-c">struct desc {
+        __le64 addr;
+        __le32 len;
+};
+d-&gt;len = cpu_to_le32(len);    /* sparse warns if you assign a plain u32 */
+</code></pre>
+<h2>Common mistakes</h2>
+<ul>
+<li><code>uint32_t v = *(uint32_t *)buf;</code> — wrong byte order on one platform and a possible alignment fault on another.</li>
+<li>Using a union of <code>uint32_t</code> and <code>uint8_t[4]</code> to swap bytes: it works, but it is still CPU-dependent.</li>
+<li>Converting twice, or forgetting the conversion in only one direction.</li>
+</ul>
+<h2>Follow-up questions</h2>
+<ul>
+<li>What is bit order, and does endianness affect bitfields? (Bitfield layout is implementation-defined; don't use bitfields for hardware registers.)</li>
+<li>How would you handle a device that is big-endian on a little-endian SoC? (<code>ioread32be()</code>, or a <code>regmap</code> configured for big-endian.)</li>
+</ul>
+  
+</article>
+<section class="related"><h2>$ ls ../related/</h2><ul><li><a href="/interview/struct-padding-alignment/">What is struct padding, and how do you control it?</a></li><li><a href="/interview/integer-promotion-pitfalls/">What will this C code print? Integer promotion and signed/unsigned pitfalls</a></li><li><a href="/interview/pcie-bar-mmio/">What is a PCIe BAR and how does a Linux driver access it?</a></li><li><a href="/interview/dma-map-single-vs-dma-alloc-coherent/">What is the difference between dma_map_single() and dma_alloc_coherent()?</a></li></ul></section>
+
+<section class="signup" id="signup">
+  <h2>$ subscribe --weekly-bug</h2>
+  <p>One real embedded or kernel bug every week, with the answer the week after. Good interview practice, and free.</p>
+  <form id="signup-form" novalidate>
+    <input id="signup-email" type="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required />
+    <button type="submit">Send me the bug</button>
+  </form>
+  <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
+</section>
+<script>
+(function () {
+  const ACTION = 'https://app.kit.com/forms/10262468/subscriptions';
+  const form = document.getElementById('signup-form'), input = document.getElementById('signup-email'),
+        msg = document.getElementById('signup-msg');
+  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + c; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
+    const btn = form.querySelector('button'); btn.disabled = true;
+    try {
+      const body = new FormData(); body.append('email', email); body.append('email_address', email);
+      await fetch(ACTION, { method: 'POST', body, mode: 'no-cors' });
+      say("✓ You're on the list. Check your inbox to confirm.", 'ok'); form.reset();
+      if (window.goatcounter && window.goatcounter.count)
+        window.goatcounter.count({ path: 'waitlist-signup-interview', event: true });
+    } catch (err) { say('Something went wrong, please try again.', 'err'); }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+
+</main>
+<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · built by an engineer · Bay Area</footer>
+<script data-goatcounter="https://hackwithai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>What does volatile do in C, and what does it not do? | Embedded Interview Questions</title>
+  <meta name="description" content="The volatile keyword in embedded C explained - hardware registers and ISR flags, why volatile is not atomic or a memory barrier, and what the Linux kernel uses instead." />
+  <link rel="canonical" href="https://hackwithai.store/interview/volatile-keyword/" />
+  <meta name="theme-color" content="#0D1117" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HackWithAI" />
+  <meta property="og:url" content="https://hackwithai.store/interview/volatile-keyword/" />
+  <meta property="og:title" content="What does volatile do in C, and what does it not do? | Embedded Interview Questions" />
+  <meta property="og:description" content="The volatile keyword in embedded C explained - hardware registers and ISR flags, why volatile is not atomic or a memory barrier, and what the Linux kernel uses instead." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D1117'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%2300D4FF'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+:root { --bg:#0D1117; --bg2:#161B22; --bg3:#21262D; --cyan:#00D4FF; --amber:#F5A623; --green:#3FB950;
+        --text:#E6EDF3; --muted:#8B949E; --border:#30363D; --red:#F85149; }
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.75; }
+a { color:var(--cyan); }
+nav { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.1rem 1rem;
+      border-bottom:1px solid var(--border); flex-wrap:wrap; }
+nav .logo { font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--cyan); text-decoration:none; }
+nav .logo span { color:var(--text); }
+nav ul { display:flex; gap:1.25rem; list-style:none; align-items:center; font-size:.85rem; flex-wrap:wrap; }
+nav ul a { color:var(--muted); text-decoration:none; }
+nav ul a:hover, nav ul a[aria-current] { color:var(--text); }
+nav ul a.cta { color:var(--bg); background:var(--cyan); padding:.35rem .8rem; font-weight:600; }
+main { max-width:760px; margin:0 auto; padding:2.5rem 1rem 4rem; }
+.crumbs { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--muted); margin-bottom:1.25rem; }
+.crumbs a { color:var(--muted); text-decoration:none; } .crumbs a:hover { color:var(--cyan); }
+h1 { font-family:'JetBrains Mono',monospace; font-size:clamp(1.4rem,4.5vw,2rem); line-height:1.25; margin-bottom:1rem; }
+.chips { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.75rem; }
+.chip { font-family:'JetBrains Mono',monospace; font-size:.68rem; padding:.15rem .55rem; border:1px solid var(--border); color:var(--muted); }
+.chip.level { color:var(--amber); border-color:rgba(245,166,35,.4); }
+.card { background:var(--bg2); border:1px solid var(--border); padding:1.1rem 1.25rem; margin-bottom:2rem; }
+.card .label { font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--green); display:block; margin-bottom:.35rem; }
+.card.short { border-left:3px solid var(--cyan); }
+.card.field { border-left:3px solid var(--amber); }
+.card.field .label { color:var(--amber); }
+.card p { margin:0; }
+article h2 { font-family:'JetBrains Mono',monospace; font-size:1.1rem; margin:2.25rem 0 .75rem; }
+article h3 { font-size:1rem; margin:1.5rem 0 .5rem; }
+article p, article li { color:#C9D1D9; }
+article p { margin-bottom:1rem; }
+article ul, article ol { margin:0 0 1rem 1.4rem; }
+article li { margin-bottom:.35rem; }
+article strong { color:var(--text); }
+article code { font-variant-ligatures:none; font-family:'JetBrains Mono',monospace; font-size:.85em; background:var(--bg3); padding:.05rem .3rem; }
+article pre { background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--cyan); padding:1rem 1.1rem;
+              overflow-x:auto; margin:0 0 1.25rem; line-height:1.55; }
+article pre code { background:none; padding:0; font-size:.8rem; }
+article table { border-collapse:collapse; width:100%; margin:0 0 1.25rem; font-size:.85rem; display:block; overflow-x:auto; }
+article th, article td { border:1px solid var(--border); padding:.45rem .65rem; text-align:left; vertical-align:top; }
+article th { background:var(--bg2); font-family:'JetBrains Mono',monospace; font-size:.75rem; }
+.related { margin-top:3rem; }
+.related h2, .signup h2 { font-family:'JetBrains Mono',monospace; font-size:1rem; margin-bottom:.75rem; }
+.related ul { list-style:none; }
+.related li { border-top:1px solid var(--border); }
+.related li a { display:block; padding:.6rem 0; color:var(--text); text-decoration:none; }
+.related li a:hover { color:var(--cyan); }
+.signup { margin-top:3rem; background:var(--bg2); border:1px solid var(--border); padding:1.5rem 1.25rem; }
+.signup p { color:var(--muted); margin-bottom:1rem; font-size:.9rem; }
+.signup form { display:flex; gap:.5rem; flex-wrap:wrap; }
+.signup input { flex:1 1 220px; background:var(--bg); border:1px solid var(--border); color:var(--text);
+                font-family:'JetBrains Mono',monospace; font-size:.85rem; padding:.6rem .8rem; }
+.signup input:focus { outline:none; border-color:var(--cyan); }
+.signup button { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:.8rem; background:var(--cyan);
+                 color:var(--bg); border:0; padding:.6rem 1.1rem; cursor:pointer; }
+.signup button:disabled { opacity:.6; }
+.signup .msg { margin:.75rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.78rem; min-height:1em; }
+.signup .msg.ok { color:var(--green); } .signup .msg.err { color:var(--red); }
+.topic { margin-top:2.5rem; }
+.topic h2 { font-family:'JetBrains Mono',monospace; font-size:1.05rem; margin-bottom:.5rem; }
+.topic h2 .prompt { color:var(--muted); font-weight:400; }
+.qlist { list-style:none; }
+.qlist li { border-top:1px solid var(--border); }
+.qlist a { display:block; padding:.85rem 0; text-decoration:none; }
+.qlist .q { color:var(--text); font-weight:600; display:block; }
+.qlist a:hover .q { color:var(--cyan); }
+.qlist .a { color:var(--muted); font-size:.85rem; display:block; margin-top:.2rem; }
+.qlist .lvl { font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--amber); margin-left:.5rem; font-weight:400; }
+.intro { color:var(--muted); }
+footer { text-align:center; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted);
+         padding:2rem 1rem; border-top:1px solid var(--border); }
+footer a { color:var(--muted); }
+</style>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "What does volatile do in C, and what does it not do?", "item": "https://hackwithai.store/interview/volatile-keyword/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "What does volatile do in C, and what does it not do?", "description": "The volatile keyword in embedded C explained - hardware registers and ISR flags, why volatile is not atomic or a memory barrier, and what the Linux kernel uses instead.", "dateModified": "2026-11-30", "mainEntityOfPage": "https://hackwithai.store/interview/volatile-keyword/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/">hack<span>with</span>ai</a>
+  <ul>
+    <li><a href="/interview/">Interview Qs</a></li>
+    <li><a href="/#packs">Prompt Packs</a></li>
+    <li><a href="/#predict">Predict the Bug</a></li>
+    <li><a class="cta" href="#signup">Weekly bug</a></li>
+  </ul>
+</nav>
+<main>
+<div class="crumbs"><a href="/">home</a> / <a href="/interview/">interview</a> / interrupts &amp; concurrency</div>
+<article>
+  <h1>What does volatile do in C, and what does it not do?</h1>
+  <div class="chips"><span class="chip">Interrupts &amp; concurrency</span><span class="chip level">Junior</span></div>
+  <div class="card short"><span class="label">// short answer</span><p>volatile tells the compiler that every read and write of the object is observable, so it must not cache the value in a register, remove accesses or merge them. It does not make an access atomic, does not stop the CPU from reordering memory operations, and is not a substitute for a lock or a memory barrier.</p></div>
+  <h2>The classic bug volatile fixes</h2>
+<pre><code class="language-c">bool data_ready;                 /* set by an ISR */
+
+void wait_for_data(void)
+{
+        while (!data_ready)      /* optimizer reads it once... */
+                ;                /* ...and loops forever */
+}
+</code></pre>
+<p>The compiler sees no write to <code>data_ready</code> inside the loop, so it may load it once and spin on a register. Declaring it <code>volatile bool data_ready;</code> forces a fresh load on every iteration.</p>
+<p>The same applies to memory-mapped hardware registers on bare metal:</p>
+<pre><code class="language-c">#define UART_SR   (*(volatile uint32_t *)0x40011000u)
+#define UART_DR   (*(volatile uint32_t *)0x40011004u)
+
+while (!(UART_SR &amp; TXE))
+        ;
+UART_DR = c;
+</code></pre>
+<p>Without <code>volatile</code>, polling loops get optimized away, and two writes to the same register get merged into one.</p>
+<h2>What volatile does not do</h2>
+<p><strong>Not atomic.</strong> <code>volatile uint32_t counter; counter++;</code> is still a load, an add and a store. An ISR between the load and store loses an increment. On an 8-bit MCU even reading a 16-bit volatile can be torn.</p>
+<p><strong>Not a CPU barrier.</strong> <code>volatile</code> constrains the compiler only. A weakly ordered CPU (ARM, RISC-V, PowerPC) can still reorder normal memory accesses, and on multi-core systems other cores may see writes in a different order. Volatile accesses are not ordered against non-volatile ones either.</p>
+<p><strong>Not a lock.</strong> Shared data structures need a critical section: disable interrupts, a mutex, or a spinlock.</p>
+<h2>Correct patterns</h2>
+<pre><code class="language-c">/* bare-metal, single core: flag + data handoff */
+static volatile bool ready;
+static uint16_t sample;
+
+void ADC_IRQHandler(void) { sample = ADC-&gt;DR; ready = true; }
+
+uint16_t get_sample(void)
+{
+        while (!ready) ;
+        __disable_irq();          /* make the read and clear one step */
+        uint16_t s = sample;
+        ready = false;
+        __enable_irq();
+        return s;
+}
+</code></pre>
+<p>In the <strong>Linux kernel</strong>, <code>volatile</code> is discouraged (see <em>volatile-considered-harmful</em>). Use <code>READ_ONCE()</code> / <code>WRITE_ONCE()</code> for lockless flags, <code>atomic_t</code> for counters, proper locks, and <code>readl()</code> / <code>writel()</code> for registers.</p>
+<h2>Follow-up questions</h2>
+<ul>
+<li>Can a variable be both <code>const</code> and <code>volatile</code>? (Yes: a read-only status register.)</li>
+<li>What about C11 <code>_Atomic</code> and <code>stdatomic.h</code>?</li>
+<li>Why can volatile hurt performance?</li>
+</ul>
+  
+</article>
+<section class="related"><h2>$ ls ../related/</h2><ul><li><a href="/interview/edge-vs-level-interrupts/">Edge-triggered vs level-triggered interrupts - what is the difference?</a></li><li><a href="/interview/interrupt-latency/">What contributes to interrupt latency, and how do you measure and reduce it?</a></li><li><a href="/interview/memory-barriers-dma-wmb/">Why do drivers need memory barriers like wmb() and dma_wmb()?</a></li><li><a href="/interview/pcie-bar-mmio/">What is a PCIe BAR and how does a Linux driver access it?</a></li></ul></section>
+
+<section class="signup" id="signup">
+  <h2>$ subscribe --weekly-bug</h2>
+  <p>One real embedded or kernel bug every week, with the answer the week after. Good interview practice, and free.</p>
+  <form id="signup-form" novalidate>
+    <input id="signup-email" type="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required />
+    <button type="submit">Send me the bug</button>
+  </form>
+  <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
+</section>
+<script>
+(function () {
+  const ACTION = 'https://app.kit.com/forms/10262468/subscriptions';
+  const form = document.getElementById('signup-form'), input = document.getElementById('signup-email'),
+        msg = document.getElementById('signup-msg');
+  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + c; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
+    const btn = form.querySelector('button'); btn.disabled = true;
+    try {
+      const body = new FormData(); body.append('email', email); body.append('email_address', email);
+      await fetch(ACTION, { method: 'POST', body, mode: 'no-cors' });
+      say("✓ You're on the list. Check your inbox to confirm.", 'ok'); form.reset();
+      if (window.goatcounter && window.goatcounter.count)
+        window.goatcounter.count({ path: 'waitlist-signup-interview', event: true });
+    } catch (err) { say('Something went wrong, please try again.', 'err'); }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+
+</main>
+<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · built by an engineer · Bay Area</footer>
+<script data-goatcounter="https://hackwithai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

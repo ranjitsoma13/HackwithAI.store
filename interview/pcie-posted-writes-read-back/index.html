@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Why do drivers read back a register right after writing it? | Embedded Interview Questions</title>
+  <meta name="description" content="PCIe posted writes explained - why writel() can return before the device sees the write, how a read-back flushes it, and when drivers really need one." />
+  <link rel="canonical" href="https://hackwithai.store/interview/pcie-posted-writes-read-back/" />
+  <meta name="theme-color" content="#0D1117" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HackWithAI" />
+  <meta property="og:url" content="https://hackwithai.store/interview/pcie-posted-writes-read-back/" />
+  <meta property="og:title" content="Why do drivers read back a register right after writing it? | Embedded Interview Questions" />
+  <meta property="og:description" content="PCIe posted writes explained - why writel() can return before the device sees the write, how a read-back flushes it, and when drivers really need one." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D1117'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%2300D4FF'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+:root { --bg:#0D1117; --bg2:#161B22; --bg3:#21262D; --cyan:#00D4FF; --amber:#F5A623; --green:#3FB950;
+        --text:#E6EDF3; --muted:#8B949E; --border:#30363D; --red:#F85149; }
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.75; }
+a { color:var(--cyan); }
+nav { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.1rem 1rem;
+      border-bottom:1px solid var(--border); flex-wrap:wrap; }
+nav .logo { font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--cyan); text-decoration:none; }
+nav .logo span { color:var(--text); }
+nav ul { display:flex; gap:1.25rem; list-style:none; align-items:center; font-size:.85rem; flex-wrap:wrap; }
+nav ul a { color:var(--muted); text-decoration:none; }
+nav ul a:hover, nav ul a[aria-current] { color:var(--text); }
+nav ul a.cta { color:var(--bg); background:var(--cyan); padding:.35rem .8rem; font-weight:600; }
+main { max-width:760px; margin:0 auto; padding:2.5rem 1rem 4rem; }
+.crumbs { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--muted); margin-bottom:1.25rem; }
+.crumbs a { color:var(--muted); text-decoration:none; } .crumbs a:hover { color:var(--cyan); }
+h1 { font-family:'JetBrains Mono',monospace; font-size:clamp(1.4rem,4.5vw,2rem); line-height:1.25; margin-bottom:1rem; }
+.chips { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.75rem; }
+.chip { font-family:'JetBrains Mono',monospace; font-size:.68rem; padding:.15rem .55rem; border:1px solid var(--border); color:var(--muted); }
+.chip.level { color:var(--amber); border-color:rgba(245,166,35,.4); }
+.card { background:var(--bg2); border:1px solid var(--border); padding:1.1rem 1.25rem; margin-bottom:2rem; }
+.card .label { font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--green); display:block; margin-bottom:.35rem; }
+.card.short { border-left:3px solid var(--cyan); }
+.card.field { border-left:3px solid var(--amber); }
+.card.field .label { color:var(--amber); }
+.card p { margin:0; }
+article h2 { font-family:'JetBrains Mono',monospace; font-size:1.1rem; margin:2.25rem 0 .75rem; }
+article h3 { font-size:1rem; margin:1.5rem 0 .5rem; }
+article p, article li { color:#C9D1D9; }
+article p { margin-bottom:1rem; }
+article ul, article ol { margin:0 0 1rem 1.4rem; }
+article li { margin-bottom:.35rem; }
+article strong { color:var(--text); }
+article code { font-variant-ligatures:none; font-family:'JetBrains Mono',monospace; font-size:.85em; background:var(--bg3); padding:.05rem .3rem; }
+article pre { background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--cyan); padding:1rem 1.1rem;
+              overflow-x:auto; margin:0 0 1.25rem; line-height:1.55; }
+article pre code { background:none; padding:0; font-size:.8rem; }
+article table { border-collapse:collapse; width:100%; margin:0 0 1.25rem; font-size:.85rem; display:block; overflow-x:auto; }
+article th, article td { border:1px solid var(--border); padding:.45rem .65rem; text-align:left; vertical-align:top; }
+article th { background:var(--bg2); font-family:'JetBrains Mono',monospace; font-size:.75rem; }
+.related { margin-top:3rem; }
+.related h2, .signup h2 { font-family:'JetBrains Mono',monospace; font-size:1rem; margin-bottom:.75rem; }
+.related ul { list-style:none; }
+.related li { border-top:1px solid var(--border); }
+.related li a { display:block; padding:.6rem 0; color:var(--text); text-decoration:none; }
+.related li a:hover { color:var(--cyan); }
+.signup { margin-top:3rem; background:var(--bg2); border:1px solid var(--border); padding:1.5rem 1.25rem; }
+.signup p { color:var(--muted); margin-bottom:1rem; font-size:.9rem; }
+.signup form { display:flex; gap:.5rem; flex-wrap:wrap; }
+.signup input { flex:1 1 220px; background:var(--bg); border:1px solid var(--border); color:var(--text);
+                font-family:'JetBrains Mono',monospace; font-size:.85rem; padding:.6rem .8rem; }
+.signup input:focus { outline:none; border-color:var(--cyan); }
+.signup button { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:.8rem; background:var(--cyan);
+                 color:var(--bg); border:0; padding:.6rem 1.1rem; cursor:pointer; }
+.signup button:disabled { opacity:.6; }
+.signup .msg { margin:.75rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.78rem; min-height:1em; }
+.signup .msg.ok { color:var(--green); } .signup .msg.err { color:var(--red); }
+.topic { margin-top:2.5rem; }
+.topic h2 { font-family:'JetBrains Mono',monospace; font-size:1.05rem; margin-bottom:.5rem; }
+.topic h2 .prompt { color:var(--muted); font-weight:400; }
+.qlist { list-style:none; }
+.qlist li { border-top:1px solid var(--border); }
+.qlist a { display:block; padding:.85rem 0; text-decoration:none; }
+.qlist .q { color:var(--text); font-weight:600; display:block; }
+.qlist a:hover .q { color:var(--cyan); }
+.qlist .a { color:var(--muted); font-size:.85rem; display:block; margin-top:.2rem; }
+.qlist .lvl { font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--amber); margin-left:.5rem; font-weight:400; }
+.intro { color:var(--muted); }
+footer { text-align:center; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted);
+         padding:2rem 1rem; border-top:1px solid var(--border); }
+footer a { color:var(--muted); }
+</style>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "Why do drivers read back a register right after writing it?", "item": "https://hackwithai.store/interview/pcie-posted-writes-read-back/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "Why do drivers read back a register right after writing it?", "description": "PCIe posted writes explained - why writel() can return before the device sees the write, how a read-back flushes it, and when drivers really need one.", "dateModified": "2026-11-30", "mainEntityOfPage": "https://hackwithai.store/interview/pcie-posted-writes-read-back/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/">hack<span>with</span>ai</a>
+  <ul>
+    <li><a href="/interview/">Interview Qs</a></li>
+    <li><a href="/#packs">Prompt Packs</a></li>
+    <li><a href="/#predict">Predict the Bug</a></li>
+    <li><a class="cta" href="#signup">Weekly bug</a></li>
+  </ul>
+</nav>
+<main>
+<div class="crumbs"><a href="/">home</a> / <a href="/interview/">interview</a> / pcie &amp; dma</div>
+<article>
+  <h1>Why do drivers read back a register right after writing it?</h1>
+  <div class="chips"><span class="chip">PCIe &amp; DMA</span><span class="chip level">Mid</span></div>
+  <div class="card short"><span class="label">// short answer</span><p>PCIe memory writes are posted, so writel() returns before the write reaches the device and may sit in a bridge buffer. A read from the same device cannot pass earlier posted writes, so reading any register back guarantees the write has landed before the CPU moves on.</p></div>
+  <h2>Posted vs non-posted</h2>
+<p>PCIe memory writes are <strong>posted transactions</strong>: the requester sends the TLP and does not wait for a completion. The CPU's <code>writel()</code> retires as soon as the write leaves the core. It can then sit in the root complex, a switch, or a bridge buffer for some time.</p>
+<p>Reads are <strong>non-posted</strong>: the CPU stalls until the completion comes back. PCIe ordering rules say a read request may not pass a posted write travelling in the same direction. So when the read completes, every earlier write to that device has already arrived.</p>
+<h2>When the read-back matters</h2>
+<pre><code class="language-c">/* 1. Disable device interrupts, then free the handler's resources */
+writel(0, regs + IRQ_ENABLE);
+readl(regs + IRQ_ENABLE);       /* flush: interrupts really are off now */
+free_irq(irq, priv);
+
+/* 2. Reset with a required hold time */
+writel(CTRL_RESET, regs + CTRL);
+readl(regs + CTRL);             /* write has reached the device...       */
+udelay(10);                     /* ...so the delay actually measures 10us */
+writel(0, regs + CTRL);
+</code></pre>
+<p>Without the read-back:</p>
+<ul>
+<li>The interrupt-disable write could still be in flight when you tear down the handler, so an interrupt arrives for a handler that no longer exists.</li>
+<li>The delay could start before the reset write lands, so the reset pulse is shorter than the datasheet requires.</li>
+</ul>
+<p>Other cases: clearing an interrupt status bit before returning from the handler (otherwise a level interrupt can fire again spuriously), and before measuring time between two register writes.</p>
+<h2>Read back the same device, not just any address</h2>
+<p>The ordering guarantee is along the path to that device. Reading another device's register does not flush writes queued for yours. Reading a harmless register on the <strong>same</strong> device is enough; many drivers read an ID or status register.</p>
+<h2>What a read-back does not solve</h2>
+<ul>
+<li>It does not order writes to <strong>normal memory</strong> (DMA descriptors) against the MMIO write. That is the job of <code>writel()</code>'s built-in barrier, or <code>dma_wmb()</code> when you use <code>writel_relaxed()</code>.</li>
+<li>It is not free. An MMIO read costs a full round trip, often around a microsecond on PCIe. Don't put one after every write in a hot path; use it where correctness depends on the write having arrived.</li>
+<li>Reading a register that has read side effects (clear-on-read status) can lose events.</li>
+</ul>
+<h2>Follow-up questions</h2>
+<ul>
+<li>What are the PCIe transaction ordering rules for posted writes, reads and completions?</li>
+<li>What does the Relaxed Ordering attribute change?</li>
+<li>How does this relate to <code>wmb()</code> and <code>mmiowb()</code>-style concerns on weakly ordered CPUs?</li>
+</ul>
+  
+</article>
+<section class="related"><h2>$ ls ../related/</h2><ul><li><a href="/interview/pcie-bar-mmio/">What is a PCIe BAR and how does a Linux driver access it?</a></li><li><a href="/interview/dma-map-single-vs-dma-alloc-coherent/">What is the difference between dma_map_single() and dma_alloc_coherent()?</a></li><li><a href="/interview/pcie-link-downtraining/">A PCIe link trains at Gen1 x1 instead of Gen3 x4. How do you debug it?</a></li><li><a href="/interview/spinlock-vs-mutex/">Spinlock vs mutex in the Linux kernel - when do you use each?</a></li></ul></section>
+
+<section class="signup" id="signup">
+  <h2>$ subscribe --weekly-bug</h2>
+  <p>One real embedded or kernel bug every week, with the answer the week after. Good interview practice, and free.</p>
+  <form id="signup-form" novalidate>
+    <input id="signup-email" type="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required />
+    <button type="submit">Send me the bug</button>
+  </form>
+  <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
+</section>
+<script>
+(function () {
+  const ACTION = 'https://app.kit.com/forms/10262468/subscriptions';
+  const form = document.getElementById('signup-form'), input = document.getElementById('signup-email'),
+        msg = document.getElementById('signup-msg');
+  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + c; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
+    const btn = form.querySelector('button'); btn.disabled = true;
+    try {
+      const body = new FormData(); body.append('email', email); body.append('email_address', email);
+      await fetch(ACTION, { method: 'POST', body, mode: 'no-cors' });
+      say("✓ You're on the list. Check your inbox to confirm.", 'ok'); form.reset();
+      if (window.goatcounter && window.goatcounter.count)
+        window.goatcounter.count({ path: 'waitlist-signup-interview', event: true });
+    } catch (err) { say('Something went wrong, please try again.', 'err'); }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+
+</main>
+<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · built by an engineer · Bay Area</footer>
+<script data-goatcounter="https://hackwithai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

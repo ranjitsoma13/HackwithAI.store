@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>What is the difference between dma_map_single() and dma_alloc_coherent()? | Embedded Interview Questions</title>
+  <meta name="description" content="Streaming vs coherent DMA in Linux explained - when to use dma_map_single() or dma_alloc_coherent(), buffer ownership, cache sync and common driver bugs." />
+  <link rel="canonical" href="https://hackwithai.store/interview/dma-map-single-vs-dma-alloc-coherent/" />
+  <meta name="theme-color" content="#0D1117" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HackWithAI" />
+  <meta property="og:url" content="https://hackwithai.store/interview/dma-map-single-vs-dma-alloc-coherent/" />
+  <meta property="og:title" content="What is the difference between dma_map_single() and dma_alloc_coherent()? | Embedded Interview Questions" />
+  <meta property="og:description" content="Streaming vs coherent DMA in Linux explained - when to use dma_map_single() or dma_alloc_coherent(), buffer ownership, cache sync and common driver bugs." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D1117'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%2300D4FF'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+:root { --bg:#0D1117; --bg2:#161B22; --bg3:#21262D; --cyan:#00D4FF; --amber:#F5A623; --green:#3FB950;
+        --text:#E6EDF3; --muted:#8B949E; --border:#30363D; --red:#F85149; }
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.75; }
+a { color:var(--cyan); }
+nav { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.1rem 1rem;
+      border-bottom:1px solid var(--border); flex-wrap:wrap; }
+nav .logo { font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--cyan); text-decoration:none; }
+nav .logo span { color:var(--text); }
+nav ul { display:flex; gap:1.25rem; list-style:none; align-items:center; font-size:.85rem; flex-wrap:wrap; }
+nav ul a { color:var(--muted); text-decoration:none; }
+nav ul a:hover, nav ul a[aria-current] { color:var(--text); }
+nav ul a.cta { color:var(--bg); background:var(--cyan); padding:.35rem .8rem; font-weight:600; }
+main { max-width:760px; margin:0 auto; padding:2.5rem 1rem 4rem; }
+.crumbs { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--muted); margin-bottom:1.25rem; }
+.crumbs a { color:var(--muted); text-decoration:none; } .crumbs a:hover { color:var(--cyan); }
+h1 { font-family:'JetBrains Mono',monospace; font-size:clamp(1.4rem,4.5vw,2rem); line-height:1.25; margin-bottom:1rem; }
+.chips { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.75rem; }
+.chip { font-family:'JetBrains Mono',monospace; font-size:.68rem; padding:.15rem .55rem; border:1px solid var(--border); color:var(--muted); }
+.chip.level { color:var(--amber); border-color:rgba(245,166,35,.4); }
+.card { background:var(--bg2); border:1px solid var(--border); padding:1.1rem 1.25rem; margin-bottom:2rem; }
+.card .label { font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--green); display:block; margin-bottom:.35rem; }
+.card.short { border-left:3px solid var(--cyan); }
+.card.field { border-left:3px solid var(--amber); }
+.card.field .label { color:var(--amber); }
+.card p { margin:0; }
+article h2 { font-family:'JetBrains Mono',monospace; font-size:1.1rem; margin:2.25rem 0 .75rem; }
+article h3 { font-size:1rem; margin:1.5rem 0 .5rem; }
+article p, article li { color:#C9D1D9; }
+article p { margin-bottom:1rem; }
+article ul, article ol { margin:0 0 1rem 1.4rem; }
+article li { margin-bottom:.35rem; }
+article strong { color:var(--text); }
+article code { font-variant-ligatures:none; font-family:'JetBrains Mono',monospace; font-size:.85em; background:var(--bg3); padding:.05rem .3rem; }
+article pre { background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--cyan); padding:1rem 1.1rem;
+              overflow-x:auto; margin:0 0 1.25rem; line-height:1.55; }
+article pre code { background:none; padding:0; font-size:.8rem; }
+article table { border-collapse:collapse; width:100%; margin:0 0 1.25rem; font-size:.85rem; display:block; overflow-x:auto; }
+article th, article td { border:1px solid var(--border); padding:.45rem .65rem; text-align:left; vertical-align:top; }
+article th { background:var(--bg2); font-family:'JetBrains Mono',monospace; font-size:.75rem; }
+.related { margin-top:3rem; }
+.related h2, .signup h2 { font-family:'JetBrains Mono',monospace; font-size:1rem; margin-bottom:.75rem; }
+.related ul { list-style:none; }
+.related li { border-top:1px solid var(--border); }
+.related li a { display:block; padding:.6rem 0; color:var(--text); text-decoration:none; }
+.related li a:hover { color:var(--cyan); }
+.signup { margin-top:3rem; background:var(--bg2); border:1px solid var(--border); padding:1.5rem 1.25rem; }
+.signup p { color:var(--muted); margin-bottom:1rem; font-size:.9rem; }
+.signup form { display:flex; gap:.5rem; flex-wrap:wrap; }
+.signup input { flex:1 1 220px; background:var(--bg); border:1px solid var(--border); color:var(--text);
+                font-family:'JetBrains Mono',monospace; font-size:.85rem; padding:.6rem .8rem; }
+.signup input:focus { outline:none; border-color:var(--cyan); }
+.signup button { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:.8rem; background:var(--cyan);
+                 color:var(--bg); border:0; padding:.6rem 1.1rem; cursor:pointer; }
+.signup button:disabled { opacity:.6; }
+.signup .msg { margin:.75rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.78rem; min-height:1em; }
+.signup .msg.ok { color:var(--green); } .signup .msg.err { color:var(--red); }
+.topic { margin-top:2.5rem; }
+.topic h2 { font-family:'JetBrains Mono',monospace; font-size:1.05rem; margin-bottom:.5rem; }
+.topic h2 .prompt { color:var(--muted); font-weight:400; }
+.qlist { list-style:none; }
+.qlist li { border-top:1px solid var(--border); }
+.qlist a { display:block; padding:.85rem 0; text-decoration:none; }
+.qlist .q { color:var(--text); font-weight:600; display:block; }
+.qlist a:hover .q { color:var(--cyan); }
+.qlist .a { color:var(--muted); font-size:.85rem; display:block; margin-top:.2rem; }
+.qlist .lvl { font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--amber); margin-left:.5rem; font-weight:400; }
+.intro { color:var(--muted); }
+footer { text-align:center; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted);
+         padding:2rem 1rem; border-top:1px solid var(--border); }
+footer a { color:var(--muted); }
+</style>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "What is the difference between dma_map_single() and dma_alloc_coherent()?", "item": "https://hackwithai.store/interview/dma-map-single-vs-dma-alloc-coherent/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "What is the difference between dma_map_single() and dma_alloc_coherent()?", "description": "Streaming vs coherent DMA in Linux explained - when to use dma_map_single() or dma_alloc_coherent(), buffer ownership, cache sync and common driver bugs.", "dateModified": "2026-11-30", "mainEntityOfPage": "https://hackwithai.store/interview/dma-map-single-vs-dma-alloc-coherent/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/">hack<span>with</span>ai</a>
+  <ul>
+    <li><a href="/interview/">Interview Qs</a></li>
+    <li><a href="/#packs">Prompt Packs</a></li>
+    <li><a href="/#predict">Predict the Bug</a></li>
+    <li><a class="cta" href="#signup">Weekly bug</a></li>
+  </ul>
+</nav>
+<main>
+<div class="crumbs"><a href="/">home</a> / <a href="/interview/">interview</a> / pcie &amp; dma</div>
+<article>
+  <h1>What is the difference between dma_map_single() and dma_alloc_coherent()?</h1>
+  <div class="chips"><span class="chip">PCIe &amp; DMA</span><span class="chip level">Mid</span></div>
+  <div class="card short"><span class="label">// short answer</span><p>dma_alloc_coherent() allocates a long-lived buffer that the CPU and device can both access at any time without explicit syncs. dma_map_single() maps an existing buffer for one transfer in one direction, and ownership passes to the device until you unmap or sync it.</p></div>
+  <h2>The two DMA models</h2>
+<p>Linux gives drivers two ways to share memory with a device, and interviewers want to hear that you know <strong>why</strong> both exist.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>dma_alloc_coherent()</code></th>
+<th><code>dma_map_single()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kind</td>
+<td>Coherent (consistent)</td>
+<td>Streaming</td>
+</tr>
+<tr>
+<td>Who allocates</td>
+<td>The DMA API allocates the memory for you</td>
+<td>You pass in memory you already have (e.g. <code>kmalloc</code>)</td>
+</tr>
+<tr>
+<td>Lifetime</td>
+<td>Usually the whole driver lifetime</td>
+<td>One transfer (map, DMA, unmap)</td>
+</tr>
+<tr>
+<td>CPU access</td>
+<td>Any time, no sync calls</td>
+<td>Only while the CPU owns it</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Descriptor rings, mailboxes, status blocks</td>
+<td>Packet payloads, block I/O data</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>On non-coherent SoCs the CPU mapping is often uncached, so CPU access is slow</td>
+<td>Cache maintenance on map/unmap, then fast cached access</td>
+</tr>
+</tbody>
+</table>
+<h2>Coherent buffers</h2>
+<pre><code class="language-c">ring = dma_alloc_coherent(dev, size, &amp;ring_dma, GFP_KERNEL);
+if (!ring)
+        return -ENOMEM;
+writel(lower_32_bits(ring_dma), base + RING_BASE_LO);
+writel(upper_32_bits(ring_dma), base + RING_BASE_HI);
+</code></pre>
+<p>The device and CPU see the same data without flushes. On a non-coherent ARM SoC that is usually achieved by mapping the buffer uncached, which is why you keep coherent buffers small and use them for control structures, not bulk data.</p>
+<p>Coherent does <strong>not</strong> mean ordered: you still need <code>dma_wmb()</code> / <code>dma_rmb()</code> when the order of writes matters, for example writing a descriptor before flipping its ownership bit.</p>
+<h2>Streaming mappings</h2>
+<pre><code class="language-c">dma = dma_map_single(dev, buf, len, DMA_TO_DEVICE);
+if (dma_mapping_error(dev, dma))
+        return -ENOMEM;
+/* buffer now belongs to the device: CPU must not touch it */
+start_dma(dma, len);
+wait_for_completion(&amp;done);
+dma_unmap_single(dev, dma, len, DMA_TO_DEVICE);
+/* buffer belongs to the CPU again */
+</code></pre>
+<p>Mapping performs whatever the platform needs: cache clean for <code>DMA_TO_DEVICE</code>, cache invalidate for <code>DMA_FROM_DEVICE</code>, IOMMU page table setup, or copying through a swiotlb bounce buffer if the device cannot address the memory. If the CPU needs to peek at a buffer while keeping it mapped, use <code>dma_sync_single_for_cpu()</code> and hand it back with <code>dma_sync_single_for_device()</code>.</p>
+<h2>Common mistakes interviewers look for</h2>
+<ul>
+<li><strong>Not calling <code>dma_mapping_error()</code>.</strong> Mapping can fail (IOMMU space exhausted, bounce buffer full).</li>
+<li><strong>Touching the buffer while the device owns it.</strong> Works on x86 (cache-coherent), corrupts data on many ARM boards.</li>
+<li><strong>Mapping stack or <code>vmalloc()</code> memory.</strong> <code>dma_map_single()</code> needs memory from the linear mapping. Stack buffers break with <code>CONFIG_VMAP_STACK</code>.</li>
+<li><strong>Unmapping before the transfer finishes.</strong> The device keeps reading through a mapping that no longer exists. This was the bug in the Predict-the-Bug challenge week #3.</li>
+<li><strong>Forgetting <code>dma_set_mask_and_coherent()</code></strong> for devices that can address more (or less) than 32 bits.</li>
+<li><strong>Wrong direction.</strong> <code>DMA_TO_DEVICE</code> vs <code>DMA_FROM_DEVICE</code> decides which cache operation runs; get it wrong and you read stale data.</li>
+</ul>
+<h2>Follow-up questions</h2>
+<ul>
+<li>What happens on a system with an IOMMU vs without one?</li>
+<li>What is swiotlb and when does it kick in?</li>
+<li>How would you map a scatter-gather list? (<code>dma_map_sg()</code>, and why the returned count can be smaller than the input count.)</li>
+<li>Why might <code>dma_alloc_coherent()</code> memory be slow for the CPU to read?</li>
+</ul>
+  
+</article>
+<section class="related"><h2>$ ls ../related/</h2><ul><li><a href="/interview/pcie-bar-mmio/">What is a PCIe BAR and how does a Linux driver access it?</a></li><li><a href="/interview/pcie-posted-writes-read-back/">Why do drivers read back a register right after writing it?</a></li><li><a href="/interview/pcie-link-downtraining/">A PCIe link trains at Gen1 x1 instead of Gen3 x4. How do you debug it?</a></li><li><a href="/interview/spinlock-vs-mutex/">Spinlock vs mutex in the Linux kernel - when do you use each?</a></li></ul></section>
+
+<section class="signup" id="signup">
+  <h2>$ subscribe --weekly-bug</h2>
+  <p>One real embedded or kernel bug every week, with the answer the week after. Good interview practice, and free.</p>
+  <form id="signup-form" novalidate>
+    <input id="signup-email" type="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required />
+    <button type="submit">Send me the bug</button>
+  </form>
+  <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
+</section>
+<script>
+(function () {
+  const ACTION = 'https://app.kit.com/forms/10262468/subscriptions';
+  const form = document.getElementById('signup-form'), input = document.getElementById('signup-email'),
+        msg = document.getElementById('signup-msg');
+  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + c; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
+    const btn = form.querySelector('button'); btn.disabled = true;
+    try {
+      const body = new FormData(); body.append('email', email); body.append('email_address', email);
+      await fetch(ACTION, { method: 'POST', body, mode: 'no-cors' });
+      say("✓ You're on the list. Check your inbox to confirm.", 'ok'); form.reset();
+      if (window.goatcounter && window.goatcounter.count)
+        window.goatcounter.count({ path: 'waitlist-signup-interview', event: true });
+    } catch (err) { say('Something went wrong, please try again.', 'err'); }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+
+</main>
+<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · built by an engineer · Bay Area</footer>
+<script data-goatcounter="https://hackwithai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
