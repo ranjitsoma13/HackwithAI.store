@@ -65,6 +65,6 @@ Comes up at full speed after retrain? Then the first training probably happened 
 
 ## Follow-up questions
 
-- What is LTSSM and which states would you expect to see on a protocol analyzer here?
+- [What is LTSSM and which states would you expect to see on a protocol analyzer here?](/interview/pcie-ltssm/)
 - Why does Gen3 need equalization when Gen1 and Gen2 did not? (8b/10b vs 128b/130b, higher frequency loss.)
 - How would you check PERST# timing relative to power and refclk?

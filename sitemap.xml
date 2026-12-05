@@ -2,102 +2,162 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hackwithai.store/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/challenges/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/challenges/week-3/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/pcie-bar-mmio/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/pcie-protocol-layers/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/pcie-config-space/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/dma-map-single-vs-dma-alloc-coherent/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/pcie-posted-writes-read-back/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/pcie-tlp-structure/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/pcie-posted-vs-non-posted/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/pcie-topology-enumeration/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/msi-vs-msix/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/pcie-power-management/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/pcie-aer-error-handling/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/pcie-link-downtraining/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/pcie-flow-control-credits/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/pcie-ack-nak-replay/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/pcie-ltssm/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/cxl-vs-pcie/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/spinlock-vs-mutex/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/kmalloc-vs-vmalloc/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/top-half-bottom-half/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/devm-managed-resources/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/volatile-keyword/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/edge-vs-level-interrupts/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/interrupt-latency/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/memory-barriers-dma-wmb/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/struct-padding-alignment/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/endianness/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/integer-promotion-pitfalls/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/priority-inversion/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
   </url>
 </urlset>

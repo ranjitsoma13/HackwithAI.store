@@ -48,6 +48,6 @@ The ordering guarantee is along the path to that device. Reading another device'
 
 ## Follow-up questions
 
-- What are the PCIe transaction ordering rules for posted writes, reads and completions?
+- [What are the PCIe transaction ordering rules for posted writes, reads and completions?](/interview/pcie-posted-vs-non-posted/)
 - What does the Relaxed Ordering attribute change?
 - How does this relate to `wmb()` and `mmiowb()`-style concerns on weakly ordered CPUs?

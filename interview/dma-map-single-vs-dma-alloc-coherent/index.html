@@ -97,7 +97,7 @@ footer { text-align:center; font-family:'JetBrains Mono',monospace; font-size:.7
          padding:2rem 1rem; border-top:1px solid var(--border); }
 footer a { color:var(--muted); }
 </style>
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "What is the difference between dma_map_single() and dma_alloc_coherent()?", "item": "https://hackwithai.store/interview/dma-map-single-vs-dma-alloc-coherent/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "What is the difference between dma_map_single() and dma_alloc_coherent()?", "description": "Streaming vs coherent DMA in Linux explained - when to use dma_map_single() or dma_alloc_coherent(), buffer ownership, cache sync and common driver bugs.", "dateModified": "2026-12-04", "mainEntityOfPage": "https://hackwithai.store/interview/dma-map-single-vs-dma-alloc-coherent/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "What is the difference between dma_map_single() and dma_alloc_coherent()?", "item": "https://hackwithai.store/interview/dma-map-single-vs-dma-alloc-coherent/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "What is the difference between dma_map_single() and dma_alloc_coherent()?", "description": "Streaming vs coherent DMA in Linux explained - when to use dma_map_single() or dma_alloc_coherent(), buffer ownership, cache sync and common driver bugs.", "dateModified": "2026-12-05", "mainEntityOfPage": "https://hackwithai.store/interview/dma-map-single-vs-dma-alloc-coherent/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
 </head>
 <body>
 <nav>
@@ -193,10 +193,11 @@ dma_unmap_single(dev, dma, len, DMA_TO_DEVICE);
 <li>What is swiotlb and when does it kick in?</li>
 <li>How would you map a scatter-gather list? (<code>dma_map_sg()</code>, and why the returned count can be smaller than the input count.)</li>
 <li>Why might <code>dma_alloc_coherent()</code> memory be slow for the CPU to read?</li>
+<li><a href="/interview/cxl-vs-pcie/">How does CXL make device access to host memory coherent?</a></li>
 </ul>
   
 </article>
-<section class="related"><h2>$ ls ../related/</h2><ul><li><a href="/interview/pcie-bar-mmio/">What is a PCIe BAR and how does a Linux driver access it?</a></li><li><a href="/interview/pcie-posted-writes-read-back/">Why do drivers read back a register right after writing it?</a></li><li><a href="/interview/pcie-link-downtraining/">A PCIe link trains at Gen1 x1 instead of Gen3 x4. How do you debug it?</a></li><li><a href="/interview/spinlock-vs-mutex/">Spinlock vs mutex in the Linux kernel - when do you use each?</a></li></ul></section>
+<section class="related"><h2>$ ls ../related/</h2><ul><li><a href="/interview/pcie-bar-mmio/">What is a PCIe BAR and how does a Linux driver access it?</a></li><li><a href="/interview/pcie-protocol-layers/">What are the three layers of the PCIe protocol stack?</a></li><li><a href="/interview/pcie-config-space/">What is in PCIe configuration space?</a></li><li><a href="/interview/pcie-posted-writes-read-back/">Why do drivers read back a register right after writing it?</a></li><li><a href="/interview/pcie-tlp-structure/">What is in a PCIe TLP header?</a></li></ul></section>
 
 <section class="signup" id="signup">
   <h2>$ subscribe --weekly-bug</h2>

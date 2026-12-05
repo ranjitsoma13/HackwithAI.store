@@ -71,3 +71,5 @@ Key points to mention:
 - Why must the BAR address be aligned to its size?
 - What is the difference between the BAR's bus address and the CPU physical address? (They differ on some SoCs with address translation in the host bridge.)
 - What does Resizable BAR do, and why do GPUs care?
+- [What else is in PCIe configuration space?](/interview/pcie-config-space/)
+- [How does enumeration assign BAR addresses and bridge windows?](/interview/pcie-topology-enumeration/)
