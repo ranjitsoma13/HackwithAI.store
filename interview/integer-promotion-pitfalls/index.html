@@ -55,6 +55,13 @@ article code { font-variant-ligatures:none; font-family:'JetBrains Mono',monospa
 article pre { background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--cyan); padding:1rem 1.1rem;
               overflow-x:auto; margin:0 0 1.25rem; line-height:1.55; }
 article pre code { background:none; padding:0; font-size:.8rem; }
+pre .comment { color:var(--muted); } pre .keyword { color:#FF7B72; } pre .fn { color:#D2A8FF; } pre .str { color:#A5D6FF; }
+.opts { list-style:none; margin:0 0 1.25rem; padding:0; }
+.opts li { border:1px solid var(--border); padding:.55rem .8rem; margin-bottom:.5rem; font-family:'JetBrains Mono',monospace; font-size:.82rem; color:#C9D1D9; }
+details.reveal { border:1px solid var(--border); background:var(--bg2); padding:1rem 1.25rem; margin-bottom:2rem; }
+details.reveal summary { cursor:pointer; font-family:'JetBrains Mono',monospace; font-size:.85rem; color:var(--cyan); }
+details.reveal[open] summary { margin-bottom:1rem; }
+details.reveal .correct { color:var(--green); font-weight:600; }
 article table { border-collapse:collapse; width:100%; margin:0 0 1.25rem; font-size:.85rem; display:block; overflow-x:auto; }
 article th, article td { border:1px solid var(--border); padding:.45rem .65rem; text-align:left; vertical-align:top; }
 article th { background:var(--bg2); font-family:'JetBrains Mono',monospace; font-size:.75rem; }
@@ -90,7 +97,7 @@ footer { text-align:center; font-family:'JetBrains Mono',monospace; font-size:.7
          padding:2rem 1rem; border-top:1px solid var(--border); }
 footer a { color:var(--muted); }
 </style>
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "What will this C code print? Integer promotion and signed/unsigned pitfalls", "item": "https://hackwithai.store/interview/integer-promotion-pitfalls/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "What will this C code print? Integer promotion and signed/unsigned pitfalls", "description": "C integer promotion traps that show up in embedded interviews - uint8_t arithmetic, bitwise NOT on small types, signed vs unsigned comparisons, shift overflow and uint16_t multiplication.", "dateModified": "2026-11-30", "mainEntityOfPage": "https://hackwithai.store/interview/integer-promotion-pitfalls/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "What will this C code print? Integer promotion and signed/unsigned pitfalls", "item": "https://hackwithai.store/interview/integer-promotion-pitfalls/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "What will this C code print? Integer promotion and signed/unsigned pitfalls", "description": "C integer promotion traps that show up in embedded interviews - uint8_t arithmetic, bitwise NOT on small types, signed vs unsigned comparisons, shift overflow and uint16_t multiplication.", "dateModified": "2026-12-04", "mainEntityOfPage": "https://hackwithai.store/interview/integer-promotion-pitfalls/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
 </head>
 <body>
 <nav>
@@ -192,7 +199,7 @@ if (c == 0xFF) puts(&quot;match&quot;);
 </script>
 
 </main>
-<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · built by an engineer · Bay Area</footer>
+<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>
 <script data-goatcounter="https://hackwithai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

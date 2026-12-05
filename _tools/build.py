@@ -1,7 +1,17 @@
 #!/usr/bin/env python3
-"""Generate the interview-question pages from _content/interview/*.md.
+"""Build the generated parts of hackwithai.store.
 
-Each source file has front matter:
+1. Interview questions: _content/interview/*.md -> interview/<slug>/index.html + interview/index.html
+2. Weekly challenges:   _content/challenges/week-NN.md
+     - the highest week is "this week": rendered into index.html between the CHALLENGE markers
+     - earlier weeks get an archive page with the answer: challenges/week-N/index.html
+     - the previous week's answer is rendered into welcome.html between the LAST-ANSWER markers
+     - challenges/index.html lists them all
+3. sitemap.xml
+
+Usage: python3 _tools/build.py      (needs: pip install markdown)
+
+Interview question front matter:
   title:       the question (also the page <h1>)
   slug:        URL slug -> /interview/<slug>/
   topic:       one of TOPICS below
@@ -10,8 +20,11 @@ Each source file has front matter:
   answer:      one- or two-sentence short answer shown at the top
   field_note:  optional, your own war story; shown only when filled in
 
-Writes interview/<slug>/index.html, interview/index.html and refreshes sitemap.xml.
-Usage: python3 _tools/build_interview.py      (needs: pip install markdown)
+Challenge front matter (body = one ```c block, then a line "<!-- answer -->", then the write-up):
+  week, title, topic, description, date (YYYY-MM-DD, optional)
+  A, B, C, D:  the four options
+  correct:     A | B | C | D
+  verdict:     two or three sentences shown when someone picks an answer on the homepage
 """
 import datetime
 import html
@@ -30,6 +43,8 @@ SITE = "https://hackwithai.store"
 TOPICS = ["PCIe & DMA", "Linux device drivers", "Interrupts & concurrency", "Embedded C", "RTOS"]
 LEVELS = {"Junior": 0, "Mid": 1, "Senior": 2}
 TODAY = datetime.date.today().isoformat()
+CH_SRC = ROOT / "_content" / "challenges"
+CH_OUT = ROOT / "challenges"
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' "
            "height='32' rx='6' fill='%230D1117'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' "
@@ -73,6 +88,13 @@ article code { font-variant-ligatures:none; font-family:'JetBrains Mono',monospa
 article pre { background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--cyan); padding:1rem 1.1rem;
               overflow-x:auto; margin:0 0 1.25rem; line-height:1.55; }
 article pre code { background:none; padding:0; font-size:.8rem; }
+pre .comment { color:var(--muted); } pre .keyword { color:#FF7B72; } pre .fn { color:#D2A8FF; } pre .str { color:#A5D6FF; }
+.opts { list-style:none; margin:0 0 1.25rem; padding:0; }
+.opts li { border:1px solid var(--border); padding:.55rem .8rem; margin-bottom:.5rem; font-family:'JetBrains Mono',monospace; font-size:.82rem; color:#C9D1D9; }
+details.reveal { border:1px solid var(--border); background:var(--bg2); padding:1rem 1.25rem; margin-bottom:2rem; }
+details.reveal summary { cursor:pointer; font-family:'JetBrains Mono',monospace; font-size:.85rem; color:var(--cyan); }
+details.reveal[open] summary { margin-bottom:1rem; }
+details.reveal .correct { color:var(--green); font-weight:600; }
 article table { border-collapse:collapse; width:100%; margin:0 0 1.25rem; font-size:.85rem; display:block; overflow-x:auto; }
 article th, article td { border:1px solid var(--border); padding:.45rem .65rem; text-align:left; vertical-align:top; }
 article th { background:var(--bg2); font-family:'JetBrains Mono',monospace; font-size:.75rem; }
@@ -185,7 +207,7 @@ def page(title, description, path, body, jsonld):
 <main>
 {body}
 </main>
-<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · built by an engineer · Bay Area</footer>
+<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>
 <script data-goatcounter="https://hackwithai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
@@ -274,8 +296,194 @@ engineer would answer them: what actually happens in the hardware, the code, and
     return page("Embedded & Linux Kernel Interview Questions (with Answers) | HackWithAI", desc, "/interview/", body, ld)
 
 
+# ---------------------------------------------------------------- weekly challenges
+
+C_WORDS = set("""auto break case char const continue default do double else enum extern float for goto if inline int
+long register return short signed sizeof static struct switch typedef union unsigned void volatile while bool
+size_t ssize_t uint8_t uint16_t uint32_t uint64_t int8_t int16_t int32_t int64_t u8 u16 u32 u64 s8 s16 s32 s64
+dma_addr_t irqreturn_t""".split())
+C_TOKEN = re.compile(r'(?P<c>//[^\n]*|/\*.*?\*/)|(?P<s>"(?:\\.|[^"\\\n])*")|(?P<id>[A-Za-z_]\w*)', re.S)
+
+
+def highlight_c(code):
+    out, pos = [], 0
+    for m in C_TOKEN.finditer(code):
+        out.append(esc(code[pos:m.start()]))
+        t = m.group(0)
+        if m.group("c"):
+            out.append(f'<span class="comment">{esc(t)}</span>')
+        elif m.group("s"):
+            out.append(f'<span class="str">{esc(t)}</span>')
+        elif t in C_WORDS:
+            out.append(f'<span class="keyword">{t}</span>')
+        elif code[m.end():m.end() + 40].lstrip(" ").startswith("("):
+            out.append(f'<span class="fn">{t}</span>')
+        else:
+            out.append(esc(t))
+        pos = m.end()
+    out.append(esc(code[pos:]))
+    return "".join(out)
+
+
+def parse_challenge(path):
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+    if not m:
+        sys.exit(f"{path.name}: missing front matter")
+    c = {}
+    for line in m.group(1).splitlines():
+        k, _, v = line.partition(":")
+        if k.strip():
+            c[k.strip()] = v.strip()
+    for k in ("week", "title", "topic", "description", "A", "B", "C", "D", "correct", "verdict"):
+        if not c.get(k):
+            sys.exit(f"{path.name}: missing '{k}'")
+    if c["correct"] not in "ABCD" or len(c["correct"]) != 1:
+        sys.exit(f"{path.name}: correct must be A, B, C or D")
+    c["week"] = int(c["week"])
+    body = m.group(2)
+    code = re.search(r"```c\n(.*?)\n```", body, re.S)
+    if not code or "<!-- answer -->" not in body:
+        sys.exit(f"{path.name}: needs a ```c block and an <!-- answer --> line")
+    c["code"] = code.group(1)
+    c["writeup"] = body.split("<!-- answer -->", 1)[1]
+    return c
+
+
+def js_str(s):
+    return json.dumps(s, ensure_ascii=False).replace("</", "<\\/")
+
+
+def homepage_block(c):
+    opts = "\n".join(f'      <button class="predict-opt" data-opt="{k}">{k}. {esc(c[k])}</button>' for k in "ABCD")
+    right = f'{c["correct"]}. {c[c["correct"]]}'
+    return f"""<!-- CHALLENGE:START (generated by _tools/build.py from _content/challenges; edit there) -->
+    <span class="predict-label">// weekly challenge #{c['week']} · {esc(c['topic'].lower())}</span>
+    <h2 class="predict-title">Predict the <span class="hi">Bug</span></h2>
+    <p class="predict-desc">One real embedded or kernel bug every week. Read the code, pick an answer, check it. Subscribers get the full write-up with the fix the following week.</p>
+
+<pre class="code-block"><span class="comment">// Week #{c['week']}: {esc(c['title'])}</span>
+
+{highlight_c(c['code'])}</pre>
+
+    <div class="predict-options">
+{opts}
+    </div>
+
+    <div class="predict-result" id="predict-result" role="status" aria-live="polite"></div>
+
+    <div class="predict-leaderboard">
+      // new puzzle every week · <a href="#waitlist">get the write-up in your inbox →</a> · <a href="/challenges/">past challenges →</a>
+    </div>
+    <script>
+    (function () {{
+      var CORRECT = {js_str(c['correct'])}, RIGHT = {js_str(right)}, WHY = {js_str(c['verdict'])};
+      var opts = document.querySelectorAll('.predict-opt'), result = document.getElementById('predict-result');
+      opts.forEach(function (b) {{
+        b.addEventListener('click', function () {{
+          var ok = b.dataset.opt === CORRECT;
+          opts.forEach(function (o) {{ o.disabled = true; if (o.dataset.opt === CORRECT) o.classList.add('correct'); }});
+          if (!ok) b.classList.add('wrong');
+          result.textContent = (ok ? '✓ Correct. ' : '✗ Not quite. The answer is ' + RIGHT + '. ') + WHY;
+          result.style.borderColor = ok ? 'var(--green)' : 'var(--red)';
+          result.classList.add('show');
+          if (window.goatcounter && window.goatcounter.count)
+            window.goatcounter.count({{ path: 'challenge-{c['week']}-' + (ok ? 'right' : 'wrong'), event: true }});
+        }});
+      }});
+    }})();
+    </script>
+    <!-- CHALLENGE:END -->"""
+
+
+def challenge_page(c):
+    path = f"/challenges/week-{c['week']}/"
+    opts = "".join(f"<li>{k}. {esc(c[k])}</li>" for k in "ABCD")
+    date = f'<span class="chip">{esc(c["date"])}</span>' if c.get("date") else ""
+    body = f"""<div class="crumbs"><a href="/">home</a> / <a href="/challenges/">challenges</a> / week {c['week']}</div>
+<article>
+  <h1>Predict the Bug #{c['week']}: {esc(c['title'])}</h1>
+  <div class="chips"><span class="chip">{esc(c['topic'])}</span>{date}</div>
+  <p>What's wrong with this code? Pick an answer before you open the solution.</p>
+  <pre><code>{highlight_c(c['code'])}</code></pre>
+  <ul class="opts">{opts}</ul>
+  <details class="reveal"><summary>Show the answer</summary>
+    <p class="correct">{c['correct']}. {esc(c[c['correct']])}</p>
+    {markdown.markdown(c['writeup'], extensions=["fenced_code", "tables"])}
+  </details>
+</article>
+<section class="related"><h2>$ ls ../more/</h2><ul>
+  <li><a href="/#predict">This week's challenge</a></li>
+  <li><a href="/challenges/">All past challenges</a></li>
+  <li><a href="/interview/">Embedded &amp; kernel interview questions</a></li>
+</ul></section>
+{SIGNUP}"""
+    ld = [crumbs_ld([("Home", "/"), ("Challenges", "/challenges/"), (f"Week {c['week']}", path)])]
+    title = f"Predict the Bug #{c['week']}: {c['title']} | HackWithAI"
+    return path, page(title, c["description"], path, body, ld)
+
+
+def challenges_index(cs):
+    current = cs[-1]
+    items = [f'<li><a href="/#predict"><span class="q">Week #{current["week"]}: {esc(current["title"])}'
+             f'<span class="lvl">this week</span></span><span class="a">{esc(current["topic"])}</span></a></li>']
+    items += [f'<li><a href="/challenges/week-{c["week"]}/"><span class="q">Week #{c["week"]}: {esc(c["title"])}</span>'
+              f'<span class="a">{esc(c["topic"])} · answer and write-up</span></a></li>' for c in reversed(cs[:-1])]
+    body = f"""<div class="crumbs"><a href="/">home</a> / challenges</div>
+<h1>Predict the Bug: past challenges</h1>
+<p class="intro">A real embedded or Linux kernel bug every week. Each one has the code, four options and a full write-up of the fix.</p>
+<section class="topic"><ul class="qlist">{''.join(items)}</ul></section>
+{SIGNUP}"""
+    ld = [crumbs_ld([("Home", "/"), ("Challenges", "/challenges/")])]
+    desc = "Weekly embedded systems and Linux kernel bug challenges with answers: DMA, interrupts, locking, C pitfalls and more."
+    return page("Predict the Bug: Weekly Embedded & Kernel Challenges | HackWithAI", desc, "/challenges/", body, ld)
+
+
+def welcome_block(c):
+    return f"""<!-- LAST-ANSWER:START (generated by _tools/build.py) -->
+  <h2><span class="prompt">$ cat</span> week-{c['week']}-answer.md</h2>
+  <p>Last week's challenge: <strong>{esc(c['title'])}</strong></p>
+  <p><strong>{c['correct']}. {esc(c[c['correct']])}</strong></p>
+  <p>{esc(c['verdict'])}</p>
+  <div class="actions"><a class="btn" href="/challenges/week-{c['week']}/">Full write-up and fix →</a><a class="btn" href="/#predict">Try this week's bug →</a></div>
+  <!-- LAST-ANSWER:END -->"""
+
+
+def replace_marked(path, name, block):
+    text = path.read_text(encoding="utf-8")
+    pat = re.compile(r"<!-- " + name + r":START.*?<!-- " + name + r":END -->", re.S)
+    if len(pat.findall(text)) != 1:
+        sys.exit(f"{path.name}: expected exactly one {name} marker pair")
+    path.write_text(pat.sub(lambda _: block, text), encoding="utf-8")
+
+
+def build_challenges():
+    cs = sorted((parse_challenge(p) for p in CH_SRC.glob("week-*.md")), key=lambda c: c["week"])
+    if not cs:
+        return []
+    if len({c["week"] for c in cs}) != len(cs):
+        sys.exit("duplicate challenge week")
+    if CH_OUT.exists():
+        shutil.rmtree(CH_OUT)
+    paths = []
+    for c in cs[:-1]:
+        path, doc = challenge_page(c)
+        d = ROOT / path.strip("/")
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(doc, encoding="utf-8")
+        paths.append(path)
+    CH_OUT.mkdir(exist_ok=True)
+    (CH_OUT / "index.html").write_text(challenges_index(cs), encoding="utf-8")
+    replace_marked(ROOT / "index.html", "CHALLENGE", homepage_block(cs[-1]))
+    if len(cs) > 1:
+        replace_marked(ROOT / "welcome.html", "LAST-ANSWER", welcome_block(cs[-2]))
+    print(f"challenges: week #{cs[-1]['week']} on homepage, {len(cs) - 1} archived")
+    return ["/challenges/"] + paths
+
+
 def write_sitemap(paths):
-    urls = [("/", "weekly"), ("/interview/", "weekly")] + [(p, "monthly") for p in paths]
+    urls = [("/", "weekly"), ("/interview/", "weekly")] + [(p, "weekly" if p == "/challenges/" else "monthly")
+                                                            for p in paths]
     entries = "".join(f"  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{TODAY}</lastmod>\n"
                       f"    <changefreq>{f}</changefreq>\n  </url>\n" for p, f in urls)
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -299,8 +507,9 @@ def main():
         (d / "index.html").write_text(doc, encoding="utf-8")
         paths.append(path)
     (OUT / "index.html").write_text(build_index(qs), encoding="utf-8")
-    write_sitemap(paths)
-    print(f"built {len(qs)} questions -> interview/, sitemap.xml updated")
+    print(f"interview: {len(qs)} questions")
+    write_sitemap(build_challenges() + paths)
+    print("sitemap.xml updated")
 
 
 if __name__ == "__main__":

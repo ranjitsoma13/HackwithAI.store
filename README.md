@@ -15,6 +15,13 @@ Everything is configured in one place: the `CONFIG` block near the bottom of `in
 
 ## Weekly routine
 
-1. Update the Predict-the-Bug code, options and explanation in `index.html` (search for `Week #`).
-2. Bump `<lastmod>` in `sitemap.xml`.
-3. Email the puzzle to the list.
+1. Copy the latest `_content/challenges/week-NN.md` to the next number and write the new bug: the code, options A-D, `correct`, a short `verdict`, and a full write-up after the `<!-- answer -->` line.
+2. Run `python3 _tools/build.py`. The new week goes on the homepage, last week moves to `/challenges/week-N/` with its answer, the welcome page shows last week's answer, and `sitemap.xml` is refreshed.
+3. Commit and push.
+4. Send a Kit broadcast: this week's puzzle plus a link to last week's write-up.
+
+## Interview questions
+
+Add a file to `_content/interview/` (copy an existing one), run `python3 _tools/build.py`, commit and push. Fill in `field_note:` with your own experience to show a "from the field" box on that page.
+
+Never edit `interview/`, `challenges/`, the CHALLENGE block in `index.html` or the LAST-ANSWER block in `welcome.html` by hand: the build overwrites them.
