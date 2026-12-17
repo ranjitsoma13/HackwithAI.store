@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Predict the Bug #5: I2C bus timeout - why does recovery sometimes hang? | HackWithAI</title>
+  <meta name="description" content="Predict the Bug #5 - a Cortex-M I2C driver polls with a 16-bit timer timeout that never fires after the counter wraps. Find the integer promotion bug and the fix." />
+  <link rel="canonical" href="https://hackwithai.store/challenges/week-5/" />
+  <meta name="theme-color" content="#0D1117" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HackWithAI" />
+  <meta property="og:url" content="https://hackwithai.store/challenges/week-5/" />
+  <meta property="og:title" content="Predict the Bug #5: I2C bus timeout - why does recovery sometimes hang? | HackWithAI" />
+  <meta property="og:description" content="Predict the Bug #5 - a Cortex-M I2C driver polls with a 16-bit timer timeout that never fires after the counter wraps. Find the integer promotion bug and the fix." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D1117'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%2300D4FF'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+:root { --bg:#0D1117; --bg2:#161B22; --bg3:#21262D; --cyan:#00D4FF; --amber:#F5A623; --green:#3FB950;
+        --text:#E6EDF3; --muted:#8B949E; --border:#30363D; --red:#F85149; }
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.75; }
+a { color:var(--cyan); }
+nav { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.1rem 1rem;
+      border-bottom:1px solid var(--border); flex-wrap:wrap; }
+nav .logo { font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--cyan); text-decoration:none; }
+nav .logo span { color:var(--text); }
+nav ul { display:flex; gap:1.25rem; list-style:none; align-items:center; font-size:.85rem; flex-wrap:wrap; }
+nav ul a { color:var(--muted); text-decoration:none; }
+nav ul a:hover, nav ul a[aria-current] { color:var(--text); }
+nav ul a.cta { color:var(--bg); background:var(--cyan); padding:.35rem .8rem; font-weight:600; }
+main { max-width:760px; margin:0 auto; padding:2.5rem 1rem 4rem; }
+.crumbs { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--muted); margin-bottom:1.25rem; }
+.crumbs a { color:var(--muted); text-decoration:none; } .crumbs a:hover { color:var(--cyan); }
+h1 { font-family:'JetBrains Mono',monospace; font-size:clamp(1.4rem,4.5vw,2rem); line-height:1.25; margin-bottom:1rem; }
+.chips { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.75rem; }
+.chip { font-family:'JetBrains Mono',monospace; font-size:.68rem; padding:.15rem .55rem; border:1px solid var(--border); color:var(--muted); }
+.chip.level { color:var(--amber); border-color:rgba(245,166,35,.4); }
+.card { background:var(--bg2); border:1px solid var(--border); padding:1.1rem 1.25rem; margin-bottom:2rem; }
+.card .label { font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--green); display:block; margin-bottom:.35rem; }
+.card.short { border-left:3px solid var(--cyan); }
+.card.field { border-left:3px solid var(--amber); }
+.card.field .label { color:var(--amber); }
+.card p { margin:0; }
+article h2 { font-family:'JetBrains Mono',monospace; font-size:1.1rem; margin:2.25rem 0 .75rem; }
+article h3 { font-size:1rem; margin:1.5rem 0 .5rem; }
+article p, article li { color:#C9D1D9; }
+article p { margin-bottom:1rem; }
+article ul, article ol { margin:0 0 1rem 1.4rem; }
+article li { margin-bottom:.35rem; }
+article strong { color:var(--text); }
+article code { font-variant-ligatures:none; font-family:'JetBrains Mono',monospace; font-size:.85em; background:var(--bg3); padding:.05rem .3rem; }
+article pre { background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--cyan); padding:1rem 1.1rem;
+              overflow-x:auto; margin:0 0 1.25rem; line-height:1.55; }
+article pre code { background:none; padding:0; font-size:.8rem; }
+pre .comment { color:var(--muted); } pre .keyword { color:#FF7B72; } pre .fn { color:#D2A8FF; } pre .str { color:#A5D6FF; }
+.opts { list-style:none; margin:0 0 1.25rem; padding:0; }
+.opts li { border:1px solid var(--border); padding:.55rem .8rem; margin-bottom:.5rem; font-family:'JetBrains Mono',monospace; font-size:.82rem; color:#C9D1D9; }
+details.reveal { border:1px solid var(--border); background:var(--bg2); padding:1rem 1.25rem; margin-bottom:2rem; }
+details.reveal summary { cursor:pointer; font-family:'JetBrains Mono',monospace; font-size:.85rem; color:var(--cyan); }
+details.reveal[open] summary { margin-bottom:1rem; }
+details.reveal .correct { color:var(--green); font-weight:600; }
+article table { border-collapse:collapse; width:100%; margin:0 0 1.25rem; font-size:.85rem; display:block; overflow-x:auto; }
+article th, article td { border:1px solid var(--border); padding:.45rem .65rem; text-align:left; vertical-align:top; }
+article th { background:var(--bg2); font-family:'JetBrains Mono',monospace; font-size:.75rem; }
+.related { margin-top:3rem; }
+.related h2, .signup h2 { font-family:'JetBrains Mono',monospace; font-size:1rem; margin-bottom:.75rem; }
+.related ul { list-style:none; }
+.related li { border-top:1px solid var(--border); }
+.related li a { display:block; padding:.6rem 0; color:var(--text); text-decoration:none; }
+.related li a:hover { color:var(--cyan); }
+.signup { margin-top:3rem; background:var(--bg2); border:1px solid var(--border); padding:1.5rem 1.25rem; }
+.signup p { color:var(--muted); margin-bottom:1rem; font-size:.9rem; }
+.signup form { display:flex; gap:.5rem; flex-wrap:wrap; }
+.signup input { flex:1 1 220px; background:var(--bg); border:1px solid var(--border); color:var(--text);
+                font-family:'JetBrains Mono',monospace; font-size:.85rem; padding:.6rem .8rem; }
+.signup input:focus { outline:none; border-color:var(--cyan); }
+.signup button { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:.8rem; background:var(--cyan);
+                 color:var(--bg); border:0; padding:.6rem 1.1rem; cursor:pointer; }
+.signup button:disabled { opacity:.6; }
+.signup .msg { margin:.75rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.78rem; min-height:1em; }
+.signup .msg.ok { color:var(--green); } .signup .msg.err { color:var(--red); }
+.topic { margin-top:2.5rem; }
+.topic h2 { font-family:'JetBrains Mono',monospace; font-size:1.05rem; margin-bottom:.5rem; }
+.topic h2 .prompt { color:var(--muted); font-weight:400; }
+.qlist { list-style:none; }
+.qlist li { border-top:1px solid var(--border); }
+.qlist a { display:block; padding:.85rem 0; text-decoration:none; }
+.qlist .q { color:var(--text); font-weight:600; display:block; }
+.qlist a:hover .q { color:var(--cyan); }
+.qlist .a { color:var(--muted); font-size:.85rem; display:block; margin-top:.2rem; }
+.qlist .lvl { font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--amber); margin-left:.5rem; font-weight:400; }
+.intro { color:var(--muted); }
+footer { text-align:center; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted);
+         padding:2rem 1rem; border-top:1px solid var(--border); }
+footer a { color:var(--muted); }
+</style>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Challenges", "item": "https://hackwithai.store/challenges/"}, {"@type": "ListItem", "position": 3, "name": "Week 5", "item": "https://hackwithai.store/challenges/week-5/"}]}]</script>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/">hack<span>with</span>ai</a>
+  <ul>
+    <li><a href="/interview/">Interview Qs</a></li>
+    <li><a href="/#packs">Prompt Packs</a></li>
+    <li><a href="/#predict">Predict the Bug</a></li>
+    <li><a class="cta" href="#signup">Weekly bug</a></li>
+  </ul>
+</nav>
+<main>
+<div class="crumbs"><a href="/">home</a> / <a href="/challenges/">challenges</a> / week 5</div>
+<article>
+  <h1>Predict the Bug #5: I2C bus timeout - why does recovery sometimes hang?</h1>
+  <div class="chips"><span class="chip">Embedded C</span><span class="chip">2026-12-11</span></div>
+  <p>What's wrong with this code? Pick an answer before you open the solution.</p>
+  <pre><code>#include &lt;stdbool.h&gt;
+#include &lt;stdint.h&gt;
+
+<span class="comment">/* 16-bit free-running hardware timer, 1 tick = 1 us, wraps every 65.536 ms */</span>
+<span class="keyword">static</span> <span class="keyword">inline</span> <span class="keyword">uint16_t</span> <span class="fn">timer_us</span>(<span class="keyword">void</span>)
+{
+    <span class="keyword">return</span> (<span class="keyword">uint16_t</span>)TIMER-&gt;COUNT;
+}
+
+<span class="comment">/* Poll an I2C status flag. Returns false on timeout so the caller can
+ * reset the peripheral and clock out a stuck slave. */</span>
+<span class="keyword">bool</span> <span class="fn">i2c_wait_flag</span>(<span class="keyword">volatile</span> <span class="keyword">uint32_t</span> *sr, <span class="keyword">uint32_t</span> flag, <span class="keyword">uint16_t</span> timeout_us)
+{
+    <span class="keyword">uint16_t</span> start = <span class="fn">timer_us</span>();
+
+    <span class="keyword">while</span> (!(*sr &amp; flag)) {
+        <span class="keyword">if</span> (<span class="fn">timer_us</span>() - start &gt;= timeout_us)
+            <span class="keyword">return</span> false;
+    }
+    <span class="keyword">return</span> true;
+}</code></pre>
+  <ul class="opts"><li>A. The status register read needs a __DSB() barrier, or the loop can keep seeing a stale value</li><li>B. Reading the 16-bit counter can tear unless interrupts are disabled around it</li><li>C. The subtraction is done in int, so after the counter wraps the elapsed time goes negative and the timeout never fires</li><li>D. A uint16_t timeout_us silently truncates any timeout longer than 65 ms</li></ul>
+  <details class="reveal"><summary>Show the answer</summary>
+    <p class="correct">C. The subtraction is done in int, so after the counter wraps the elapsed time goes negative and the timeout never fires</p>
+    <h2>What goes wrong</h2>
+<p>On a Cortex-M (or any target where <code>int</code> is 32 bits), C promotes both <code>uint16_t</code> operands to <code>int</code> before subtracting. So <code>timer_us() - start</code> is a signed 32-bit result, not a 16-bit one, and <code>timeout_us</code> is promoted to <code>int</code> too.</p>
+<p>As long as the counter doesn't wrap during the wait, the difference is a small positive number and everything works. Now take <code>start = 65000</code> and <code>timeout_us = 1000</code>:</p>
+<ol>
+<li>While the counter runs from 65000 to 65535, the difference is 0..535. No timeout yet.</li>
+<li>The counter wraps to 0. The difference is now <code>0 - 65000 = -65000</code>, which is less than 1000.</li>
+<li>It stays negative until the counter climbs back to 65000, then the cycle repeats. The difference never gets past 535.</li>
+</ol>
+<p>If the flag arrives, the loop exits normally, so the normal path never shows the bug. It only bites when the bus is actually stuck (a slave holding SDA low after a brown-out or a glitch) <strong>and</strong> the wait started within <code>timeout_us</code> of the wrap. With a 1 ms timeout that is about 1.5% of stuck-bus events. Your bench test of the recovery path passes almost every time. In the field, the board that should have reset the I2C peripheral and carried on hangs until the watchdog fires (if there is one).</p>
+<p>The same code is correct on 16-bit MCUs such as MSP430 or AVR. There <code>int</code> is 16 bits and cannot hold every <code>uint16_t</code> value, so the operands are promoted to <code>unsigned int</code> and the subtraction wraps modulo 65536 as intended. Code ported from a 16-bit part to a 32-bit one is a common way to pick up this bug.</p>
+<h2>The fix</h2>
+<p>Convert the difference back to the counter's width, so it wraps the way the counter does:</p>
+<pre><code class="language-c">    while (!(*sr &amp; flag)) {
+        if ((uint16_t)(timer_us() - start) &gt;= timeout_us)
+            return false;
+    }
+</code></pre>
+<p>Converting a negative <code>int</code> to <code>uint16_t</code> is well defined (it is reduced modulo 65536), so <code>(uint16_t)(5 - 65000)</code> is 541, the real elapsed time. This is correct as long as the timeout is shorter than one counter period and the loop gets to check at least once per period. If it can be preempted for longer than 65 ms, use a 32-bit timer instead.</p>
+<p>A small helper keeps the cast in one place:</p>
+<pre><code class="language-c">static inline uint16_t elapsed_us(uint16_t start)
+{
+    return (uint16_t)(timer_us() - start);
+}
+</code></pre>
+<h2>How you'd catch it before shipping</h2>
+<ul>
+<li>Unit test the elapsed-time logic on your host with values that straddle the wrap, e.g. <code>start = 0xFFF0</code>, <code>now = 0x0010</code>. A desktop compiler has a 32-bit <code>int</code> too, so it reproduces the bug.</li>
+<li>On the target, write the timer counter to a value just below <code>0xFFFF</code> before running the stuck-bus test (most MCU timers let you write the count register). That turns a 1.5% failure into 100%.</li>
+</ul>
+<h2>Why not the other options?</h2>
+<ul>
+<li><strong>A.</strong> <code>sr</code> points to <code>volatile</code>, so every loop iteration does a real load from the register. Device memory on Cortex-M isn't cached, so polling a status bit doesn't need a barrier.</li>
+<li><strong>B.</strong> A 32-bit CPU reads the counter register with a single load, so it can't tear. The counter is updated by hardware, not by an interrupt handler, so there is nothing to protect.</li>
+<li><strong>D.</strong> True, the largest timeout is 65535 µs, but that's a limit of the API, set by the 16-bit counter anyway. It doesn't explain a hang.</li>
+</ul>
+<p>More on this: <a href="/interview/integer-promotion-pitfalls/">What will this C code print? Integer promotion and signed/unsigned pitfalls</a>.</p>
+  </details>
+</article>
+<section class="related"><h2>$ ls ../more/</h2><ul>
+  <li><a href="/#predict">This week's challenge</a></li>
+  <li><a href="/challenges/">All past challenges</a></li>
+  <li><a href="/interview/">Embedded &amp; kernel interview questions</a></li>
+</ul></section>
+
+<section class="signup" id="signup">
+  <h2>$ subscribe --weekly-bug</h2>
+  <p>One real embedded or kernel bug every week, with the answer the week after. Good interview practice, and free.</p>
+  <form id="signup-form" novalidate>
+    <input id="signup-email" type="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required />
+    <button type="submit">Send me the bug</button>
+  </form>
+  <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
+</section>
+<script>
+(function () {
+  const ACTION = 'https://app.kit.com/forms/10262468/subscriptions';
+  const form = document.getElementById('signup-form'), input = document.getElementById('signup-email'),
+        msg = document.getElementById('signup-msg');
+  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + c; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
+    const btn = form.querySelector('button'); btn.disabled = true;
+    try {
+      const body = new FormData(); body.append('email', email); body.append('email_address', email);
+      await fetch(ACTION, { method: 'POST', body, mode: 'no-cors' });
+      say("✓ You're on the list. Check your inbox to confirm.", 'ok'); form.reset();
+      if (window.goatcounter && window.goatcounter.count)
+        window.goatcounter.count({ path: 'waitlist-signup-interview', event: true });
+    } catch (err) { say('Something went wrong, please try again.', 'err'); }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+
+</main>
+<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>
+<script data-goatcounter="https://hackwithai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
