@@ -25,3 +25,7 @@ Everything is configured in one place: the `CONFIG` block near the bottom of `in
 Add a file to `_content/interview/` (copy an existing one), run `python3 _tools/build.py`, commit and push. Fill in `field_note:` with your own experience to show a "from the field" box on that page.
 
 Never edit `interview/`, `challenges/`, the CHALLENGE block in `index.html` or the LAST-ANSWER block in `welcome.html` by hand: the build overwrites them.
+
+## Free prompt samples
+
+`_content/prompts/<slug>.md` holds the free sample prompts for each pack (4 per pack), and `python3 _tools/build.py` turns them into `/prompts/` and `/prompts/<slug>/`. Only the samples belong here. The full packs stay in the private `hackwithai-products` folder, because anything in this repo is public. To change a sample, copy a different prompt from the private pack into the file, keep the `<!-- contents -->` list in sync, and rebuild.

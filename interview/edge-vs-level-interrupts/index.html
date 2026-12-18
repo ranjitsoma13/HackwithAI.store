@@ -96,6 +96,15 @@ article th { background:var(--bg2); font-family:'JetBrains Mono',monospace; font
 footer { text-align:center; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted);
          padding:2rem 1rem; border-top:1px solid var(--border); }
 footer a { color:var(--muted); }
+article pre { position:relative; }
+.copy { position:absolute; top:.5rem; right:.5rem; font-family:'JetBrains Mono',monospace; font-size:.68rem;
+        background:var(--bg3); color:var(--muted); border:1px solid var(--border); padding:.15rem .55rem; cursor:pointer; }
+.copy:hover { color:var(--cyan); border-color:var(--cyan); }
+article pre.has-copy { padding-top:2.25rem; white-space:pre-wrap; word-break:break-word; }
+.card.howto ol { margin:.25rem 0 0 1.2rem; color:#C9D1D9; font-size:.9rem; }
+.card.howto li { margin-bottom:.25rem; }
+.toc li { color:var(--muted); font-size:.88rem; }
+.toc em { color:var(--green); font-style:normal; }
 </style>
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "Edge-triggered vs level-triggered interrupts - what is the difference?", "item": "https://hackwithai.store/interview/edge-vs-level-interrupts/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "Edge-triggered vs level-triggered interrupts - what is the difference?", "description": "Edge vs level-triggered interrupts explained - missed and coalesced edges, interrupt storms, shared interrupt lines, and the right order to clear the source.", "dateModified": "2026-12-17", "mainEntityOfPage": "https://hackwithai.store/interview/edge-vs-level-interrupts/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
 </head>
@@ -104,7 +113,7 @@ footer a { color:var(--muted); }
   <a class="logo" href="/">hack<span>with</span>ai</a>
   <ul>
     <li><a href="/interview/">Interview Qs</a></li>
-    <li><a href="/#packs">Prompt Packs</a></li>
+    <li><a href="/prompts/">Prompt Packs</a></li>
     <li><a href="/#predict">Predict the Bug</a></li>
     <li><a class="cta" href="#signup">Weekly bug</a></li>
   </ul>
@@ -193,7 +202,7 @@ footer a { color:var(--muted); }
 </script>
 
 </main>
-<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>
+<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/prompts/">free prompts</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>
 <script data-goatcounter="https://hackwithai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

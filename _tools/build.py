@@ -45,6 +45,9 @@ LEVELS = {"Junior": 0, "Mid": 1, "Senior": 2}
 TODAY = datetime.date.today().isoformat()
 CH_SRC = ROOT / "_content" / "challenges"
 CH_OUT = ROOT / "challenges"
+PR_SRC = ROOT / "_content" / "prompts"
+PR_OUT = ROOT / "prompts"
+PACK_ORDER = ["pcie-dma", "gpio-irq", "linux-kernel", "linux-setup", "c-code-review", "tech-writing", "ai-chef", "prompt-eng"]
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' "
            "height='32' rx='6' fill='%230D1117'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' "
@@ -129,6 +132,15 @@ article th { background:var(--bg2); font-family:'JetBrains Mono',monospace; font
 footer { text-align:center; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted);
          padding:2rem 1rem; border-top:1px solid var(--border); }
 footer a { color:var(--muted); }
+article pre { position:relative; }
+.copy { position:absolute; top:.5rem; right:.5rem; font-family:'JetBrains Mono',monospace; font-size:.68rem;
+        background:var(--bg3); color:var(--muted); border:1px solid var(--border); padding:.15rem .55rem; cursor:pointer; }
+.copy:hover { color:var(--cyan); border-color:var(--cyan); }
+article pre.has-copy { padding-top:2.25rem; white-space:pre-wrap; word-break:break-word; }
+.card.howto ol { margin:.25rem 0 0 1.2rem; color:#C9D1D9; font-size:.9rem; }
+.card.howto li { margin-bottom:.25rem; }
+.toc li { color:var(--muted); font-size:.88rem; }
+.toc em { color:var(--green); font-style:normal; }
 """
 
 SIGNUP = """
@@ -199,7 +211,7 @@ def page(title, description, path, body, jsonld):
   <a class="logo" href="/">hack<span>with</span>ai</a>
   <ul>
     <li><a href="/interview/"{' aria-current="page"' if path == '/interview/' else ''}>Interview Qs</a></li>
-    <li><a href="/#packs">Prompt Packs</a></li>
+    <li><a href="/prompts/"{' aria-current="page"' if path.startswith('/prompts/') else ''}>Prompt Packs</a></li>
     <li><a href="/#predict">Predict the Bug</a></li>
     <li><a class="cta" href="#signup">Weekly bug</a></li>
   </ul>
@@ -207,7 +219,7 @@ def page(title, description, path, body, jsonld):
 <main>
 {body}
 </main>
-<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>
+<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/prompts/">free prompts</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>
 <script data-goatcounter="https://hackwithai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
@@ -294,6 +306,104 @@ engineer would answer them: what actually happens in the hardware, the code, and
     desc = ("Embedded systems and Linux kernel interview questions with detailed answers: PCIe, DMA, device drivers, "
             "interrupts, memory barriers, embedded C and RTOS.")
     return page("Embedded & Linux Kernel Interview Questions (with Answers) | HackWithAI", desc, "/interview/", body, ld)
+
+
+# ---------------------------------------------------------------- free prompt samples
+
+COPY_JS = """<script>
+document.querySelectorAll('article pre').forEach(pre => {
+  const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'copy';
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'copied'; }
+    catch (e) { b.textContent = 'select + copy'; }
+    setTimeout(() => { b.textContent = 'copy'; }, 1500);
+  });
+  pre.classList.add('has-copy');
+  pre.appendChild(b);
+});
+</script>"""
+
+
+def parse_pack(path):
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+    if not m:
+        sys.exit(f"{path.name}: missing front matter")
+    meta = dict(line.split(": ", 1) for line in m.group(1).splitlines() if ": " in line)
+    for k in ("title", "slug", "tag", "tagname", "total", "samples", "description"):
+        if not meta.get(k):
+            sys.exit(f"{path.name}: missing '{k}'")
+    if meta["slug"] not in PACK_ORDER:
+        sys.exit(f"{path.name}: unknown pack slug {meta['slug']!r}")
+    prompts, _, contents = m.group(2).partition("<!-- contents -->")
+    meta.update(prompts=prompts, contents=contents, n=len(meta["samples"].split(",")))
+    return meta
+
+
+def pack_page(k, all_packs):
+    path = f"/prompts/{k['slug']}/"
+    md = lambda s: markdown.markdown(s, extensions=["fenced_code", "tables"])
+    others = "".join(f'<li><a href="/prompts/{o["slug"]}/">{esc(o["title"])}: free prompts</a></li>'
+                     for o in all_packs if o is not k)
+    body = f"""<div class="crumbs"><a href="/">home</a> / <a href="/prompts/">prompts</a> / {esc(k['slug'])}</div>
+<article>
+  <h1>{esc(k['title'])}: {k['n']} free prompts</h1>
+  <div class="chips"><span class="chip">{esc(k['tagname'])}</span><span class="chip level">{k['n']} of {k['total']} prompts, free</span></div>
+  <div class="card howto"><span class="label">// how to use these</span><ol>
+    <li>Open a new chat in ChatGPT, Claude, Gemini or any capable model.</li>
+    <li>Paste the first block below to set the context, then the prompt that matches your problem.</li>
+    <li>Replace every <code>[bracket]</code> with real evidence: logs, register dumps, code, numbers.</li>
+    <li>Run the next step it suggests, paste the result back, repeat.</li></ol></div>
+  {md(k['prompts'])}
+  <h2>What's in the full pack</h2>
+  <p>The full {esc(k['title'])} has {k['total']} prompts. It isn't released yet; subscribe below to hear when it is.</p>
+  <div class="toc">{md(k['contents'])}</div>
+</article>
+<section class="related"><h2>$ ls ../other-packs/</h2><ul>{others}</ul></section>
+{SIGNUP}
+{COPY_JS}"""
+    ld = [crumbs_ld([("Home", "/"), ("Free prompts", "/prompts/"), (k["title"], path)]),
+          {"@context": "https://schema.org", "@type": "Article", "headline": f"{k['title']}: free prompts"[:110],
+           "description": k["description"], "dateModified": TODAY, "mainEntityOfPage": SITE + path,
+           "author": {"@type": "Person", "name": "HackWithAI"}}]
+    return path, page(f"{k['title']}: Free AI Prompts | HackWithAI", k["description"], path, body, ld)
+
+
+def packs_index(packs):
+    lis = "".join(
+        f'<li><a href="/prompts/{k["slug"]}/"><span class="q">{esc(k["title"])}'
+        f'<span class="lvl">{k["n"]} free · {k["total"]} in full pack</span></span>'
+        f'<span class="a">{esc(k["description"])}</span></a></li>' for k in packs)
+    body = f"""<div class="crumbs"><a href="/">home</a> / prompts</div>
+<h1>Free AI prompts for engineers</h1>
+<p class="intro">Copy-paste prompts for ChatGPT, Claude and Gemini, written by an embedded engineer: they make the model
+reason from your logs, registers and code instead of giving generic advice. {sum(k['n'] for k in packs)} free prompts from
+{len(packs)} packs.</p>
+<section class="topic"><ul class="qlist">{lis}</ul></section>
+{SIGNUP}"""
+    ld = [crumbs_ld([("Home", "/"), ("Free prompts", "/prompts/")]),
+          {"@context": "https://schema.org", "@type": "ItemList",
+           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/prompts/{k['slug']}/",
+                                "name": k["title"]} for i, k in enumerate(packs)]}]
+    desc = ("Free AI prompts for embedded and Linux engineers: PCIe and DMA debugging, GPIO and interrupts, kernel "
+            "debugging, C code review, technical writing and more. Works with ChatGPT, Claude and Gemini.")
+    return page("Free AI Prompts for Embedded & Linux Engineers | HackWithAI", desc, "/prompts/", body, ld)
+
+
+def build_prompts():
+    packs = sorted((parse_pack(p) for p in PR_SRC.glob("*.md")), key=lambda k: PACK_ORDER.index(k["slug"]))
+    if PR_OUT.exists():
+        shutil.rmtree(PR_OUT)
+    paths = []
+    for k in packs:
+        path, doc = pack_page(k, packs)
+        d = ROOT / path.strip("/")
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(doc, encoding="utf-8")
+        paths.append(path)
+    (PR_OUT / "index.html").write_text(packs_index(packs), encoding="utf-8")
+    print(f"prompts: {len(packs)} packs, {sum(k['n'] for k in packs)} free prompts")
+    return ["/prompts/"] + paths
 
 
 # ---------------------------------------------------------------- weekly challenges
@@ -508,7 +618,7 @@ def main():
         paths.append(path)
     (OUT / "index.html").write_text(build_index(qs), encoding="utf-8")
     print(f"interview: {len(qs)} questions")
-    write_sitemap(build_challenges() + paths)
+    write_sitemap(build_challenges() + build_prompts() + paths)
     print("sitemap.xml updated")
 
 

@@ -373,7 +373,7 @@
   <div class="section-inner">
     <div class="section-head">
       <h2 class="section-title"><span class="prompt">$ ls</span> ./prompt-packs/</h2>
-      <span class="section-sub">Instantly usable · No fluff · Engineer-tested</span>
+      <span class="section-sub">Free sample prompts from every pack · <a href="/prompts/">see all</a></span>
     </div>
     <div class="packs-grid">
 
@@ -385,7 +385,7 @@
           <div>
             <span class="pack-count">30 prompts</span>
           </div>
-          <a class="pack-btn" href="#waitlist" data-buy="pcie-dma">Get pack →</a>
+          <a class="pack-btn" href="/prompts/pcie-dma/" data-buy="pcie-dma">Free prompts →</a>
         </div>
       </div>
 
@@ -397,7 +397,7 @@
           <div>
             <span class="pack-count">25 prompts</span>
           </div>
-          <a class="pack-btn" href="#waitlist" data-buy="gpio-irq">Get pack →</a>
+          <a class="pack-btn" href="/prompts/gpio-irq/" data-buy="gpio-irq">Free prompts →</a>
         </div>
       </div>
 
@@ -409,7 +409,7 @@
           <div>
             <span class="pack-count">28 prompts</span>
           </div>
-          <a class="pack-btn" href="#waitlist" data-buy="linux-kernel">Get pack →</a>
+          <a class="pack-btn" href="/prompts/linux-kernel/" data-buy="linux-kernel">Free prompts →</a>
         </div>
       </div>
 
@@ -421,7 +421,7 @@
           <div>
             <span class="pack-count">20 prompts</span>
           </div>
-          <a class="pack-btn" href="#waitlist" data-buy="linux-setup">Get pack →</a>
+          <a class="pack-btn" href="/prompts/linux-setup/" data-buy="linux-setup">Free prompts →</a>
         </div>
       </div>
 
@@ -433,7 +433,7 @@
           <div>
             <span class="pack-count">22 prompts</span>
           </div>
-          <a class="pack-btn" href="#waitlist" data-buy="c-code-review">Get pack →</a>
+          <a class="pack-btn" href="/prompts/c-code-review/" data-buy="c-code-review">Free prompts →</a>
         </div>
       </div>
 
@@ -445,7 +445,7 @@
           <div>
             <span class="pack-count">20 prompts</span>
           </div>
-          <a class="pack-btn" href="#waitlist" data-buy="tech-writing">Get pack →</a>
+          <a class="pack-btn" href="/prompts/tech-writing/" data-buy="tech-writing">Free prompts →</a>
         </div>
       </div>
 
@@ -457,7 +457,7 @@
           <div>
             <span class="pack-count">15 prompts</span>
           </div>
-          <a class="pack-btn" href="#waitlist" data-buy="ai-chef">Get pack →</a>
+          <a class="pack-btn" href="/prompts/ai-chef/" data-buy="ai-chef">Free prompts →</a>
         </div>
       </div>
 
@@ -469,7 +469,7 @@
           <div>
             <span class="pack-count">25 prompts</span>
           </div>
-          <a class="pack-btn" href="#waitlist" data-buy="prompt-eng">Get pack →</a>
+          <a class="pack-btn" href="/prompts/prompt-eng/" data-buy="prompt-eng">Free prompts →</a>
         </div>
       </div>
 
@@ -645,9 +645,11 @@
       a.href = url;
       a.target = '_blank';
       a.rel = 'noopener';
+    } else if (a.dataset.buy) {
+      // No checkout configured: keep the link to the pack's free sample page.
     } else {
       a.href = '#waitlist';
-      a.textContent = a.dataset.buy ? 'Notify me →' : 'Request →';
+      a.textContent = 'Request →';
       a.addEventListener('click', () => {
         setTimeout(() => document.getElementById('waitlist-email').focus(), 400);
       });

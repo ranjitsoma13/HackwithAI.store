@@ -31,6 +31,51 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://hackwithai.store/prompts/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/prompts/pcie-dma/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/prompts/gpio-irq/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/prompts/linux-kernel/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/prompts/linux-setup/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/prompts/c-code-review/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/prompts/tech-writing/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/prompts/ai-chef/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/prompts/prompt-eng/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://hackwithai.store/interview/pcie-bar-mmio/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
