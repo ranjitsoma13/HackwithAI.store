@@ -62,3 +62,4 @@ These are raw link numbers. Real throughput is lower because of TLP header overh
 - [How does ACK/NAK replay work?](/interview/pcie-ack-nak-replay/)
 - [How does credit-based flow control work?](/interview/pcie-flow-control-credits/)
 - [What does the LTSSM do?](/interview/pcie-ltssm/)
+- [What is the bandwidth of each PCIe generation?](/interview/pcie-generations-bandwidth/)

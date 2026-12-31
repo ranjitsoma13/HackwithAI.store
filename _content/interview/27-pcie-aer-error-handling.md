@@ -73,3 +73,4 @@ cat /sys/bus/pci/devices/0000:01:00.0/aer_dev_fatal
 - [How does ACK/NAK replay produce correctable errors?](/interview/pcie-ack-nak-replay/)
 - [What is a completion and what are UR and CA?](/interview/pcie-tlp-structure/)
 - What is the difference between AER, DPC and EDR (firmware-first)?
+- [What is a completion timeout and how do you debug one?](/interview/pcie-completion-timeout/)

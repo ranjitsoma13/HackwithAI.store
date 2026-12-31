@@ -73,3 +73,4 @@ Key points to mention:
 - What does Resizable BAR do, and why do GPUs care?
 - [What else is in PCIe configuration space?](/interview/pcie-config-space/)
 - [How does enumeration assign BAR addresses and bridge windows?](/interview/pcie-topology-enumeration/)
+- [Walk me through the probe function of a Linux PCIe driver.](/interview/pcie-linux-driver-probe/)

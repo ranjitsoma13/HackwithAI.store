@@ -66,3 +66,4 @@ Mapping performs whatever the platform needs: cache clean for `DMA_TO_DEVICE`, c
 - How would you map a scatter-gather list? (`dma_map_sg()`, and why the returned count can be smaller than the input count.)
 - Why might `dma_alloc_coherent()` memory be slow for the CPU to read?
 - [How does CXL make device access to host memory coherent?](/interview/cxl-vs-pcie/)
+- [How does PCIe DMA work end to end?](/interview/how-pcie-dma-works/)

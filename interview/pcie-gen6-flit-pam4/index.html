@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>What changed in PCIe 6.0 - PAM4, FLIT mode and FEC? | Embedded Interview Questions</title>
+  <meta name="description" content="PCIe 6.0 explained for interviews - why it moved to PAM4 signalling, the 256-byte FLIT layout (TLP, DLP, CRC, FEC bytes), lightweight forward error correction, per-FLIT retry, L0p, and what it means for link and controller design." />
+  <link rel="canonical" href="https://hackwithai.store/interview/pcie-gen6-flit-pam4/" />
+  <meta name="theme-color" content="#0D1117" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HackWithAI" />
+  <meta property="og:url" content="https://hackwithai.store/interview/pcie-gen6-flit-pam4/" />
+  <meta property="og:title" content="What changed in PCIe 6.0 - PAM4, FLIT mode and FEC? | Embedded Interview Questions" />
+  <meta property="og:description" content="PCIe 6.0 explained for interviews - why it moved to PAM4 signalling, the 256-byte FLIT layout (TLP, DLP, CRC, FEC bytes), lightweight forward error correction, per-FLIT retry, L0p, and what it means for link and controller design." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D1117'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%2300D4FF'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+:root { --bg:#0D1117; --bg2:#161B22; --bg3:#21262D; --cyan:#00D4FF; --amber:#F5A623; --green:#3FB950;
+        --text:#E6EDF3; --muted:#8B949E; --border:#30363D; --red:#F85149; }
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.75; }
+a { color:var(--cyan); }
+nav { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.1rem 1rem;
+      border-bottom:1px solid var(--border); flex-wrap:wrap; }
+nav .logo { font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--cyan); text-decoration:none; }
+nav .logo span { color:var(--text); }
+nav ul { display:flex; gap:1.25rem; list-style:none; align-items:center; font-size:.85rem; flex-wrap:wrap; }
+nav ul a { color:var(--muted); text-decoration:none; }
+nav ul a:hover, nav ul a[aria-current] { color:var(--text); }
+nav ul a.cta { color:var(--bg); background:var(--cyan); padding:.35rem .8rem; font-weight:600; }
+main { max-width:760px; margin:0 auto; padding:2.5rem 1rem 4rem; }
+.crumbs { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--muted); margin-bottom:1.25rem; }
+.crumbs a { color:var(--muted); text-decoration:none; } .crumbs a:hover { color:var(--cyan); }
+h1 { font-family:'JetBrains Mono',monospace; font-size:clamp(1.4rem,4.5vw,2rem); line-height:1.25; margin-bottom:1rem; }
+.chips { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.75rem; }
+.chip { font-family:'JetBrains Mono',monospace; font-size:.68rem; padding:.15rem .55rem; border:1px solid var(--border); color:var(--muted); }
+.chip.level { color:var(--amber); border-color:rgba(245,166,35,.4); }
+.card { background:var(--bg2); border:1px solid var(--border); padding:1.1rem 1.25rem; margin-bottom:2rem; }
+.card .label { font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--green); display:block; margin-bottom:.35rem; }
+.card.short { border-left:3px solid var(--cyan); }
+.card.field { border-left:3px solid var(--amber); }
+.card.field .label { color:var(--amber); }
+.card p { margin:0; }
+article h2 { font-family:'JetBrains Mono',monospace; font-size:1.1rem; margin:2.25rem 0 .75rem; }
+article h3 { font-size:1rem; margin:1.5rem 0 .5rem; }
+article p, article li { color:#C9D1D9; }
+article p { margin-bottom:1rem; }
+article ul, article ol { margin:0 0 1rem 1.4rem; }
+article li { margin-bottom:.35rem; }
+article strong { color:var(--text); }
+article code { font-variant-ligatures:none; font-family:'JetBrains Mono',monospace; font-size:.85em; background:var(--bg3); padding:.05rem .3rem; }
+article pre { background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--cyan); padding:1rem 1.1rem;
+              overflow-x:auto; margin:0 0 1.25rem; line-height:1.55; }
+article pre code { background:none; padding:0; font-size:.8rem; }
+pre .comment { color:var(--muted); } pre .keyword { color:#FF7B72; } pre .fn { color:#D2A8FF; } pre .str { color:#A5D6FF; }
+.opts { list-style:none; margin:0 0 1.25rem; padding:0; }
+.opts li { border:1px solid var(--border); padding:.55rem .8rem; margin-bottom:.5rem; font-family:'JetBrains Mono',monospace; font-size:.82rem; color:#C9D1D9; }
+details.reveal { border:1px solid var(--border); background:var(--bg2); padding:1rem 1.25rem; margin-bottom:2rem; }
+details.reveal summary { cursor:pointer; font-family:'JetBrains Mono',monospace; font-size:.85rem; color:var(--cyan); }
+details.reveal[open] summary { margin-bottom:1rem; }
+details.reveal .correct { color:var(--green); font-weight:600; }
+article table { border-collapse:collapse; width:100%; margin:0 0 1.25rem; font-size:.85rem; display:block; overflow-x:auto; }
+article th, article td { border:1px solid var(--border); padding:.45rem .65rem; text-align:left; vertical-align:top; }
+article th { background:var(--bg2); font-family:'JetBrains Mono',monospace; font-size:.75rem; }
+.related { margin-top:3rem; }
+.related h2, .signup h2 { font-family:'JetBrains Mono',monospace; font-size:1rem; margin-bottom:.75rem; }
+.related ul { list-style:none; }
+.related li { border-top:1px solid var(--border); }
+.related li a { display:block; padding:.6rem 0; color:var(--text); text-decoration:none; }
+.related li a:hover { color:var(--cyan); }
+.signup { margin-top:3rem; background:var(--bg2); border:1px solid var(--border); padding:1.5rem 1.25rem; }
+.signup p { color:var(--muted); margin-bottom:1rem; font-size:.9rem; }
+.signup form { display:flex; gap:.5rem; flex-wrap:wrap; }
+.signup input { flex:1 1 220px; background:var(--bg); border:1px solid var(--border); color:var(--text);
+                font-family:'JetBrains Mono',monospace; font-size:.85rem; padding:.6rem .8rem; }
+.signup input:focus { outline:none; border-color:var(--cyan); }
+.signup button { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:.8rem; background:var(--cyan);
+                 color:var(--bg); border:0; padding:.6rem 1.1rem; cursor:pointer; }
+.signup button:disabled { opacity:.6; }
+.signup .msg { margin:.75rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.78rem; min-height:1em; }
+.signup .msg.ok { color:var(--green); } .signup .msg.err { color:var(--red); }
+.topic { margin-top:2.5rem; }
+.topic h2 { font-family:'JetBrains Mono',monospace; font-size:1.05rem; margin-bottom:.5rem; }
+.topic h2 .prompt { color:var(--muted); font-weight:400; }
+.qlist { list-style:none; }
+.qlist li { border-top:1px solid var(--border); }
+.qlist a { display:block; padding:.85rem 0; text-decoration:none; }
+.qlist .q { color:var(--text); font-weight:600; display:block; }
+.qlist a:hover .q { color:var(--cyan); }
+.qlist .a { color:var(--muted); font-size:.85rem; display:block; margin-top:.2rem; }
+.qlist .lvl { font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--amber); margin-left:.5rem; font-weight:400; }
+.intro { color:var(--muted); }
+footer { text-align:center; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted);
+         padding:2rem 1rem; border-top:1px solid var(--border); }
+footer a { color:var(--muted); }
+article pre { position:relative; }
+.copy { position:absolute; top:.5rem; right:.5rem; font-family:'JetBrains Mono',monospace; font-size:.68rem;
+        background:var(--bg3); color:var(--muted); border:1px solid var(--border); padding:.15rem .55rem; cursor:pointer; }
+.copy:hover { color:var(--cyan); border-color:var(--cyan); }
+article pre.has-copy { padding-top:2.25rem; white-space:pre-wrap; word-break:break-word; }
+.card.howto ol { margin:.25rem 0 0 1.2rem; color:#C9D1D9; font-size:.9rem; }
+.card.howto li { margin-bottom:.25rem; }
+.toc li { color:var(--muted); font-size:.88rem; }
+.toc em { color:var(--green); font-style:normal; }
+</style>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "What changed in PCIe 6.0 - PAM4, FLIT mode and FEC?", "item": "https://hackwithai.store/interview/pcie-gen6-flit-pam4/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "What changed in PCIe 6.0 - PAM4, FLIT mode and FEC?", "description": "PCIe 6.0 explained for interviews - why it moved to PAM4 signalling, the 256-byte FLIT layout (TLP, DLP, CRC, FEC bytes), lightweight forward error correction, per-FLIT retry, L0p, and what it means for link and controller design.", "dateModified": "2026-12-31", "mainEntityOfPage": "https://hackwithai.store/interview/pcie-gen6-flit-pam4/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/">hack<span>with</span>ai</a>
+  <ul>
+    <li><a href="/interview/">Interview Qs</a></li>
+    <li><a href="/prompts/">Prompt Packs</a></li>
+    <li><a href="/#predict">Predict the Bug</a></li>
+    <li><a class="cta" href="#signup">Weekly bug</a></li>
+  </ul>
+</nav>
+<main>
+<div class="crumbs"><a href="/">home</a> / <a href="/interview/">interview</a> / pcie &amp; dma</div>
+<article>
+  <h1>What changed in PCIe 6.0 - PAM4, FLIT mode and FEC?</h1>
+  <div class="chips"><span class="chip">PCIe &amp; DMA</span><span class="chip level">Senior</span></div>
+  <div class="card short"><span class="label">// short answer</span><p>PCIe 6.0 doubles the rate to 64 GT/s by switching from NRZ to PAM4 signalling - four voltage levels carrying 2 bits per symbol at the same 32 GBaud as Gen5. PAM4&#x27;s smaller eyes cause far more bit errors, so Gen6 adds lightweight forward error correction and moves to fixed 256-byte FLITs, with CRC and retry handled per FLIT instead of per TLP. It also adds L0p, a low-power mode that turns off lanes without retraining.</p></div>
+  <h2>Why PAM4</h2>
+<p>Doubling NRZ to 64 GBaud would push the signal's frequency to 32 GHz, where channel loss on a circuit board is extreme. <strong>PAM4</strong> keeps the symbol rate at 32 GBaud (like Gen5) and sends 2 bits per symbol using four voltage levels.</p>
+<p>The cost: three stacked eyes, each about a third of the height of one NRZ eye, so a much worse signal-to-noise ratio. The error rate the link is allowed before correction rises from about 10^-12 to about 10^-6 per bit, which needs error correction.</p>
+<h2>The FLIT</h2>
+<p>Every FLIT is <strong>256 bytes</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Bytes</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>236</td>
+<td>TLP data (whole TLPs or pieces of them)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Data link layer payload (ACK/NAK, flow-control information)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>CRC</td>
+</tr>
+<tr>
+<td>6</td>
+<td>FEC (three interleaved ECC groups)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>FEC</strong> fixes most errors with very low added latency (a couple of nanoseconds), because it is deliberately simple.</li>
+<li><strong>CRC</strong> catches what FEC cannot fix, and the receiver asks for a <strong>retry of that FLIT</strong>.</li>
+<li>Per-TLP sequence numbers, LCRC and start/end framing go away; the FLIT carries them once. This makes small TLPs more efficient than in Gen5.</li>
+</ul>
+<h2>FLIT mode vs non-FLIT mode</h2>
+<ul>
+<li>FLIT mode is <strong>required at 64 GT/s</strong> and also usable at lower speeds when both ends support it.</li>
+<li>In FLIT mode the TLP header format changes too: a new layout with optional header content instead of the old prefix system.</li>
+<li>A Gen6 link that trains down to Gen5 speed can keep running in FLIT mode.</li>
+</ul>
+<h2>L0p</h2>
+<p><strong>L0p</strong> lets a link shrink its active width (for example x16 to x4) while traffic keeps flowing, and grow it back without full retraining. Older width changes needed the link to go through Recovery and stop traffic.</p>
+<h2>Gen7</h2>
+<p>PCIe 7.0 (128 GT/s) keeps PAM4 and FLITs and doubles the symbol rate again.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Saying Gen6 doubled the clock. The symbol rate stayed at 32 GBaud; the bits per symbol doubled.</li>
+<li>Thinking FEC replaces retry. FEC handles most errors; CRC plus retry is still the backstop.</li>
+<li>Assuming FLIT mode only exists at 64 GT/s.</li>
+</ul>
+<h2>Follow-up questions</h2>
+<ul>
+<li><a href="/interview/pcie-generations-bandwidth/">What is the bandwidth of each PCIe generation?</a></li>
+<li><a href="/interview/pcie-ack-nak-replay/">How does ACK/NAK replay work before FLIT mode?</a></li>
+<li><a href="/interview/pcie-ltssm/">What does the LTSSM do during equalization?</a></li>
+</ul>
+  
+</article>
+<section class="related"><h2>$ ls ../related/</h2><ul><li><a href="/interview/pcie-bar-mmio/">What is a PCIe BAR and how does a Linux driver access it?</a></li><li><a href="/interview/pcie-protocol-layers/">What are the three layers of the PCIe protocol stack?</a></li><li><a href="/interview/pcie-config-space/">What is in PCIe configuration space?</a></li><li><a href="/interview/pcie-generations-bandwidth/">What is the bandwidth of each PCIe generation, and what does GT/s mean?</a></li><li><a href="/interview/pcie-root-complex-endpoint-switch/">What is the difference between a PCIe root complex, endpoint, switch and bridge?</a></li></ul></section>
+
+<section class="signup" id="signup">
+  <h2>$ subscribe --weekly-bug</h2>
+  <p>One real embedded or kernel bug every week, with the answer the week after. Good interview practice, and free.</p>
+  <form id="signup-form" novalidate>
+    <input id="signup-email" type="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required />
+    <button type="submit">Send me the bug</button>
+  </form>
+  <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
+</section>
+<script>
+(function () {
+  const ACTION = 'https://app.kit.com/forms/10262468/subscriptions';
+  const form = document.getElementById('signup-form'), input = document.getElementById('signup-email'),
+        msg = document.getElementById('signup-msg');
+  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + c; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
+    const btn = form.querySelector('button'); btn.disabled = true;
+    try {
+      const body = new FormData(); body.append('email', email); body.append('email_address', email);
+      await fetch(ACTION, { method: 'POST', body, mode: 'no-cors' });
+      say("✓ You're on the list. Check your inbox to confirm.", 'ok'); form.reset();
+      if (window.goatcounter && window.goatcounter.count)
+        window.goatcounter.count({ path: 'waitlist-signup-interview', event: true });
+    } catch (err) { say('Something went wrong, please try again.', 'err'); }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+
+</main>
+<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/prompts/">free prompts</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>
+<script data-goatcounter="https://hackwithai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

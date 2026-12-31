@@ -106,7 +106,7 @@ article pre.has-copy { padding-top:2.25rem; white-space:pre-wrap; word-break:bre
 .toc li { color:var(--muted); font-size:.88rem; }
 .toc em { color:var(--green); font-style:normal; }
 </style>
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "A PCIe link trains at Gen1 x1 instead of Gen3 x4. How do you debug it?", "item": "https://hackwithai.store/interview/pcie-link-downtraining/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "A PCIe link trains at Gen1 x1 instead of Gen3 x4. How do you debug it?", "description": "Step-by-step approach to debugging PCIe link downtraining - reading LnkCap, LnkSta and LnkCtl2 with lspci, checking both ends, AER errors, equalization and signal integrity.", "dateModified": "2026-12-24", "mainEntityOfPage": "https://hackwithai.store/interview/pcie-link-downtraining/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "A PCIe link trains at Gen1 x1 instead of Gen3 x4. How do you debug it?", "item": "https://hackwithai.store/interview/pcie-link-downtraining/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "A PCIe link trains at Gen1 x1 instead of Gen3 x4. How do you debug it?", "description": "Step-by-step approach to debugging PCIe link downtraining - reading LnkCap, LnkSta and LnkCtl2 with lspci, checking both ends, AER errors, equalization and signal integrity.", "dateModified": "2026-12-31", "mainEntityOfPage": "https://hackwithai.store/interview/pcie-link-downtraining/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
 </head>
 <body>
 <nav>
@@ -171,10 +171,12 @@ sudo lspci -vvv -s 01:00.0 | grep LnkSta
 <li><a href="/interview/pcie-ltssm/">What is LTSSM and which states would you expect to see on a protocol analyzer here?</a></li>
 <li>Why does Gen3 need equalization when Gen1 and Gen2 did not? (8b/10b vs 128b/130b, higher frequency loss.)</li>
 <li>How would you check PERST# timing relative to power and refclk?</li>
+<li><a href="/interview/pcie-bifurcation-lane-reversal/">What are lane bifurcation and lane reversal?</a></li>
+<li><a href="/interview/pcie-retimer-vs-redriver/">When do you need a retimer instead of a redriver?</a></li>
 </ul>
   
 </article>
-<section class="related"><h2>$ ls ../related/</h2><ul><li><a href="/interview/pcie-bar-mmio/">What is a PCIe BAR and how does a Linux driver access it?</a></li><li><a href="/interview/pcie-protocol-layers/">What are the three layers of the PCIe protocol stack?</a></li><li><a href="/interview/pcie-config-space/">What is in PCIe configuration space?</a></li><li><a href="/interview/dma-map-single-vs-dma-alloc-coherent/">What is the difference between dma_map_single() and dma_alloc_coherent()?</a></li><li><a href="/interview/pcie-posted-writes-read-back/">Why do drivers read back a register right after writing it?</a></li></ul></section>
+<section class="related"><h2>$ ls ../related/</h2><ul><li><a href="/interview/pcie-bar-mmio/">What is a PCIe BAR and how does a Linux driver access it?</a></li><li><a href="/interview/pcie-protocol-layers/">What are the three layers of the PCIe protocol stack?</a></li><li><a href="/interview/pcie-config-space/">What is in PCIe configuration space?</a></li><li><a href="/interview/pcie-generations-bandwidth/">What is the bandwidth of each PCIe generation, and what does GT/s mean?</a></li><li><a href="/interview/pcie-root-complex-endpoint-switch/">What is the difference between a PCIe root complex, endpoint, switch and bridge?</a></li></ul></section>
 
 <section class="signup" id="signup">
   <h2>$ subscribe --weekly-bug</h2>

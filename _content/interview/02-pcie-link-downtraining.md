@@ -68,3 +68,5 @@ Comes up at full speed after retrain? Then the first training probably happened 
 - [What is LTSSM and which states would you expect to see on a protocol analyzer here?](/interview/pcie-ltssm/)
 - Why does Gen3 need equalization when Gen1 and Gen2 did not? (8b/10b vs 128b/130b, higher frequency loss.)
 - How would you check PERST# timing relative to power and refclk?
+- [What are lane bifurcation and lane reversal?](/interview/pcie-bifurcation-lane-reversal/)
+- [When do you need a retimer instead of a redriver?](/interview/pcie-retimer-vs-redriver/)
