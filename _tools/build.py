@@ -40,7 +40,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "_content" / "interview"
 OUT = ROOT / "interview"
 SITE = "https://hackwithai.store"
-TOPICS = ["PCIe & DMA", "Linux device drivers", "Interrupts & concurrency", "Embedded C", "RTOS"]
+EMBEDDED_TOPICS = ["PCIe & DMA", "Linux device drivers", "Interrupts & concurrency", "Embedded C", "RTOS"]
+TECH_TOPICS = ["Computer hardware", "GPUs & NVIDIA", "AI & machine learning", "Semiconductors & chipmaking",
+               "Interconnects & networking", "Emerging tech"]
+TOPICS = EMBEDDED_TOPICS + TECH_TOPICS
+
+
+def topic_id(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 LEVELS = {"Junior": 0, "Mid": 1, "Senior": 2}
 TODAY = datetime.date.today().isoformat()
 CH_SRC = ROOT / "_content" / "challenges"
@@ -141,6 +148,8 @@ article pre.has-copy { padding-top:2.25rem; white-space:pre-wrap; word-break:bre
 .card.howto li { margin-bottom:.25rem; }
 .toc li { color:var(--muted); font-size:.88rem; }
 .toc em { color:var(--green); font-style:normal; }
+nav.toc { margin:1.25rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.8rem; line-height:2; color:var(--muted); }
+nav.toc a { color:var(--cyan); white-space:nowrap; }
 """
 
 SIGNUP = """
@@ -278,7 +287,8 @@ def build_question(q, all_qs):
           {"@context": "https://schema.org", "@type": "Article", "headline": q["title"][:110],
            "description": q["description"], "dateModified": TODAY, "mainEntityOfPage": SITE + path,
            "author": {"@type": "Person", "name": "HackWithAI"}}]
-    title = f"{q['title']} | Embedded Interview Questions"
+    suffix = "Embedded Interview Questions" if q["topic"] in EMBEDDED_TOPICS else "Tech Interview Questions"
+    title = f"{q['title']} | {suffix}"
     return path, page(title, q["description"], path, body, ld)
 
 
@@ -292,20 +302,22 @@ def build_index(qs):
             f'<li><a href="/interview/{q["slug"]}/"><span class="q">{esc(q["title"])}'
             f'<span class="lvl">{esc(q["level"].lower())}</span></span><span class="a">{esc(q["answer"])}</span></a></li>'
             for q in items)
-        groups.append(f'<section class="topic"><h2><span class="prompt">$ cd</span> {esc(t)}</h2><ul class="qlist">{lis}</ul></section>')
+        groups.append(f'<section class="topic" id="{topic_id(t)}"><h2><span class="prompt">$ cd</span> {esc(t)}</h2><ul class="qlist">{lis}</ul></section>')
     body = f"""<div class="crumbs"><a href="/">home</a> / interview</div>
-<h1>Embedded &amp; Linux kernel interview questions</h1>
-<p class="intro">{len(qs)} questions that come up in embedded, firmware and Linux driver interviews, answered the way a senior
-engineer would answer them: what actually happens in the hardware, the code, and the follow-ups interviewers ask next.</p>
+<h1>Embedded, hardware &amp; AI interview questions</h1>
+<p class="intro">{len(qs)} questions that come up in embedded, firmware, Linux driver, hardware and AI infrastructure interviews,
+answered the way a senior engineer would answer them: what actually happens in the hardware, the code, and the follow-ups
+interviewers ask next.</p>
+<nav class="toc">{" · ".join(f'<a href="#{topic_id(t)}">{esc(t)}</a>' for t in TOPICS if any(q["topic"] == t for q in qs))}</nav>
 {''.join(groups)}
 {SIGNUP}"""
     ld = [crumbs_ld([("Home", "/"), ("Interview questions", "/interview/")]),
           {"@context": "https://schema.org", "@type": "ItemList",
            "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/interview/{q['slug']}/",
                                 "name": q["title"]} for i, q in enumerate(qs)]}]
-    desc = ("Embedded systems and Linux kernel interview questions with detailed answers: PCIe, DMA, device drivers, "
-            "interrupts, memory barriers, embedded C and RTOS.")
-    return page("Embedded & Linux Kernel Interview Questions (with Answers) | HackWithAI", desc, "/interview/", body, ld)
+    desc = ("Interview questions with detailed answers: PCIe, DMA, Linux drivers, embedded C, GPUs and CUDA, AI chips, "
+            "HBM, semiconductors, NVLink, CXL and data center hardware.")
+    return page("Embedded, Hardware & AI Interview Questions (with Answers) | HackWithAI", desc, "/interview/", body, ld)
 
 
 # ---------------------------------------------------------------- free prompt samples
@@ -525,7 +537,7 @@ def challenge_page(c):
 <section class="related"><h2>$ ls ../more/</h2><ul>
   <li><a href="/#predict">This week's challenge</a></li>
   <li><a href="/challenges/">All past challenges</a></li>
-  <li><a href="/interview/">Embedded &amp; kernel interview questions</a></li>
+  <li><a href="/interview/">Embedded, hardware &amp; AI interview questions</a></li>
 </ul></section>
 {SIGNUP}"""
     ld = [crumbs_ld([("Home", "/"), ("Challenges", "/challenges/"), (f"Week {c['week']}", path)])]

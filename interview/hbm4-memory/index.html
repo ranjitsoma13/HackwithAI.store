@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>What is HBM, and what changes with HBM3E and HBM4? | Tech Interview Questions</title>
+  <meta name="description" content="High Bandwidth Memory explained - stacked DRAM with TSVs, the base die, why AI GPUs use HBM instead of GDDR, HBM3E vs HBM4 bandwidth and interface width, capacity per stack, packaging on an interposer, and the supply constraints." />
+  <link rel="canonical" href="https://hackwithai.store/interview/hbm4-memory/" />
+  <meta name="theme-color" content="#0D1117" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HackWithAI" />
+  <meta property="og:url" content="https://hackwithai.store/interview/hbm4-memory/" />
+  <meta property="og:title" content="What is HBM, and what changes with HBM3E and HBM4? | Tech Interview Questions" />
+  <meta property="og:description" content="High Bandwidth Memory explained - stacked DRAM with TSVs, the base die, why AI GPUs use HBM instead of GDDR, HBM3E vs HBM4 bandwidth and interface width, capacity per stack, packaging on an interposer, and the supply constraints." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D1117'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%2300D4FF'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+:root { --bg:#0D1117; --bg2:#161B22; --bg3:#21262D; --cyan:#00D4FF; --amber:#F5A623; --green:#3FB950;
+        --text:#E6EDF3; --muted:#8B949E; --border:#30363D; --red:#F85149; }
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.75; }
+a { color:var(--cyan); }
+nav { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.1rem 1rem;
+      border-bottom:1px solid var(--border); flex-wrap:wrap; }
+nav .logo { font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--cyan); text-decoration:none; }
+nav .logo span { color:var(--text); }
+nav ul { display:flex; gap:1.25rem; list-style:none; align-items:center; font-size:.85rem; flex-wrap:wrap; }
+nav ul a { color:var(--muted); text-decoration:none; }
+nav ul a:hover, nav ul a[aria-current] { color:var(--text); }
+nav ul a.cta { color:var(--bg); background:var(--cyan); padding:.35rem .8rem; font-weight:600; }
+main { max-width:760px; margin:0 auto; padding:2.5rem 1rem 4rem; }
+.crumbs { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--muted); margin-bottom:1.25rem; }
+.crumbs a { color:var(--muted); text-decoration:none; } .crumbs a:hover { color:var(--cyan); }
+h1 { font-family:'JetBrains Mono',monospace; font-size:clamp(1.4rem,4.5vw,2rem); line-height:1.25; margin-bottom:1rem; }
+.chips { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.75rem; }
+.chip { font-family:'JetBrains Mono',monospace; font-size:.68rem; padding:.15rem .55rem; border:1px solid var(--border); color:var(--muted); }
+.chip.level { color:var(--amber); border-color:rgba(245,166,35,.4); }
+.card { background:var(--bg2); border:1px solid var(--border); padding:1.1rem 1.25rem; margin-bottom:2rem; }
+.card .label { font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--green); display:block; margin-bottom:.35rem; }
+.card.short { border-left:3px solid var(--cyan); }
+.card.field { border-left:3px solid var(--amber); }
+.card.field .label { color:var(--amber); }
+.card p { margin:0; }
+article h2 { font-family:'JetBrains Mono',monospace; font-size:1.1rem; margin:2.25rem 0 .75rem; }
+article h3 { font-size:1rem; margin:1.5rem 0 .5rem; }
+article p, article li { color:#C9D1D9; }
+article p { margin-bottom:1rem; }
+article ul, article ol { margin:0 0 1rem 1.4rem; }
+article li { margin-bottom:.35rem; }
+article strong { color:var(--text); }
+article code { font-variant-ligatures:none; font-family:'JetBrains Mono',monospace; font-size:.85em; background:var(--bg3); padding:.05rem .3rem; }
+article pre { background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--cyan); padding:1rem 1.1rem;
+              overflow-x:auto; margin:0 0 1.25rem; line-height:1.55; }
+article pre code { background:none; padding:0; font-size:.8rem; }
+pre .comment { color:var(--muted); } pre .keyword { color:#FF7B72; } pre .fn { color:#D2A8FF; } pre .str { color:#A5D6FF; }
+.opts { list-style:none; margin:0 0 1.25rem; padding:0; }
+.opts li { border:1px solid var(--border); padding:.55rem .8rem; margin-bottom:.5rem; font-family:'JetBrains Mono',monospace; font-size:.82rem; color:#C9D1D9; }
+details.reveal { border:1px solid var(--border); background:var(--bg2); padding:1rem 1.25rem; margin-bottom:2rem; }
+details.reveal summary { cursor:pointer; font-family:'JetBrains Mono',monospace; font-size:.85rem; color:var(--cyan); }
+details.reveal[open] summary { margin-bottom:1rem; }
+details.reveal .correct { color:var(--green); font-weight:600; }
+article table { border-collapse:collapse; width:100%; margin:0 0 1.25rem; font-size:.85rem; display:block; overflow-x:auto; }
+article th, article td { border:1px solid var(--border); padding:.45rem .65rem; text-align:left; vertical-align:top; }
+article th { background:var(--bg2); font-family:'JetBrains Mono',monospace; font-size:.75rem; }
+.related { margin-top:3rem; }
+.related h2, .signup h2 { font-family:'JetBrains Mono',monospace; font-size:1rem; margin-bottom:.75rem; }
+.related ul { list-style:none; }
+.related li { border-top:1px solid var(--border); }
+.related li a { display:block; padding:.6rem 0; color:var(--text); text-decoration:none; }
+.related li a:hover { color:var(--cyan); }
+.signup { margin-top:3rem; background:var(--bg2); border:1px solid var(--border); padding:1.5rem 1.25rem; }
+.signup p { color:var(--muted); margin-bottom:1rem; font-size:.9rem; }
+.signup form { display:flex; gap:.5rem; flex-wrap:wrap; }
+.signup input { flex:1 1 220px; background:var(--bg); border:1px solid var(--border); color:var(--text);
+                font-family:'JetBrains Mono',monospace; font-size:.85rem; padding:.6rem .8rem; }
+.signup input:focus { outline:none; border-color:var(--cyan); }
+.signup button { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:.8rem; background:var(--cyan);
+                 color:var(--bg); border:0; padding:.6rem 1.1rem; cursor:pointer; }
+.signup button:disabled { opacity:.6; }
+.signup .msg { margin:.75rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.78rem; min-height:1em; }
+.signup .msg.ok { color:var(--green); } .signup .msg.err { color:var(--red); }
+.topic { margin-top:2.5rem; }
+.topic h2 { font-family:'JetBrains Mono',monospace; font-size:1.05rem; margin-bottom:.5rem; }
+.topic h2 .prompt { color:var(--muted); font-weight:400; }
+.qlist { list-style:none; }
+.qlist li { border-top:1px solid var(--border); }
+.qlist a { display:block; padding:.85rem 0; text-decoration:none; }
+.qlist .q { color:var(--text); font-weight:600; display:block; }
+.qlist a:hover .q { color:var(--cyan); }
+.qlist .a { color:var(--muted); font-size:.85rem; display:block; margin-top:.2rem; }
+.qlist .lvl { font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--amber); margin-left:.5rem; font-weight:400; }
+.intro { color:var(--muted); }
+footer { text-align:center; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted);
+         padding:2rem 1rem; border-top:1px solid var(--border); }
+footer a { color:var(--muted); }
+article pre { position:relative; }
+.copy { position:absolute; top:.5rem; right:.5rem; font-family:'JetBrains Mono',monospace; font-size:.68rem;
+        background:var(--bg3); color:var(--muted); border:1px solid var(--border); padding:.15rem .55rem; cursor:pointer; }
+.copy:hover { color:var(--cyan); border-color:var(--cyan); }
+article pre.has-copy { padding-top:2.25rem; white-space:pre-wrap; word-break:break-word; }
+.card.howto ol { margin:.25rem 0 0 1.2rem; color:#C9D1D9; font-size:.9rem; }
+.card.howto li { margin-bottom:.25rem; }
+.toc li { color:var(--muted); font-size:.88rem; }
+.toc em { color:var(--green); font-style:normal; }
+nav.toc { margin:1.25rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.8rem; line-height:2; color:var(--muted); }
+nav.toc a { color:var(--cyan); white-space:nowrap; }
+</style>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "What is HBM, and what changes with HBM3E and HBM4?", "item": "https://hackwithai.store/interview/hbm4-memory/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "What is HBM, and what changes with HBM3E and HBM4?", "description": "High Bandwidth Memory explained - stacked DRAM with TSVs, the base die, why AI GPUs use HBM instead of GDDR, HBM3E vs HBM4 bandwidth and interface width, capacity per stack, packaging on an interposer, and the supply constraints.", "dateModified": "2026-12-31", "mainEntityOfPage": "https://hackwithai.store/interview/hbm4-memory/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/">hack<span>with</span>ai</a>
+  <ul>
+    <li><a href="/interview/">Interview Qs</a></li>
+    <li><a href="/prompts/">Prompt Packs</a></li>
+    <li><a href="/#predict">Predict the Bug</a></li>
+    <li><a class="cta" href="#signup">Weekly bug</a></li>
+  </ul>
+</nav>
+<main>
+<div class="crumbs"><a href="/">home</a> / <a href="/interview/">interview</a> / semiconductors &amp; chipmaking</div>
+<article>
+  <h1>What is HBM, and what changes with HBM3E and HBM4?</h1>
+  <div class="chips"><span class="chip">Semiconductors &amp; chipmaking</span><span class="chip level">Mid</span></div>
+  <div class="card short"><span class="label">// short answer</span><p>HBM stacks 8 to 16 DRAM dies on top of a base logic die, connects them with through-silicon vias, and places the stack next to the GPU on a silicon interposer. A very wide, short interface gives terabytes per second at lower power than GDDR. HBM3E runs a 1024-bit interface at about 9-10 Gb/s per pin for roughly 1.2 TB/s per stack. HBM4, standardised by JEDEC in April 2025, doubles the interface to 2048 bits for up to 2 TB/s per stack at the base speed, and lets the base die be built on a logic process.</p></div>
+  <h2>How HBM is built</h2>
+<pre><code>  [DRAM die 12] ...
+  [DRAM die 2]
+  [DRAM die 1]        &lt;- connected vertically by TSVs (through-silicon vias)
+  [Base / logic die]  &lt;- interface, test, repair; in HBM4 can be made on a logic process
+  ======= silicon interposer (e.g. TSMC CoWoS) =======
+  [GPU die]  [HBM]  [HBM]  [HBM] ...
+</code></pre>
+<p>The stack sits millimetres from the GPU, so thousands of wires can run between them. That is impossible with memory chips soldered on a circuit board.</p>
+<h2>Why AI chips use HBM, not GDDR</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>GDDR7 (gaming GPUs)</th>
+<th>HBM3E / HBM4 (AI GPUs)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interface per device</td>
+<td>32 bits</td>
+<td>1024 / 2048 bits</td>
+</tr>
+<tr>
+<td>Speed per pin</td>
+<td>~28-32 Gb/s</td>
+<td>~8-10 Gb/s</td>
+</tr>
+<tr>
+<td>Bandwidth per device</td>
+<td>~128 GB/s per chip</td>
+<td>~1.2 TB/s / 2+ TB/s per stack</td>
+</tr>
+<tr>
+<td>Energy per bit</td>
+<td>Higher</td>
+<td>Lower</td>
+</tr>
+<tr>
+<td>Capacity per device</td>
+<td>2-3 GB</td>
+<td>24-36 GB (HBM3E), up to 64 GB (HBM4)</td>
+</tr>
+<tr>
+<td>Cost and packaging</td>
+<td>Cheap, standard PCB</td>
+<td>Expensive, needs an interposer</td>
+</tr>
+</tbody>
+</table>
+<p>Running a large language model means streaming every weight from memory for each token. Bandwidth is the bottleneck, so HBM wins despite its cost.</p>
+<h2>HBM3E vs HBM4</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>HBM3E</th>
+<th>HBM4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interface width</td>
+<td>1024 bits</td>
+<td>2048 bits</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>16 (32 pseudo-channels)</td>
+<td>32 (64 pseudo-channels)</td>
+</tr>
+<tr>
+<td>Bandwidth per stack</td>
+<td>~1.2 TB/s</td>
+<td>~2 TB/s at 8 Gb/s; more at vendor speeds of 10+ Gb/s</td>
+</tr>
+<tr>
+<td>Stack height</td>
+<td>Up to 12-high</td>
+<td>Up to 16-high</td>
+</tr>
+<tr>
+<td>Base die</td>
+<td>DRAM process</td>
+<td>Can be built on a logic process, even customised</td>
+</tr>
+<tr>
+<td>Used in</td>
+<td>H200, B200, B300, AMD MI325X/MI355X</td>
+<td>NVIDIA Rubin, AMD MI400 generation</td>
+</tr>
+</tbody>
+</table>
+<p>Example: an NVIDIA B200 uses 8 HBM3E stacks for 192 GB and 8 TB/s; Rubin moves to 8 HBM4 stacks for 288 GB.</p>
+<h2>Supply and cost</h2>
+<ul>
+<li>Only three suppliers make HBM: <strong>SK hynix, Samsung and Micron</strong>.</li>
+<li>HBM uses about three times the wafer area per bit of normal DRAM, and stacks must pass test before packaging, so it is expensive and often sold out.</li>
+<li>Packaging capacity (CoWoS) has been a bottleneck for AI GPU supply as much as the memory itself.</li>
+</ul>
+<h2>Common mistakes</h2>
+<ul>
+<li>Confusing HBM bandwidth per stack with total GPU bandwidth. Multiply by the number of stacks.</li>
+<li>Thinking HBM is faster per pin than GDDR. It is slower per pin; it wins by being far wider.</li>
+<li>Forgetting heat: stacked dies trap heat, which limits clocks and stack height.</li>
+</ul>
+<h2>Follow-up questions</h2>
+<ul>
+<li><a href="/interview/cowos-advanced-packaging/">What is CoWoS and why is advanced packaging a bottleneck?</a></li>
+<li><a href="/interview/ai-chips-accelerators/">What are AI chips and why do they need so much bandwidth?</a></li>
+<li><a href="/interview/nvidia-vera-rubin/">What is new in the Vera Rubin platform?</a></li>
+</ul>
+  
+</article>
+<section class="related"><h2>$ ls ../related/</h2><ul><li><a href="/interview/what-is-a-semiconductor/">What is a semiconductor, and how does a transistor become a chip?</a></li><li><a href="/interview/tsmc-2nm-process/">What is TSMC&#x27;s 2 nm (N2) process, and what does gate-all-around change?</a></li><li><a href="/interview/asic-vs-fpga-vs-gpu/">ASIC vs FPGA vs GPU - when do you build a custom chip?</a></li><li><a href="/interview/silicon-photonics/">What is silicon photonics, and what are co-packaged optics?</a></li></ul></section>
+
+<section class="signup" id="signup">
+  <h2>$ subscribe --weekly-bug</h2>
+  <p>One real embedded or kernel bug every week, with the answer the week after. Good interview practice, and free.</p>
+  <form id="signup-form" novalidate>
+    <input id="signup-email" type="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required />
+    <button type="submit">Send me the bug</button>
+  </form>
+  <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
+</section>
+<script>
+(function () {
+  const ACTION = 'https://app.kit.com/forms/10262468/subscriptions';
+  const form = document.getElementById('signup-form'), input = document.getElementById('signup-email'),
+        msg = document.getElementById('signup-msg');
+  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + c; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
+    const btn = form.querySelector('button'); btn.disabled = true;
+    try {
+      const body = new FormData(); body.append('email', email); body.append('email_address', email);
+      await fetch(ACTION, { method: 'POST', body, mode: 'no-cors' });
+      say("✓ You're on the list. Check your inbox to confirm.", 'ok'); form.reset();
+      if (window.goatcounter && window.goatcounter.count)
+        window.goatcounter.count({ path: 'waitlist-signup-interview', event: true });
+    } catch (err) { say('Something went wrong, please try again.', 'err'); }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+
+</main>
+<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/prompts/">free prompts</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>
+<script data-goatcounter="https://hackwithai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

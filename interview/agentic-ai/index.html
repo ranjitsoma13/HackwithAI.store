@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>What is agentic AI, and how is it different from generative AI? | Tech Interview Questions</title>
+  <meta name="description" content="Agentic AI explained - LLM agents that plan, use tools and act in loops, the parts of an agent (model, tools, memory, planning, guardrails), how it differs from a chatbot, common architectures, real uses in coding and operations, risks and how agents are evaluated." />
+  <link rel="canonical" href="https://hackwithai.store/interview/agentic-ai/" />
+  <meta name="theme-color" content="#0D1117" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HackWithAI" />
+  <meta property="og:url" content="https://hackwithai.store/interview/agentic-ai/" />
+  <meta property="og:title" content="What is agentic AI, and how is it different from generative AI? | Tech Interview Questions" />
+  <meta property="og:description" content="Agentic AI explained - LLM agents that plan, use tools and act in loops, the parts of an agent (model, tools, memory, planning, guardrails), how it differs from a chatbot, common architectures, real uses in coding and operations, risks and how agents are evaluated." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D1117'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%2300D4FF'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+:root { --bg:#0D1117; --bg2:#161B22; --bg3:#21262D; --cyan:#00D4FF; --amber:#F5A623; --green:#3FB950;
+        --text:#E6EDF3; --muted:#8B949E; --border:#30363D; --red:#F85149; }
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.75; }
+a { color:var(--cyan); }
+nav { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.1rem 1rem;
+      border-bottom:1px solid var(--border); flex-wrap:wrap; }
+nav .logo { font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--cyan); text-decoration:none; }
+nav .logo span { color:var(--text); }
+nav ul { display:flex; gap:1.25rem; list-style:none; align-items:center; font-size:.85rem; flex-wrap:wrap; }
+nav ul a { color:var(--muted); text-decoration:none; }
+nav ul a:hover, nav ul a[aria-current] { color:var(--text); }
+nav ul a.cta { color:var(--bg); background:var(--cyan); padding:.35rem .8rem; font-weight:600; }
+main { max-width:760px; margin:0 auto; padding:2.5rem 1rem 4rem; }
+.crumbs { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--muted); margin-bottom:1.25rem; }
+.crumbs a { color:var(--muted); text-decoration:none; } .crumbs a:hover { color:var(--cyan); }
+h1 { font-family:'JetBrains Mono',monospace; font-size:clamp(1.4rem,4.5vw,2rem); line-height:1.25; margin-bottom:1rem; }
+.chips { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.75rem; }
+.chip { font-family:'JetBrains Mono',monospace; font-size:.68rem; padding:.15rem .55rem; border:1px solid var(--border); color:var(--muted); }
+.chip.level { color:var(--amber); border-color:rgba(245,166,35,.4); }
+.card { background:var(--bg2); border:1px solid var(--border); padding:1.1rem 1.25rem; margin-bottom:2rem; }
+.card .label { font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--green); display:block; margin-bottom:.35rem; }
+.card.short { border-left:3px solid var(--cyan); }
+.card.field { border-left:3px solid var(--amber); }
+.card.field .label { color:var(--amber); }
+.card p { margin:0; }
+article h2 { font-family:'JetBrains Mono',monospace; font-size:1.1rem; margin:2.25rem 0 .75rem; }
+article h3 { font-size:1rem; margin:1.5rem 0 .5rem; }
+article p, article li { color:#C9D1D9; }
+article p { margin-bottom:1rem; }
+article ul, article ol { margin:0 0 1rem 1.4rem; }
+article li { margin-bottom:.35rem; }
+article strong { color:var(--text); }
+article code { font-variant-ligatures:none; font-family:'JetBrains Mono',monospace; font-size:.85em; background:var(--bg3); padding:.05rem .3rem; }
+article pre { background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--cyan); padding:1rem 1.1rem;
+              overflow-x:auto; margin:0 0 1.25rem; line-height:1.55; }
+article pre code { background:none; padding:0; font-size:.8rem; }
+pre .comment { color:var(--muted); } pre .keyword { color:#FF7B72; } pre .fn { color:#D2A8FF; } pre .str { color:#A5D6FF; }
+.opts { list-style:none; margin:0 0 1.25rem; padding:0; }
+.opts li { border:1px solid var(--border); padding:.55rem .8rem; margin-bottom:.5rem; font-family:'JetBrains Mono',monospace; font-size:.82rem; color:#C9D1D9; }
+details.reveal { border:1px solid var(--border); background:var(--bg2); padding:1rem 1.25rem; margin-bottom:2rem; }
+details.reveal summary { cursor:pointer; font-family:'JetBrains Mono',monospace; font-size:.85rem; color:var(--cyan); }
+details.reveal[open] summary { margin-bottom:1rem; }
+details.reveal .correct { color:var(--green); font-weight:600; }
+article table { border-collapse:collapse; width:100%; margin:0 0 1.25rem; font-size:.85rem; display:block; overflow-x:auto; }
+article th, article td { border:1px solid var(--border); padding:.45rem .65rem; text-align:left; vertical-align:top; }
+article th { background:var(--bg2); font-family:'JetBrains Mono',monospace; font-size:.75rem; }
+.related { margin-top:3rem; }
+.related h2, .signup h2 { font-family:'JetBrains Mono',monospace; font-size:1rem; margin-bottom:.75rem; }
+.related ul { list-style:none; }
+.related li { border-top:1px solid var(--border); }
+.related li a { display:block; padding:.6rem 0; color:var(--text); text-decoration:none; }
+.related li a:hover { color:var(--cyan); }
+.signup { margin-top:3rem; background:var(--bg2); border:1px solid var(--border); padding:1.5rem 1.25rem; }
+.signup p { color:var(--muted); margin-bottom:1rem; font-size:.9rem; }
+.signup form { display:flex; gap:.5rem; flex-wrap:wrap; }
+.signup input { flex:1 1 220px; background:var(--bg); border:1px solid var(--border); color:var(--text);
+                font-family:'JetBrains Mono',monospace; font-size:.85rem; padding:.6rem .8rem; }
+.signup input:focus { outline:none; border-color:var(--cyan); }
+.signup button { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:.8rem; background:var(--cyan);
+                 color:var(--bg); border:0; padding:.6rem 1.1rem; cursor:pointer; }
+.signup button:disabled { opacity:.6; }
+.signup .msg { margin:.75rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.78rem; min-height:1em; }
+.signup .msg.ok { color:var(--green); } .signup .msg.err { color:var(--red); }
+.topic { margin-top:2.5rem; }
+.topic h2 { font-family:'JetBrains Mono',monospace; font-size:1.05rem; margin-bottom:.5rem; }
+.topic h2 .prompt { color:var(--muted); font-weight:400; }
+.qlist { list-style:none; }
+.qlist li { border-top:1px solid var(--border); }
+.qlist a { display:block; padding:.85rem 0; text-decoration:none; }
+.qlist .q { color:var(--text); font-weight:600; display:block; }
+.qlist a:hover .q { color:var(--cyan); }
+.qlist .a { color:var(--muted); font-size:.85rem; display:block; margin-top:.2rem; }
+.qlist .lvl { font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--amber); margin-left:.5rem; font-weight:400; }
+.intro { color:var(--muted); }
+footer { text-align:center; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted);
+         padding:2rem 1rem; border-top:1px solid var(--border); }
+footer a { color:var(--muted); }
+article pre { position:relative; }
+.copy { position:absolute; top:.5rem; right:.5rem; font-family:'JetBrains Mono',monospace; font-size:.68rem;
+        background:var(--bg3); color:var(--muted); border:1px solid var(--border); padding:.15rem .55rem; cursor:pointer; }
+.copy:hover { color:var(--cyan); border-color:var(--cyan); }
+article pre.has-copy { padding-top:2.25rem; white-space:pre-wrap; word-break:break-word; }
+.card.howto ol { margin:.25rem 0 0 1.2rem; color:#C9D1D9; font-size:.9rem; }
+.card.howto li { margin-bottom:.25rem; }
+.toc li { color:var(--muted); font-size:.88rem; }
+.toc em { color:var(--green); font-style:normal; }
+nav.toc { margin:1.25rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.8rem; line-height:2; color:var(--muted); }
+nav.toc a { color:var(--cyan); white-space:nowrap; }
+</style>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "What is agentic AI, and how is it different from generative AI?", "item": "https://hackwithai.store/interview/agentic-ai/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "What is agentic AI, and how is it different from generative AI?", "description": "Agentic AI explained - LLM agents that plan, use tools and act in loops, the parts of an agent (model, tools, memory, planning, guardrails), how it differs from a chatbot, common architectures, real uses in coding and operations, risks and how agents are evaluated.", "dateModified": "2026-12-31", "mainEntityOfPage": "https://hackwithai.store/interview/agentic-ai/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/">hack<span>with</span>ai</a>
+  <ul>
+    <li><a href="/interview/">Interview Qs</a></li>
+    <li><a href="/prompts/">Prompt Packs</a></li>
+    <li><a href="/#predict">Predict the Bug</a></li>
+    <li><a class="cta" href="#signup">Weekly bug</a></li>
+  </ul>
+</nav>
+<main>
+<div class="crumbs"><a href="/">home</a> / <a href="/interview/">interview</a> / ai &amp; machine learning</div>
+<article>
+  <h1>What is agentic AI, and how is it different from generative AI?</h1>
+  <div class="chips"><span class="chip">AI &amp; machine learning</span><span class="chip level">Junior</span></div>
+  <div class="card short"><span class="label">// short answer</span><p>Generative AI produces content - text, code or images - in response to a prompt. Agentic AI uses a model as the decision-maker in a loop - it plans steps toward a goal, calls tools such as search, code execution or APIs, observes the results and keeps going until the task is done. The model is the same kind of LLM; what makes it an agent is the tools, memory, loop and permissions around it.</p></div>
+  <h2>Chatbot vs agent</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Generative AI (chatbot)</th>
+<th>Agentic AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interaction</td>
+<td>One prompt, one answer</td>
+<td>A goal, many steps</td>
+</tr>
+<tr>
+<td>Actions</td>
+<td>Produces text</td>
+<td>Calls tools, edits files, runs code, uses APIs</td>
+</tr>
+<tr>
+<td>State</td>
+<td>The conversation</td>
+<td>Task state, memory, intermediate results</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>Human drives each turn</td>
+<td>Model decides the next step within limits</td>
+</tr>
+<tr>
+<td>Typical example</td>
+<td>Drafting an email</td>
+<td>Fixing a failing test across a codebase and opening a pull request</td>
+</tr>
+</tbody>
+</table>
+<h2>The agent loop</h2>
+<pre><code>goal -&gt; [model: think / plan] -&gt; choose a tool + arguments
+     -&gt; [run the tool]        -&gt; observation (result, error, page text)
+     -&gt; back to the model     -&gt; ... until done or a limit is reached
+</code></pre>
+<h2>The parts of an agent</h2>
+<ol>
+<li><strong>Model</strong>: an LLM good at reasoning and following tool schemas.</li>
+<li><strong>Tools</strong>: functions with typed inputs, such as search, a code sandbox, a database or an API. Standards like the Model Context Protocol (MCP) let tools plug into many agents.</li>
+<li><strong>Memory</strong>: short-term (the context window) and long-term (files, vector stores, notes).</li>
+<li><strong>Planning</strong>: breaking the goal into steps, sometimes handing parts to sub-agents.</li>
+<li><strong>Guardrails</strong>: permissions, approval steps, sandboxes, spending limits, and logging.</li>
+</ol>
+<h2>Where it is used</h2>
+<ul>
+<li><strong>Software engineering</strong>: coding agents that read a repository, run tests and make changes.</li>
+<li><strong>IT and operations</strong>: triaging alerts, running runbooks.</li>
+<li><strong>Research and analysis</strong>: gathering sources, writing reports.</li>
+<li><strong>Customer support</strong>: resolving tickets end to end using internal systems.</li>
+</ul>
+<h2>Hardware angle</h2>
+<p>Agents generate many more tokens per task than a single chat reply - planning, tool calls and retries all add up - so they drive demand for fast, cheap <strong>inference</strong>: more memory bandwidth, larger context windows and better tokens per watt.</p>
+<h2>Risks and how to manage them</h2>
+<ul>
+<li><strong>Compounding errors</strong>: a small mistake early derails later steps. Use checkpoints and verification.</li>
+<li><strong>Prompt injection</strong>: text in a web page or document tries to give the agent new instructions. Treat tool output as data, not commands.</li>
+<li><strong>Over-broad permissions</strong>: give agents the least access they need, and require approval for irreversible actions.</li>
+<li><strong>Evaluation</strong>: measure task success on realistic benchmarks, not just answer quality.</li>
+</ul>
+<h2>Common mistakes</h2>
+<ul>
+<li>Calling any chatbot with a plug-in an "agent". The defining feature is the autonomous loop toward a goal.</li>
+<li>Assuming a better model alone fixes agent reliability; tools, feedback and guardrails matter as much.</li>
+<li>Letting an agent act on untrusted content without checks.</li>
+</ul>
+<h2>Follow-up questions</h2>
+<ul>
+<li><a href="/interview/generative-ai/">What is generative AI, and how does it work?</a></li>
+<li><a href="/interview/large-language-models/">What is a large language model?</a></li>
+<li><a href="/interview/ai-training-vs-inference/">What is AI inference, and how is it different from training?</a></li>
+</ul>
+  
+</article>
+<section class="related"><h2>$ ls ../related/</h2><ul><li><a href="/interview/ai-chips-accelerators/">What are AI chips? GPU vs TPU vs NPU vs ASIC accelerators explained</a></li><li><a href="/interview/ai-data-center/">What is inside an AI data center, and how is it different from a normal one?</a></li><li><a href="/interview/pcie-bar-mmio/">What is a PCIe BAR and how does a Linux driver access it?</a></li><li><a href="/interview/pcie-protocol-layers/">What are the three layers of the PCIe protocol stack?</a></li></ul></section>
+
+<section class="signup" id="signup">
+  <h2>$ subscribe --weekly-bug</h2>
+  <p>One real embedded or kernel bug every week, with the answer the week after. Good interview practice, and free.</p>
+  <form id="signup-form" novalidate>
+    <input id="signup-email" type="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required />
+    <button type="submit">Send me the bug</button>
+  </form>
+  <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
+</section>
+<script>
+(function () {
+  const ACTION = 'https://app.kit.com/forms/10262468/subscriptions';
+  const form = document.getElementById('signup-form'), input = document.getElementById('signup-email'),
+        msg = document.getElementById('signup-msg');
+  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + c; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
+    const btn = form.querySelector('button'); btn.disabled = true;
+    try {
+      const body = new FormData(); body.append('email', email); body.append('email_address', email);
+      await fetch(ACTION, { method: 'POST', body, mode: 'no-cors' });
+      say("✓ You're on the list. Check your inbox to confirm.", 'ok'); form.reset();
+      if (window.goatcounter && window.goatcounter.count)
+        window.goatcounter.count({ path: 'waitlist-signup-interview', event: true });
+    } catch (err) { say('Something went wrong, please try again.', 'err'); }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+
+</main>
+<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/prompts/">free prompts</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>
+<script data-goatcounter="https://hackwithai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
