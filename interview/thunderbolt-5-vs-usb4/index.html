@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Thunderbolt 5 vs USB4 - what is the difference? | Tech Interview Questions</title>
+  <meta name="description" content="Thunderbolt 5 vs USB4 explained - 80 Gb/s symmetric and 120 Gb/s Bandwidth Boost, USB4 v1 (40 Gb/s) vs USB4 v2 (80 Gb/s), PCIe and DisplayPort tunnelling, minimum requirements, charging, cables and USB-C, and which one matters for docks, eGPUs and displays." />
+  <link rel="canonical" href="https://hackwithai.store/interview/thunderbolt-5-vs-usb4/" />
+  <meta name="theme-color" content="#0D1117" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HackWithAI" />
+  <meta property="og:url" content="https://hackwithai.store/interview/thunderbolt-5-vs-usb4/" />
+  <meta property="og:title" content="Thunderbolt 5 vs USB4 - what is the difference? | Tech Interview Questions" />
+  <meta property="og:description" content="Thunderbolt 5 vs USB4 explained - 80 Gb/s symmetric and 120 Gb/s Bandwidth Boost, USB4 v1 (40 Gb/s) vs USB4 v2 (80 Gb/s), PCIe and DisplayPort tunnelling, minimum requirements, charging, cables and USB-C, and which one matters for docks, eGPUs and displays." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D1117'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%2300D4FF'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+:root { --bg:#0D1117; --bg2:#161B22; --bg3:#21262D; --cyan:#00D4FF; --amber:#F5A623; --green:#3FB950;
+        --text:#E6EDF3; --muted:#8B949E; --border:#30363D; --red:#F85149; }
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.75; }
+a { color:var(--cyan); }
+nav { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.1rem 1rem;
+      border-bottom:1px solid var(--border); flex-wrap:wrap; }
+nav .logo { font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--cyan); text-decoration:none; }
+nav .logo span { color:var(--text); }
+nav ul { display:flex; gap:1.25rem; list-style:none; align-items:center; font-size:.85rem; flex-wrap:wrap; }
+nav ul a { color:var(--muted); text-decoration:none; }
+nav ul a:hover, nav ul a[aria-current] { color:var(--text); }
+nav ul a.cta { color:var(--bg); background:var(--cyan); padding:.35rem .8rem; font-weight:600; }
+main { max-width:760px; margin:0 auto; padding:2.5rem 1rem 4rem; }
+.crumbs { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--muted); margin-bottom:1.25rem; }
+.crumbs a { color:var(--muted); text-decoration:none; } .crumbs a:hover { color:var(--cyan); }
+h1 { font-family:'JetBrains Mono',monospace; font-size:clamp(1.4rem,4.5vw,2rem); line-height:1.25; margin-bottom:1rem; }
+.chips { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.75rem; }
+.chip { font-family:'JetBrains Mono',monospace; font-size:.68rem; padding:.15rem .55rem; border:1px solid var(--border); color:var(--muted); }
+.chip.level { color:var(--amber); border-color:rgba(245,166,35,.4); }
+.card { background:var(--bg2); border:1px solid var(--border); padding:1.1rem 1.25rem; margin-bottom:2rem; }
+.card .label { font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--green); display:block; margin-bottom:.35rem; }
+.card.short { border-left:3px solid var(--cyan); }
+.card.field { border-left:3px solid var(--amber); }
+.card.field .label { color:var(--amber); }
+.card p { margin:0; }
+article h2 { font-family:'JetBrains Mono',monospace; font-size:1.1rem; margin:2.25rem 0 .75rem; }
+article h3 { font-size:1rem; margin:1.5rem 0 .5rem; }
+article p, article li { color:#C9D1D9; }
+article p { margin-bottom:1rem; }
+article ul, article ol { margin:0 0 1rem 1.4rem; }
+article li { margin-bottom:.35rem; }
+article strong { color:var(--text); }
+article code { font-variant-ligatures:none; font-family:'JetBrains Mono',monospace; font-size:.85em; background:var(--bg3); padding:.05rem .3rem; }
+article pre { background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--cyan); padding:1rem 1.1rem;
+              overflow-x:auto; margin:0 0 1.25rem; line-height:1.55; }
+article pre code { background:none; padding:0; font-size:.8rem; }
+pre .comment { color:var(--muted); } pre .keyword { color:#FF7B72; } pre .fn { color:#D2A8FF; } pre .str { color:#A5D6FF; }
+.opts { list-style:none; margin:0 0 1.25rem; padding:0; }
+.opts li { border:1px solid var(--border); padding:.55rem .8rem; margin-bottom:.5rem; font-family:'JetBrains Mono',monospace; font-size:.82rem; color:#C9D1D9; }
+details.reveal { border:1px solid var(--border); background:var(--bg2); padding:1rem 1.25rem; margin-bottom:2rem; }
+details.reveal summary { cursor:pointer; font-family:'JetBrains Mono',monospace; font-size:.85rem; color:var(--cyan); }
+details.reveal[open] summary { margin-bottom:1rem; }
+details.reveal .correct { color:var(--green); font-weight:600; }
+article table { border-collapse:collapse; width:100%; margin:0 0 1.25rem; font-size:.85rem; display:block; overflow-x:auto; }
+article th, article td { border:1px solid var(--border); padding:.45rem .65rem; text-align:left; vertical-align:top; }
+article th { background:var(--bg2); font-family:'JetBrains Mono',monospace; font-size:.75rem; }
+.related { margin-top:3rem; }
+.related h2, .signup h2 { font-family:'JetBrains Mono',monospace; font-size:1rem; margin-bottom:.75rem; }
+.related ul { list-style:none; }
+.related li { border-top:1px solid var(--border); }
+.related li a { display:block; padding:.6rem 0; color:var(--text); text-decoration:none; }
+.related li a:hover { color:var(--cyan); }
+.signup { margin-top:3rem; background:var(--bg2); border:1px solid var(--border); padding:1.5rem 1.25rem; }
+.signup p { color:var(--muted); margin-bottom:1rem; font-size:.9rem; }
+.signup form { display:flex; gap:.5rem; flex-wrap:wrap; }
+.signup input { flex:1 1 220px; background:var(--bg); border:1px solid var(--border); color:var(--text);
+                font-family:'JetBrains Mono',monospace; font-size:.85rem; padding:.6rem .8rem; }
+.signup input:focus { outline:none; border-color:var(--cyan); }
+.signup button { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:.8rem; background:var(--cyan);
+                 color:var(--bg); border:0; padding:.6rem 1.1rem; cursor:pointer; }
+.signup button:disabled { opacity:.6; }
+.signup .msg { margin:.75rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.78rem; min-height:1em; }
+.signup .msg.ok { color:var(--green); } .signup .msg.err { color:var(--red); }
+.topic { margin-top:2.5rem; }
+.topic h2 { font-family:'JetBrains Mono',monospace; font-size:1.05rem; margin-bottom:.5rem; }
+.topic h2 .prompt { color:var(--muted); font-weight:400; }
+.qlist { list-style:none; }
+.qlist li { border-top:1px solid var(--border); }
+.qlist a { display:block; padding:.85rem 0; text-decoration:none; }
+.qlist .q { color:var(--text); font-weight:600; display:block; }
+.qlist a:hover .q { color:var(--cyan); }
+.qlist .a { color:var(--muted); font-size:.85rem; display:block; margin-top:.2rem; }
+.qlist .lvl { font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--amber); margin-left:.5rem; font-weight:400; }
+.intro { color:var(--muted); }
+footer { text-align:center; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted);
+         padding:2rem 1rem; border-top:1px solid var(--border); }
+footer a { color:var(--muted); }
+article pre { position:relative; }
+.copy { position:absolute; top:.5rem; right:.5rem; font-family:'JetBrains Mono',monospace; font-size:.68rem;
+        background:var(--bg3); color:var(--muted); border:1px solid var(--border); padding:.15rem .55rem; cursor:pointer; }
+.copy:hover { color:var(--cyan); border-color:var(--cyan); }
+article pre.has-copy { padding-top:2.25rem; white-space:pre-wrap; word-break:break-word; }
+.card.howto ol { margin:.25rem 0 0 1.2rem; color:#C9D1D9; font-size:.9rem; }
+.card.howto li { margin-bottom:.25rem; }
+.toc li { color:var(--muted); font-size:.88rem; }
+.toc em { color:var(--green); font-style:normal; }
+div.topics { margin:1.25rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.8rem; line-height:2; color:var(--muted); }
+div.topics a { color:var(--cyan); white-space:nowrap; text-decoration:none; }
+div.topics a:hover { text-decoration:underline; }
+</style>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "Thunderbolt 5 vs USB4 - what is the difference?", "item": "https://hackwithai.store/interview/thunderbolt-5-vs-usb4/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "Thunderbolt 5 vs USB4 - what is the difference?", "description": "Thunderbolt 5 vs USB4 explained - 80 Gb/s symmetric and 120 Gb/s Bandwidth Boost, USB4 v1 (40 Gb/s) vs USB4 v2 (80 Gb/s), PCIe and DisplayPort tunnelling, minimum requirements, charging, cables and USB-C, and which one matters for docks, eGPUs and displays.", "dateModified": "2026-12-31", "mainEntityOfPage": "https://hackwithai.store/interview/thunderbolt-5-vs-usb4/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/">hack<span>with</span>ai</a>
+  <ul>
+    <li><a href="/interview/">Interview Qs</a></li>
+    <li><a href="/prompts/">Prompt Packs</a></li>
+    <li><a href="/#predict">Predict the Bug</a></li>
+    <li><a class="cta" href="#signup">Weekly bug</a></li>
+  </ul>
+</nav>
+<main>
+<div class="crumbs"><a href="/">home</a> / <a href="/interview/">interview</a> / interconnects &amp; networking</div>
+<article>
+  <h1>Thunderbolt 5 vs USB4 - what is the difference?</h1>
+  <div class="chips"><span class="chip">Interconnects &amp; networking</span><span class="chip level">Junior</span></div>
+  <div class="card short"><span class="label">// short answer</span><p>Both use the USB-C connector and are built on the same underlying technology. USB4 is the USB-IF standard - USB4 version 1 runs at 40 Gb/s and version 2 at 80 Gb/s (up to 120 Gb/s in one direction) - but many features are optional. Thunderbolt 5 is Intel&#x27;s certification built on USB4 v2. It guarantees the full set - 80 Gb/s both ways, 120 Gb/s Bandwidth Boost for displays, PCIe tunnelling for fast storage and eGPUs, and at least 140 W charging - so a Thunderbolt 5 port is a USB4 v2 port with every option turned on.</p></div>
+  <h2>Side by side</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>USB4 v1</th>
+<th>USB4 v2</th>
+<th>Thunderbolt 4</th>
+<th><strong>Thunderbolt 5</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Max speed</td>
+<td>40 Gb/s (20 allowed)</td>
+<td>80 Gb/s, 120 asymmetric</td>
+<td>40 Gb/s</td>
+<td>80 Gb/s, 120 Gb/s boost</td>
+</tr>
+<tr>
+<td>PCIe tunnelling</td>
+<td>Optional</td>
+<td>Optional</td>
+<td>Required (32 Gb/s)</td>
+<td>Required (PCIe 4.0 x4, 64 Gb/s)</td>
+</tr>
+<tr>
+<td>DisplayPort</td>
+<td>Up to DP 1.4a / 2.x</td>
+<td>DP 2.1</td>
+<td>2 x 4K</td>
+<td>DP 2.1, e.g. multiple 8K or very high refresh</td>
+</tr>
+<tr>
+<td>Charging</td>
+<td>Varies</td>
+<td>Varies</td>
+<td>100 W min on laptops</td>
+<td><strong>140 W min, up to 240 W</strong></td>
+</tr>
+<tr>
+<td>Certification</td>
+<td>USB-IF, many options</td>
+<td>USB-IF</td>
+<td>Intel, all features</td>
+<td>Intel, all features</td>
+</tr>
+</tbody>
+</table>
+<h2>How it works</h2>
+<p>All of them <strong>tunnel</strong> several protocols over one USB-C cable: USB 3.x data, DisplayPort video and PCIe. A hub or dock splits them back out. USB4 v2 and Thunderbolt 5 use <strong>PAM3</strong> signalling to reach 80 Gb/s over the same connector, and can switch to an asymmetric mode (three lanes one way, one back) for 120 Gb/s toward a display.</p>
+<h2>What each speed is good for</h2>
+<ul>
+<li><strong>External NVMe SSDs</strong>: PCIe tunnelling gives ~6 GB/s on Thunderbolt 5 versus ~3 GB/s on Thunderbolt 4.</li>
+<li><strong>eGPUs</strong>: the doubled PCIe bandwidth helps, though still far below an internal x16 slot.</li>
+<li><strong>Multi-monitor docks</strong>: Bandwidth Boost drives high-resolution, high-refresh displays.</li>
+<li><strong>Everyday USB devices</strong>: no difference.</li>
+</ul>
+<h2>Cables</h2>
+<ul>
+<li>Passive 80 Gb/s cables are limited to about 1 metre; longer runs need active cables.</li>
+<li>Look for the logo and speed on the cable; a USB-C cable may only do USB 2.0.</li>
+</ul>
+<h2>Common mistakes</h2>
+<ul>
+<li>Assuming every USB4 port supports PCIe, displays or 40 Gb/s; check the device specs.</li>
+<li>Using a cheap USB-C cable and getting USB 2 speeds.</li>
+<li>Thinking Thunderbolt 5 makes an eGPU equal to a desktop slot.</li>
+</ul>
+<h2>Follow-up questions</h2>
+<ul>
+<li><a href="/interview/pcie-generations-bandwidth/">What is the bandwidth of each PCIe generation?</a></li>
+<li><a href="/interview/nvme-vs-sata-ssd/">NVMe vs SATA SSD</a></li>
+<li><a href="/interview/motherboard-chipset/">What does a motherboard chipset do?</a></li>
+</ul>
+  
+</article>
+<section class="related"><h2>$ ls ../related/</h2><ul><li><a href="/interview/pcie-6-vs-pcie-5/">PCIe 6.0 vs PCIe 5.0 - what is the difference?</a></li><li><a href="/interview/nvidia-nvlink/">What is NVIDIA NVLink, and how does it compare with PCIe?</a></li><li><a href="/interview/nvme-protocol/">How does NVMe work under the hood?</a></li><li><a href="/interview/infiniband-vs-ethernet/">InfiniBand vs Ethernet for AI clusters - what is the difference?</a></li><li><a href="/interview/fibre-channel/">What is Fibre Channel, and is it still used?</a></li></ul></section>
+
+<section class="signup" id="signup">
+  <h2>$ subscribe --weekly-bug</h2>
+  <p>One real embedded or kernel bug every week, with the answer the week after. Good interview practice, and free.</p>
+  <form id="signup-form" novalidate>
+    <input id="signup-email" type="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required />
+    <button type="submit">Send me the bug</button>
+  </form>
+  <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
+</section>
+<script>
+(function () {
+  const ACTION = 'https://app.kit.com/forms/10262468/subscriptions';
+  const form = document.getElementById('signup-form'), input = document.getElementById('signup-email'),
+        msg = document.getElementById('signup-msg');
+  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + c; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
+    const btn = form.querySelector('button'); btn.disabled = true;
+    try {
+      const body = new FormData(); body.append('email', email); body.append('email_address', email);
+      await fetch(ACTION, { method: 'POST', body, mode: 'no-cors' });
+      say("✓ You're on the list. Check your inbox to confirm.", 'ok'); form.reset();
+      if (window.goatcounter && window.goatcounter.count)
+        window.goatcounter.count({ path: 'waitlist-signup-interview', event: true });
+    } catch (err) { say('Something went wrong, please try again.', 'err'); }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+
+</main>
+<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/prompts/">free prompts</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>
+<script data-goatcounter="https://hackwithai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

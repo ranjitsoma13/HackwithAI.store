@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>InfiniBand vs Ethernet for AI clusters - what is the difference? | Tech Interview Questions</title>
+  <meta name="description" content="InfiniBand vs Ethernet for AI and HPC - RDMA, credit-based lossless flow control vs RoCE with PFC and ECN, speeds (NDR 400G, XDR 800G), latency, in-network computing (SHARP), NVIDIA Spectrum-X, the Ultra Ethernet Consortium, cost and operations." />
+  <link rel="canonical" href="https://hackwithai.store/interview/infiniband-vs-ethernet/" />
+  <meta name="theme-color" content="#0D1117" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HackWithAI" />
+  <meta property="og:url" content="https://hackwithai.store/interview/infiniband-vs-ethernet/" />
+  <meta property="og:title" content="InfiniBand vs Ethernet for AI clusters - what is the difference? | Tech Interview Questions" />
+  <meta property="og:description" content="InfiniBand vs Ethernet for AI and HPC - RDMA, credit-based lossless flow control vs RoCE with PFC and ECN, speeds (NDR 400G, XDR 800G), latency, in-network computing (SHARP), NVIDIA Spectrum-X, the Ultra Ethernet Consortium, cost and operations." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D1117'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%2300D4FF'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+:root { --bg:#0D1117; --bg2:#161B22; --bg3:#21262D; --cyan:#00D4FF; --amber:#F5A623; --green:#3FB950;
+        --text:#E6EDF3; --muted:#8B949E; --border:#30363D; --red:#F85149; }
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.75; }
+a { color:var(--cyan); }
+nav { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.1rem 1rem;
+      border-bottom:1px solid var(--border); flex-wrap:wrap; }
+nav .logo { font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--cyan); text-decoration:none; }
+nav .logo span { color:var(--text); }
+nav ul { display:flex; gap:1.25rem; list-style:none; align-items:center; font-size:.85rem; flex-wrap:wrap; }
+nav ul a { color:var(--muted); text-decoration:none; }
+nav ul a:hover, nav ul a[aria-current] { color:var(--text); }
+nav ul a.cta { color:var(--bg); background:var(--cyan); padding:.35rem .8rem; font-weight:600; }
+main { max-width:760px; margin:0 auto; padding:2.5rem 1rem 4rem; }
+.crumbs { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--muted); margin-bottom:1.25rem; }
+.crumbs a { color:var(--muted); text-decoration:none; } .crumbs a:hover { color:var(--cyan); }
+h1 { font-family:'JetBrains Mono',monospace; font-size:clamp(1.4rem,4.5vw,2rem); line-height:1.25; margin-bottom:1rem; }
+.chips { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.75rem; }
+.chip { font-family:'JetBrains Mono',monospace; font-size:.68rem; padding:.15rem .55rem; border:1px solid var(--border); color:var(--muted); }
+.chip.level { color:var(--amber); border-color:rgba(245,166,35,.4); }
+.card { background:var(--bg2); border:1px solid var(--border); padding:1.1rem 1.25rem; margin-bottom:2rem; }
+.card .label { font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--green); display:block; margin-bottom:.35rem; }
+.card.short { border-left:3px solid var(--cyan); }
+.card.field { border-left:3px solid var(--amber); }
+.card.field .label { color:var(--amber); }
+.card p { margin:0; }
+article h2 { font-family:'JetBrains Mono',monospace; font-size:1.1rem; margin:2.25rem 0 .75rem; }
+article h3 { font-size:1rem; margin:1.5rem 0 .5rem; }
+article p, article li { color:#C9D1D9; }
+article p { margin-bottom:1rem; }
+article ul, article ol { margin:0 0 1rem 1.4rem; }
+article li { margin-bottom:.35rem; }
+article strong { color:var(--text); }
+article code { font-variant-ligatures:none; font-family:'JetBrains Mono',monospace; font-size:.85em; background:var(--bg3); padding:.05rem .3rem; }
+article pre { background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--cyan); padding:1rem 1.1rem;
+              overflow-x:auto; margin:0 0 1.25rem; line-height:1.55; }
+article pre code { background:none; padding:0; font-size:.8rem; }
+pre .comment { color:var(--muted); } pre .keyword { color:#FF7B72; } pre .fn { color:#D2A8FF; } pre .str { color:#A5D6FF; }
+.opts { list-style:none; margin:0 0 1.25rem; padding:0; }
+.opts li { border:1px solid var(--border); padding:.55rem .8rem; margin-bottom:.5rem; font-family:'JetBrains Mono',monospace; font-size:.82rem; color:#C9D1D9; }
+details.reveal { border:1px solid var(--border); background:var(--bg2); padding:1rem 1.25rem; margin-bottom:2rem; }
+details.reveal summary { cursor:pointer; font-family:'JetBrains Mono',monospace; font-size:.85rem; color:var(--cyan); }
+details.reveal[open] summary { margin-bottom:1rem; }
+details.reveal .correct { color:var(--green); font-weight:600; }
+article table { border-collapse:collapse; width:100%; margin:0 0 1.25rem; font-size:.85rem; display:block; overflow-x:auto; }
+article th, article td { border:1px solid var(--border); padding:.45rem .65rem; text-align:left; vertical-align:top; }
+article th { background:var(--bg2); font-family:'JetBrains Mono',monospace; font-size:.75rem; }
+.related { margin-top:3rem; }
+.related h2, .signup h2 { font-family:'JetBrains Mono',monospace; font-size:1rem; margin-bottom:.75rem; }
+.related ul { list-style:none; }
+.related li { border-top:1px solid var(--border); }
+.related li a { display:block; padding:.6rem 0; color:var(--text); text-decoration:none; }
+.related li a:hover { color:var(--cyan); }
+.signup { margin-top:3rem; background:var(--bg2); border:1px solid var(--border); padding:1.5rem 1.25rem; }
+.signup p { color:var(--muted); margin-bottom:1rem; font-size:.9rem; }
+.signup form { display:flex; gap:.5rem; flex-wrap:wrap; }
+.signup input { flex:1 1 220px; background:var(--bg); border:1px solid var(--border); color:var(--text);
+                font-family:'JetBrains Mono',monospace; font-size:.85rem; padding:.6rem .8rem; }
+.signup input:focus { outline:none; border-color:var(--cyan); }
+.signup button { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:.8rem; background:var(--cyan);
+                 color:var(--bg); border:0; padding:.6rem 1.1rem; cursor:pointer; }
+.signup button:disabled { opacity:.6; }
+.signup .msg { margin:.75rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.78rem; min-height:1em; }
+.signup .msg.ok { color:var(--green); } .signup .msg.err { color:var(--red); }
+.topic { margin-top:2.5rem; }
+.topic h2 { font-family:'JetBrains Mono',monospace; font-size:1.05rem; margin-bottom:.5rem; }
+.topic h2 .prompt { color:var(--muted); font-weight:400; }
+.qlist { list-style:none; }
+.qlist li { border-top:1px solid var(--border); }
+.qlist a { display:block; padding:.85rem 0; text-decoration:none; }
+.qlist .q { color:var(--text); font-weight:600; display:block; }
+.qlist a:hover .q { color:var(--cyan); }
+.qlist .a { color:var(--muted); font-size:.85rem; display:block; margin-top:.2rem; }
+.qlist .lvl { font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--amber); margin-left:.5rem; font-weight:400; }
+.intro { color:var(--muted); }
+footer { text-align:center; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted);
+         padding:2rem 1rem; border-top:1px solid var(--border); }
+footer a { color:var(--muted); }
+article pre { position:relative; }
+.copy { position:absolute; top:.5rem; right:.5rem; font-family:'JetBrains Mono',monospace; font-size:.68rem;
+        background:var(--bg3); color:var(--muted); border:1px solid var(--border); padding:.15rem .55rem; cursor:pointer; }
+.copy:hover { color:var(--cyan); border-color:var(--cyan); }
+article pre.has-copy { padding-top:2.25rem; white-space:pre-wrap; word-break:break-word; }
+.card.howto ol { margin:.25rem 0 0 1.2rem; color:#C9D1D9; font-size:.9rem; }
+.card.howto li { margin-bottom:.25rem; }
+.toc li { color:var(--muted); font-size:.88rem; }
+.toc em { color:var(--green); font-style:normal; }
+div.topics { margin:1.25rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.8rem; line-height:2; color:var(--muted); }
+div.topics a { color:var(--cyan); white-space:nowrap; text-decoration:none; }
+div.topics a:hover { text-decoration:underline; }
+</style>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "InfiniBand vs Ethernet for AI clusters - what is the difference?", "item": "https://hackwithai.store/interview/infiniband-vs-ethernet/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "InfiniBand vs Ethernet for AI clusters - what is the difference?", "description": "InfiniBand vs Ethernet for AI and HPC - RDMA, credit-based lossless flow control vs RoCE with PFC and ECN, speeds (NDR 400G, XDR 800G), latency, in-network computing (SHARP), NVIDIA Spectrum-X, the Ultra Ethernet Consortium, cost and operations.", "dateModified": "2026-12-31", "mainEntityOfPage": "https://hackwithai.store/interview/infiniband-vs-ethernet/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/">hack<span>with</span>ai</a>
+  <ul>
+    <li><a href="/interview/">Interview Qs</a></li>
+    <li><a href="/prompts/">Prompt Packs</a></li>
+    <li><a href="/#predict">Predict the Bug</a></li>
+    <li><a class="cta" href="#signup">Weekly bug</a></li>
+  </ul>
+</nav>
+<main>
+<div class="crumbs"><a href="/">home</a> / <a href="/interview/">interview</a> / interconnects &amp; networking</div>
+<article>
+  <h1>InfiniBand vs Ethernet for AI clusters - what is the difference?</h1>
+  <div class="chips"><span class="chip">Interconnects &amp; networking</span><span class="chip level">Mid</span></div>
+  <div class="card short"><span class="label">// short answer</span><p>InfiniBand is a network built for HPC - lossless by design with credit-based flow control, native RDMA, very low latency, and features like in-network reduction (SHARP), managed by a central subnet manager. Ethernet is the universal data center network; for AI it uses RDMA over Converged Ethernet (RoCE) plus congestion control to approach InfiniBand&#x27;s behaviour. InfiniBand led AI training clusters, but AI-tuned Ethernet (NVIDIA Spectrum-X, Broadcom, Ultra Ethernet) is now widely used because of cost, scale and operator familiarity.</p></div>
+  <h2>Side by side</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>InfiniBand</th>
+<th>Ethernet for AI (RoCE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Speeds per port</td>
+<td>NDR 400 Gb/s, XDR 800 Gb/s</td>
+<td>400G, 800G, 1.6T coming</td>
+</tr>
+<tr>
+<td>Loss handling</td>
+<td>Lossless by design (link-level credits)</td>
+<td>Lossy by default; PFC, ECN and congestion control make it near-lossless</td>
+</tr>
+<tr>
+<td>RDMA</td>
+<td>Native</td>
+<td>RoCE v2 (over UDP/IP)</td>
+</tr>
+<tr>
+<td>Latency (switch)</td>
+<td>Very low (~100-200 ns)</td>
+<td>Low, slightly higher</td>
+</tr>
+<tr>
+<td>Management</td>
+<td>Subnet manager, centralised routing</td>
+<td>Standard distributed protocols (BGP etc.)</td>
+</tr>
+<tr>
+<td>In-network computing</td>
+<td>SHARP reductions in switches</td>
+<td>Emerging in some products</td>
+</tr>
+<tr>
+<td>Vendors</td>
+<td>Mostly NVIDIA</td>
+<td>Many: Arista, Cisco, Broadcom, NVIDIA, Juniper</td>
+</tr>
+<tr>
+<td>Ops skills</td>
+<td>Specialised</td>
+<td>Common</td>
+</tr>
+</tbody>
+</table>
+<h2>Why AI training cares</h2>
+<p>Training jobs repeatedly run <strong>collective operations</strong> (all-reduce, all-gather, all-to-all) across thousands of GPUs. The slowest flow decides when every GPU can continue, so <strong>tail latency and congestion</strong> matter more than average bandwidth. A dropped packet that triggers a retransmit can stall the whole job.</p>
+<h2>How Ethernet caught up</h2>
+<ul>
+<li><strong>RoCE v2</strong> gives RDMA (direct memory-to-memory transfers that bypass the CPU) over IP networks.</li>
+<li><strong>PFC</strong> pauses traffic per priority to avoid drops; <strong>ECN/DCQCN</strong> and newer schemes slow senders before queues overflow.</li>
+<li><strong>Adaptive routing and packet spraying</strong> spread flows across all paths (Spectrum-X, Broadcom Tomahawk/Jericho).</li>
+<li><strong>Ultra Ethernet Consortium (UEC)</strong> published its 1.0 specification in 2025: a new transport designed for AI and HPC over Ethernet.</li>
+</ul>
+<h2>Choosing</h2>
+<table>
+<thead>
+<tr>
+<th>Choose InfiniBand when</th>
+<th>Choose Ethernet when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maximum training performance at moderate scale with a proven stack</td>
+<td>Very large scale, multi-vendor, or reuse of existing skills</td>
+</tr>
+<tr>
+<td>HPC codes tuned for it</td>
+<td>Cost and supply flexibility matter</td>
+</tr>
+<tr>
+<td>You want SHARP and tight NVIDIA integration</td>
+<td>You need one network for AI, storage and front-end</td>
+</tr>
+</tbody>
+</table>
+<h2>Common mistakes</h2>
+<ul>
+<li>Running RoCE without properly configured PFC/ECN and getting poor all-reduce performance.</li>
+<li>Comparing only port speed; congestion behaviour and topology matter more.</li>
+<li>Mixing up the scale-up fabric (NVLink) with the scale-out network (IB/Ethernet).</li>
+</ul>
+<h2>Follow-up questions</h2>
+<ul>
+<li><a href="/interview/ethernet-800g/">What is Ethernet 800G?</a></li>
+<li><a href="/interview/nvidia-nvlink/">What is NVLink?</a></li>
+<li><a href="/interview/ai-data-center/">What is inside an AI data center?</a></li>
+</ul>
+  
+</article>
+<section class="related"><h2>$ ls ../related/</h2><ul><li><a href="/interview/thunderbolt-5-vs-usb4/">Thunderbolt 5 vs USB4 - what is the difference?</a></li><li><a href="/interview/pcie-6-vs-pcie-5/">PCIe 6.0 vs PCIe 5.0 - what is the difference?</a></li><li><a href="/interview/nvidia-nvlink/">What is NVIDIA NVLink, and how does it compare with PCIe?</a></li><li><a href="/interview/nvme-protocol/">How does NVMe work under the hood?</a></li><li><a href="/interview/fibre-channel/">What is Fibre Channel, and is it still used?</a></li></ul></section>
+
+<section class="signup" id="signup">
+  <h2>$ subscribe --weekly-bug</h2>
+  <p>One real embedded or kernel bug every week, with the answer the week after. Good interview practice, and free.</p>
+  <form id="signup-form" novalidate>
+    <input id="signup-email" type="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required />
+    <button type="submit">Send me the bug</button>
+  </form>
+  <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
+</section>
+<script>
+(function () {
+  const ACTION = 'https://app.kit.com/forms/10262468/subscriptions';
+  const form = document.getElementById('signup-form'), input = document.getElementById('signup-email'),
+        msg = document.getElementById('signup-msg');
+  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + c; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
+    const btn = form.querySelector('button'); btn.disabled = true;
+    try {
+      const body = new FormData(); body.append('email', email); body.append('email_address', email);
+      await fetch(ACTION, { method: 'POST', body, mode: 'no-cors' });
+      say("✓ You're on the list. Check your inbox to confirm.", 'ok'); form.reset();
+      if (window.goatcounter && window.goatcounter.count)
+        window.goatcounter.count({ path: 'waitlist-signup-interview', event: true });
+    } catch (err) { say('Something went wrong, please try again.', 'err'); }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+
+</main>
+<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/prompts/">free prompts</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>
+<script data-goatcounter="https://hackwithai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

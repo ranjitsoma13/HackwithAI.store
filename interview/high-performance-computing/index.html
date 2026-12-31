@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>What is high performance computing (HPC)? | Tech Interview Questions</title>
+  <meta name="description" content="High performance computing explained - clusters of compute nodes working on one problem, MPI and parallel programming, FP64 and the TOP500 list, exascale systems (Frontier, Aurora, El Capitan, JUPITER), GPU acceleration, schedulers like Slurm, parallel file systems, and how HPC and AI converge." />
+  <link rel="canonical" href="https://hackwithai.store/interview/high-performance-computing/" />
+  <meta name="theme-color" content="#0D1117" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HackWithAI" />
+  <meta property="og:url" content="https://hackwithai.store/interview/high-performance-computing/" />
+  <meta property="og:title" content="What is high performance computing (HPC)? | Tech Interview Questions" />
+  <meta property="og:description" content="High performance computing explained - clusters of compute nodes working on one problem, MPI and parallel programming, FP64 and the TOP500 list, exascale systems (Frontier, Aurora, El Capitan, JUPITER), GPU acceleration, schedulers like Slurm, parallel file systems, and how HPC and AI converge." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D1117'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%2300D4FF'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+:root { --bg:#0D1117; --bg2:#161B22; --bg3:#21262D; --cyan:#00D4FF; --amber:#F5A623; --green:#3FB950;
+        --text:#E6EDF3; --muted:#8B949E; --border:#30363D; --red:#F85149; }
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.75; }
+a { color:var(--cyan); }
+nav { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.1rem 1rem;
+      border-bottom:1px solid var(--border); flex-wrap:wrap; }
+nav .logo { font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--cyan); text-decoration:none; }
+nav .logo span { color:var(--text); }
+nav ul { display:flex; gap:1.25rem; list-style:none; align-items:center; font-size:.85rem; flex-wrap:wrap; }
+nav ul a { color:var(--muted); text-decoration:none; }
+nav ul a:hover, nav ul a[aria-current] { color:var(--text); }
+nav ul a.cta { color:var(--bg); background:var(--cyan); padding:.35rem .8rem; font-weight:600; }
+main { max-width:760px; margin:0 auto; padding:2.5rem 1rem 4rem; }
+.crumbs { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--muted); margin-bottom:1.25rem; }
+.crumbs a { color:var(--muted); text-decoration:none; } .crumbs a:hover { color:var(--cyan); }
+h1 { font-family:'JetBrains Mono',monospace; font-size:clamp(1.4rem,4.5vw,2rem); line-height:1.25; margin-bottom:1rem; }
+.chips { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.75rem; }
+.chip { font-family:'JetBrains Mono',monospace; font-size:.68rem; padding:.15rem .55rem; border:1px solid var(--border); color:var(--muted); }
+.chip.level { color:var(--amber); border-color:rgba(245,166,35,.4); }
+.card { background:var(--bg2); border:1px solid var(--border); padding:1.1rem 1.25rem; margin-bottom:2rem; }
+.card .label { font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--green); display:block; margin-bottom:.35rem; }
+.card.short { border-left:3px solid var(--cyan); }
+.card.field { border-left:3px solid var(--amber); }
+.card.field .label { color:var(--amber); }
+.card p { margin:0; }
+article h2 { font-family:'JetBrains Mono',monospace; font-size:1.1rem; margin:2.25rem 0 .75rem; }
+article h3 { font-size:1rem; margin:1.5rem 0 .5rem; }
+article p, article li { color:#C9D1D9; }
+article p { margin-bottom:1rem; }
+article ul, article ol { margin:0 0 1rem 1.4rem; }
+article li { margin-bottom:.35rem; }
+article strong { color:var(--text); }
+article code { font-variant-ligatures:none; font-family:'JetBrains Mono',monospace; font-size:.85em; background:var(--bg3); padding:.05rem .3rem; }
+article pre { background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--cyan); padding:1rem 1.1rem;
+              overflow-x:auto; margin:0 0 1.25rem; line-height:1.55; }
+article pre code { background:none; padding:0; font-size:.8rem; }
+pre .comment { color:var(--muted); } pre .keyword { color:#FF7B72; } pre .fn { color:#D2A8FF; } pre .str { color:#A5D6FF; }
+.opts { list-style:none; margin:0 0 1.25rem; padding:0; }
+.opts li { border:1px solid var(--border); padding:.55rem .8rem; margin-bottom:.5rem; font-family:'JetBrains Mono',monospace; font-size:.82rem; color:#C9D1D9; }
+details.reveal { border:1px solid var(--border); background:var(--bg2); padding:1rem 1.25rem; margin-bottom:2rem; }
+details.reveal summary { cursor:pointer; font-family:'JetBrains Mono',monospace; font-size:.85rem; color:var(--cyan); }
+details.reveal[open] summary { margin-bottom:1rem; }
+details.reveal .correct { color:var(--green); font-weight:600; }
+article table { border-collapse:collapse; width:100%; margin:0 0 1.25rem; font-size:.85rem; display:block; overflow-x:auto; }
+article th, article td { border:1px solid var(--border); padding:.45rem .65rem; text-align:left; vertical-align:top; }
+article th { background:var(--bg2); font-family:'JetBrains Mono',monospace; font-size:.75rem; }
+.related { margin-top:3rem; }
+.related h2, .signup h2 { font-family:'JetBrains Mono',monospace; font-size:1rem; margin-bottom:.75rem; }
+.related ul { list-style:none; }
+.related li { border-top:1px solid var(--border); }
+.related li a { display:block; padding:.6rem 0; color:var(--text); text-decoration:none; }
+.related li a:hover { color:var(--cyan); }
+.signup { margin-top:3rem; background:var(--bg2); border:1px solid var(--border); padding:1.5rem 1.25rem; }
+.signup p { color:var(--muted); margin-bottom:1rem; font-size:.9rem; }
+.signup form { display:flex; gap:.5rem; flex-wrap:wrap; }
+.signup input { flex:1 1 220px; background:var(--bg); border:1px solid var(--border); color:var(--text);
+                font-family:'JetBrains Mono',monospace; font-size:.85rem; padding:.6rem .8rem; }
+.signup input:focus { outline:none; border-color:var(--cyan); }
+.signup button { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:.8rem; background:var(--cyan);
+                 color:var(--bg); border:0; padding:.6rem 1.1rem; cursor:pointer; }
+.signup button:disabled { opacity:.6; }
+.signup .msg { margin:.75rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.78rem; min-height:1em; }
+.signup .msg.ok { color:var(--green); } .signup .msg.err { color:var(--red); }
+.topic { margin-top:2.5rem; }
+.topic h2 { font-family:'JetBrains Mono',monospace; font-size:1.05rem; margin-bottom:.5rem; }
+.topic h2 .prompt { color:var(--muted); font-weight:400; }
+.qlist { list-style:none; }
+.qlist li { border-top:1px solid var(--border); }
+.qlist a { display:block; padding:.85rem 0; text-decoration:none; }
+.qlist .q { color:var(--text); font-weight:600; display:block; }
+.qlist a:hover .q { color:var(--cyan); }
+.qlist .a { color:var(--muted); font-size:.85rem; display:block; margin-top:.2rem; }
+.qlist .lvl { font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--amber); margin-left:.5rem; font-weight:400; }
+.intro { color:var(--muted); }
+footer { text-align:center; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted);
+         padding:2rem 1rem; border-top:1px solid var(--border); }
+footer a { color:var(--muted); }
+article pre { position:relative; }
+.copy { position:absolute; top:.5rem; right:.5rem; font-family:'JetBrains Mono',monospace; font-size:.68rem;
+        background:var(--bg3); color:var(--muted); border:1px solid var(--border); padding:.15rem .55rem; cursor:pointer; }
+.copy:hover { color:var(--cyan); border-color:var(--cyan); }
+article pre.has-copy { padding-top:2.25rem; white-space:pre-wrap; word-break:break-word; }
+.card.howto ol { margin:.25rem 0 0 1.2rem; color:#C9D1D9; font-size:.9rem; }
+.card.howto li { margin-bottom:.25rem; }
+.toc li { color:var(--muted); font-size:.88rem; }
+.toc em { color:var(--green); font-style:normal; }
+div.topics { margin:1.25rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.8rem; line-height:2; color:var(--muted); }
+div.topics a { color:var(--cyan); white-space:nowrap; text-decoration:none; }
+div.topics a:hover { text-decoration:underline; }
+</style>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "What is high performance computing (HPC)?", "item": "https://hackwithai.store/interview/high-performance-computing/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "What is high performance computing (HPC)?", "description": "High performance computing explained - clusters of compute nodes working on one problem, MPI and parallel programming, FP64 and the TOP500 list, exascale systems (Frontier, Aurora, El Capitan, JUPITER), GPU acceleration, schedulers like Slurm, parallel file systems, and how HPC and AI converge.", "dateModified": "2026-12-31", "mainEntityOfPage": "https://hackwithai.store/interview/high-performance-computing/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/">hack<span>with</span>ai</a>
+  <ul>
+    <li><a href="/interview/">Interview Qs</a></li>
+    <li><a href="/prompts/">Prompt Packs</a></li>
+    <li><a href="/#predict">Predict the Bug</a></li>
+    <li><a class="cta" href="#signup">Weekly bug</a></li>
+  </ul>
+</nav>
+<main>
+<div class="crumbs"><a href="/">home</a> / <a href="/interview/">interview</a> / emerging tech</div>
+<article>
+  <h1>What is high performance computing (HPC)?</h1>
+  <div class="chips"><span class="chip">Emerging tech</span><span class="chip level">Mid</span></div>
+  <div class="card short"><span class="label">// short answer</span><p>High performance computing combines many powerful computers - often thousands of nodes with CPUs and GPUs - into a cluster that works on one large problem in parallel. It powers weather and climate models, physics and chemistry simulation, engineering design, genomics and now AI. Programs split the work across nodes and communicate over fast networks using MPI. Systems are ranked by double-precision performance on the TOP500 list, where the leading exascale machines exceed a quintillion (10^18) FP64 operations per second.</p></div>
+  <h2>The parts of an HPC cluster</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Typical choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compute nodes</td>
+<td>Server CPUs plus GPUs (most top systems get most of their FLOPS from GPUs)</td>
+</tr>
+<tr>
+<td>Interconnect</td>
+<td>HPE Slingshot, InfiniBand</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Parallel file systems (Lustre, IBM Storage Scale/GPFS), burst buffers</td>
+</tr>
+<tr>
+<td>Scheduler</td>
+<td>Slurm, PBS; users submit batch jobs</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>MPI, OpenMP, CUDA/HIP, scientific libraries</td>
+</tr>
+</tbody>
+</table>
+<h2>How work is parallelised</h2>
+<ul>
+<li><strong>Domain decomposition</strong>: split a simulation grid into pieces, one per process; exchange boundary data each step.</li>
+<li><strong>MPI</strong> (Message Passing Interface): processes send and receive messages and run collective operations (all-reduce, broadcast).</li>
+<li><strong>OpenMP</strong> or GPU kernels handle parallelism inside each node.</li>
+<li><strong>Strong scaling</strong> (same problem, more nodes) vs <strong>weak scaling</strong> (bigger problem with more nodes).</li>
+</ul>
+<h2>Exascale systems</h2>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Site</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El Capitan</td>
+<td>Lawrence Livermore (USA)</td>
+<td>AMD MI300A APUs</td>
+</tr>
+<tr>
+<td>Frontier</td>
+<td>Oak Ridge (USA)</td>
+<td>First official exascale system (2022), AMD</td>
+</tr>
+<tr>
+<td>Aurora</td>
+<td>Argonne (USA)</td>
+<td>Intel GPUs and CPUs</td>
+</tr>
+<tr>
+<td>JUPITER</td>
+<td>Jülich (Germany)</td>
+<td>Europe's first exascale system, NVIDIA Grace Hopper</td>
+</tr>
+</tbody>
+</table>
+<h2>HPC vs AI clusters</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Traditional HPC</th>
+<th>AI training</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Precision</td>
+<td>FP64</td>
+<td>BF16, FP8, FP4</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Neighbour exchanges + collectives</td>
+<td>Heavy collectives (all-reduce, all-to-all)</td>
+</tr>
+<tr>
+<td>Owners</td>
+<td>Labs, universities, industry R&amp;D</td>
+<td>AI labs, cloud providers</td>
+</tr>
+</tbody>
+</table>
+<p>They are converging: AI models now speed up simulations (surrogate models, AI weather forecasting), and HPC centres run large AI training jobs.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Comparing FP64 HPC FLOPS with FP8 AI FLOPS.</li>
+<li>Expecting linear speedup; communication and serial parts limit scaling (Amdahl's law).</li>
+<li>Ignoring I/O; checkpointing and reading datasets can dominate runtime.</li>
+</ul>
+<h2>Follow-up questions</h2>
+<ul>
+<li><a href="/interview/ai-supercomputer/">What is an AI supercomputer?</a></li>
+<li><a href="/interview/gpu-computing/">What is GPU computing?</a></li>
+<li><a href="/interview/infiniband-vs-ethernet/">InfiniBand vs Ethernet</a></li>
+</ul>
+  
+</article>
+<section class="related"><h2>$ ls ../related/</h2><ul><li><a href="/interview/edge-computing/">What is edge computing, and how is it different from cloud computing?</a></li><li><a href="/interview/quantum-computing/">What is quantum computing, and what can it actually do?</a></li><li><a href="/interview/digital-twin/">What is a digital twin?</a></li><li><a href="/interview/hyperscale-data-center/">What is a hyperscale data center?</a></li><li><a href="/interview/liquid-cooling/">Why do data centers need liquid cooling, and how does it work?</a></li></ul></section>
+
+<section class="signup" id="signup">
+  <h2>$ subscribe --weekly-bug</h2>
+  <p>One real embedded or kernel bug every week, with the answer the week after. Good interview practice, and free.</p>
+  <form id="signup-form" novalidate>
+    <input id="signup-email" type="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required />
+    <button type="submit">Send me the bug</button>
+  </form>
+  <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
+</section>
+<script>
+(function () {
+  const ACTION = 'https://app.kit.com/forms/10262468/subscriptions';
+  const form = document.getElementById('signup-form'), input = document.getElementById('signup-email'),
+        msg = document.getElementById('signup-msg');
+  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + c; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
+    const btn = form.querySelector('button'); btn.disabled = true;
+    try {
+      const body = new FormData(); body.append('email', email); body.append('email_address', email);
+      await fetch(ACTION, { method: 'POST', body, mode: 'no-cors' });
+      say("✓ You're on the list. Check your inbox to confirm.", 'ok'); form.reset();
+      if (window.goatcounter && window.goatcounter.count)
+        window.goatcounter.count({ path: 'waitlist-signup-interview', event: true });
+    } catch (err) { say('Something went wrong, please try again.', 'err'); }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+
+</main>
+<footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/prompts/">free prompts</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>
+<script data-goatcounter="https://hackwithai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -291,6 +291,36 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://hackwithai.store/interview/how-a-cpu-works/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/motherboard-chipset/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/intel-core-ultra-vs-amd-ryzen/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/arm-vs-x86/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/amd-threadripper/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/data-center-hardware/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://hackwithai.store/interview/nvidia-gpu-architecture/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
@@ -301,12 +331,52 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://hackwithai.store/interview/nvidia-rtx-5090-vs-5080/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/dlss/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/ray-tracing/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/gpu-computing/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://hackwithai.store/interview/nvidia-blackwell-architecture/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://hackwithai.store/interview/cuda-programming-model/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/tensor-cores/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/best-gpu-for-ai/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/nvidia-h100-vs-h200/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/nvidia-b200-vs-gb200/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
   </url>
@@ -326,12 +396,67 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://hackwithai.store/interview/generative-ai/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/ai-training-vs-inference/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/npu-neural-processing-unit/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/machine-learning-vs-deep-learning/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/edge-ai/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/ai-cloud-computing/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://hackwithai.store/interview/ai-data-center/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://hackwithai.store/interview/large-language-models/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/transformer-architecture/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/ai-supercomputer/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://hackwithai.store/interview/what-is-a-semiconductor/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/tsmc-foundry/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/what-is-an-soc/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
   </url>
@@ -351,7 +476,32 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://hackwithai.store/interview/process-nodes-3nm-5nm/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/chiplet-architecture/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/euv-lithography-asml/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://hackwithai.store/interview/silicon-photonics/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/cowos-advanced-packaging/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/thunderbolt-5-vs-usb4/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
   </url>
@@ -366,12 +516,92 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://hackwithai.store/interview/nvme-protocol/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/infiniband-vs-ethernet/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/fibre-channel/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/optical-interconnect/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/5g-advanced-and-6g/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://hackwithai.store/interview/cxl-memory-expansion/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://hackwithai.store/interview/ethernet-800g/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/edge-computing/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://hackwithai.store/interview/quantum-computing/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/digital-twin/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/hyperscale-data-center/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/liquid-cooling/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/high-performance-computing/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/risc-v/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/ai-infrastructure/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/neuromorphic-computing/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/robotics-autonomous-systems/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hackwithai.store/interview/photonic-computing/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
   </url>

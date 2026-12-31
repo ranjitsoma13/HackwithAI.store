@@ -148,8 +148,9 @@ article pre.has-copy { padding-top:2.25rem; white-space:pre-wrap; word-break:bre
 .card.howto li { margin-bottom:.25rem; }
 .toc li { color:var(--muted); font-size:.88rem; }
 .toc em { color:var(--green); font-style:normal; }
-nav.toc { margin:1.25rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.8rem; line-height:2; color:var(--muted); }
-nav.toc a { color:var(--cyan); white-space:nowrap; }
+div.topics { margin:1.25rem 0 0; font-family:'JetBrains Mono',monospace; font-size:.8rem; line-height:2; color:var(--muted); }
+div.topics a { color:var(--cyan); white-space:nowrap; text-decoration:none; }
+div.topics a:hover { text-decoration:underline; }
 """
 
 SIGNUP = """
@@ -308,7 +309,7 @@ def build_index(qs):
 <p class="intro">{len(qs)} questions that come up in embedded, firmware, Linux driver, hardware and AI infrastructure interviews,
 answered the way a senior engineer would answer them: what actually happens in the hardware, the code, and the follow-ups
 interviewers ask next.</p>
-<nav class="toc">{" · ".join(f'<a href="#{topic_id(t)}">{esc(t)}</a>' for t in TOPICS if any(q["topic"] == t for q in qs))}</nav>
+<div class="topics">{" · ".join(f'<a href="#{topic_id(t)}">{esc(t)}</a>' for t in TOPICS if any(q["topic"] == t for q in qs))}</div>
 {''.join(groups)}
 {SIGNUP}"""
     ld = [crumbs_ld([("Home", "/"), ("Interview questions", "/interview/")]),
