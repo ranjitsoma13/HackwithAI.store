@@ -115,7 +115,7 @@ article pre { background:var(--bg2); border:1px solid var(--border); border-left
 article pre code { background:none; padding:0; font-size:.8rem; }
 pre .comment { color:var(--muted); } pre .keyword { color:#FF7B72; } pre .fn { color:#D2A8FF; } pre .str { color:#A5D6FF; }
 .opts { list-style:none; margin:0 0 1.25rem; padding:0; }
-.opts li { border:1px solid var(--border); padding:.55rem .8rem; margin-bottom:.5rem; font-family:'JetBrains Mono',monospace; font-size:.82rem; color:#C9D1D9; }
+.opts li { border:1px solid var(--border); padding:.55rem .8rem; margin-bottom:.5rem; font-family:'JetBrains Mono',monospace; font-size:.82rem; color:#C9D1D9; overflow-wrap:anywhere; }
 details.reveal { border:1px solid var(--border); background:var(--bg2); padding:1rem 1.25rem; margin-bottom:2rem; }
 details.reveal summary { cursor:pointer; font-family:'JetBrains Mono',monospace; font-size:.85rem; color:var(--cyan); }
 details.reveal[open] summary { margin-bottom:1rem; }
