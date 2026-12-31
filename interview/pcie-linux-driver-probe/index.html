@@ -93,6 +93,30 @@ article th { background:var(--bg2); font-family:'JetBrains Mono',monospace; font
 .qlist .a { color:var(--muted); font-size:.85rem; display:block; margin-top:.2rem; }
 .qlist .lvl { font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--amber); margin-left:.5rem; font-weight:400; }
 .intro { color:var(--muted); }
+.search { width:100%; margin:1.5rem 0 .5rem; background:var(--bg2); border:1px solid var(--border); color:var(--text);
+          font-family:'JetBrains Mono',monospace; font-size:.9rem; padding:.75rem .9rem; }
+.search:focus { outline:none; border-color:var(--cyan); }
+.results { list-style:none; margin-bottom:1rem; }
+.results li { border-top:1px solid var(--border); }
+.results a { display:block; padding:.6rem 0; color:var(--text); text-decoration:none; }
+.results a:hover { color:var(--cyan); }
+.results .t { font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--muted); margin-left:.5rem; }
+.results .none { color:var(--muted); padding:.6rem 0; font-size:.9rem; }
+.tgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1px; padding:1px; margin:1.5rem 0 2rem; }
+.tgrid .tcard { outline:1px solid var(--border); }
+.tcard { background:var(--bg2); padding:1rem 1.1rem; text-decoration:none; display:flex; flex-direction:column; gap:.35rem; }
+.tcard:hover { background:var(--bg3); }
+.tcard .n { font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--text); font-size:.92rem; }
+.tcard .c { font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--amber); }
+.tcard .b { color:var(--muted); font-size:.8rem; line-height:1.5; }
+.tgroup { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--muted); margin:2rem 0 0; }
+.lvlh { font-family:'JetBrains Mono',monospace; font-size:.85rem; color:var(--amber); margin:2rem 0 .25rem; }
+.qlist.compact a { padding:.55rem 0; }
+.qlist.compact .q { font-weight:500; }
+.chiprow { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.75rem; }
+.chiprow a { font-family:'JetBrains Mono',monospace; font-size:.7rem; border:1px solid var(--border); color:var(--muted);
+             padding:.2rem .6rem; text-decoration:none; }
+.chiprow a:hover { color:var(--cyan); border-color:var(--cyan); }
 footer { text-align:center; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted);
          padding:2rem 1rem; border-top:1px solid var(--border); }
 footer a { color:var(--muted); }
@@ -109,7 +133,7 @@ div.topics { margin:1.25rem 0 0; font-family:'JetBrains Mono',monospace; font-si
 div.topics a { color:var(--cyan); white-space:nowrap; text-decoration:none; }
 div.topics a:hover { text-decoration:underline; }
 </style>
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "Walk me through the probe function of a Linux PCIe driver.", "item": "https://hackwithai.store/interview/pcie-linux-driver-probe/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "Walk me through the probe function of a Linux PCIe driver.", "description": "Writing a Linux PCI driver step by step - the pci_device_id table, probe order (enable, request regions, iomap, bus master, DMA mask, IRQ vectors), error unwinding, remove, and how to bind a device to your driver.", "dateModified": "2026-12-31", "mainEntityOfPage": "https://hackwithai.store/interview/pcie-linux-driver-probe/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "PCIe & DMA", "item": "https://hackwithai.store/interview/pcie-dma/"}, {"@type": "ListItem", "position": 4, "name": "Walk me through the probe function of a Linux PCIe driver.", "item": "https://hackwithai.store/interview/pcie-linux-driver-probe/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "Walk me through the probe function of a Linux PCIe driver.", "description": "Writing a Linux PCI driver step by step - the pci_device_id table, probe order (enable, request regions, iomap, bus master, DMA mask, IRQ vectors), error unwinding, remove, and how to bind a device to your driver.", "dateModified": "2026-12-31", "mainEntityOfPage": "https://hackwithai.store/interview/pcie-linux-driver-probe/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
 </head>
 <body>
 <nav>
@@ -122,7 +146,7 @@ div.topics a:hover { text-decoration:underline; }
   </ul>
 </nav>
 <main>
-<div class="crumbs"><a href="/">home</a> / <a href="/interview/">interview</a> / pcie &amp; dma</div>
+<div class="crumbs"><a href="/">home</a> / <a href="/interview/">interview</a> / <a href="/interview/pcie-dma/">pcie &amp; dma</a></div>
 <article>
   <h1>Walk me through the probe function of a Linux PCIe driver.</h1>
   <div class="chips"><span class="chip">PCIe &amp; DMA</span><span class="chip level">Mid</span></div>

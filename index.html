@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>HackWithAI — AI Prompt Packs & Debugging Guides for Embedded Engineers</title>
-  <meta name="description" content="AI prompt packs, debugging guides and a weekly Predict-the-Bug challenge for embedded systems and Linux kernel engineers. PCIe, DMA, GPIO, kernel debugging — from 15 years in the trenches." />
+  <title>HackWithAI — Embedded, Hardware & AI Interview Questions with Real Answers</title>
+  <meta name="description" content="Interview questions with detailed answers on PCIe, DMA, Linux drivers, embedded C, GPUs, CUDA, AI chips, HBM and semiconductors, plus a weekly Predict-the-Bug challenge and free AI prompts." />
   <link rel="canonical" href="https://hackwithai.store/" />
   <meta name="theme-color" content="#0D1117" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="HackWithAI" />
   <meta property="og:url" content="https://hackwithai.store/" />
-  <meta property="og:title" content="HackWithAI — AI tools for engineers who ship real things" />
-  <meta property="og:description" content="Prompt packs, debugging guides and a weekly embedded-systems bug challenge. PCIe, DMA, GPIO and Linux kernel debugging with AI." />
+  <meta property="og:title" content="HackWithAI — Real answers for engineers who ship real things" />
+  <meta property="og:description" content="Interview questions with real answers on PCIe, Linux drivers, GPUs, AI chips and semiconductors, plus a weekly embedded bug challenge." />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="HackWithAI — AI tools for embedded engineers" />
   <meta name="twitter:description" content="Prompt packs, debugging guides and a weekly Predict-the-Bug challenge for embedded and Linux engineers." />
@@ -78,9 +78,8 @@
 
     /* HERO */
     .hero {
-      min-height: 100svh;
       display: flex; flex-direction: column; justify-content: center;
-      padding: 7rem 2.5rem 4rem;
+      padding: 6rem 2.5rem 1rem;
       max-width: 900px; margin: 0 auto;
       position: relative;
     }
@@ -160,6 +159,27 @@
     }
     .section-title .prompt { color: var(--muted); font-weight: 300; }
     .section-sub { font-size: 0.8rem; color: var(--muted); margin-left: auto; }
+
+    /* INTERVIEW TOPICS */
+    .section.iq { padding-top: 4rem; }
+    .iq-search { display: flex; gap: .5rem; margin-bottom: 2rem; }
+    .iq-search input { flex: 1; background: var(--bg2); border: 1px solid var(--border); color: var(--text);
+      font-family: 'JetBrains Mono', monospace; font-size: .9rem; padding: .75rem .9rem; min-width: 0; }
+    .iq-search input:focus { outline: none; border-color: var(--cyan); }
+    .iq-search button { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: .8rem;
+      background: var(--cyan); color: var(--bg); border: 0; padding: .75rem 1.2rem; cursor: pointer; }
+    .iq-group { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--muted); margin: 0 0 .75rem; }
+    .iq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1px;
+      padding: 1px; margin-bottom: 2rem; }
+    .iq-grid .tcard { outline: 1px solid var(--border); }
+    .section-sub a { color: var(--cyan); }
+    .tcard { background: var(--bg2); padding: 1.2rem 1.3rem; text-decoration: none; display: flex;
+      flex-direction: column; gap: .4rem; transition: background .2s; }
+    .tcard:hover { background: var(--bg3); }
+    .tcard .n { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--text); font-size: .92rem; }
+    .tcard:hover .n { color: var(--cyan); }
+    .tcard .c { font-family: 'JetBrains Mono', monospace; font-size: .68rem; color: var(--amber); }
+    .tcard .b { color: var(--muted); font-size: .8rem; line-height: 1.55; }
 
     /* PROMPT PACKS */
     .packs-grid {
@@ -323,7 +343,11 @@
       .waitlist-form { flex-direction: column; }
       .waitlist-btn { width: 100%; }
       footer { padding: 1.5rem 1.2rem; }
-      .hero-stats { gap: 2rem; }
+      .hero-stats { gap: 2rem; margin-top: 2.5rem; }
+      .hero { padding-top: 4.5rem; }
+      .section.iq { padding-top: 2.5rem; }
+      .nav-links li:nth-child(2), .nav-links li:nth-child(3) { display: none; }
+      .nav-links a { white-space: nowrap; }
     }
   </style>
 </head>
@@ -333,8 +357,8 @@
   <a class="nav-logo" href="#">hack<span>with</span>ai</a>
   <ul class="nav-links">
     <li><a href="/interview/">Interview Qs</a></li>
-    <li><a href="#packs">Prompt Packs</a></li>
     <li><a href="#predict">Predict the Bug</a></li>
+    <li><a href="/prompts/">Free Prompts</a></li>
     <li><a href="#waitlist" class="nav-cta">Join Waitlist</a></li>
   </ul>
 </nav>
@@ -343,28 +367,122 @@
 <section class="hero">
   <p class="hero-tag">status: building in public</p>
   <h1 class="terminal-line">
-    AI tools built<br>for <span class="cyan">engineers</span><br>who ship <span class="amber">real</span> things<span class="cursor"></span>
+    Real answers<br>for <span class="cyan">engineers</span><br>who ship <span class="amber">real</span> things<span class="cursor"></span>
   </h1>
   <p class="hero-sub">
-    Prompt packs, debugging guides, and a weekly bug challenge for embedded systems engineers, Linux hackers, and technical builders. From someone who has spent years debugging PCIe and DMA in the trenches.
+    Interview questions with real answers on PCIe, Linux drivers, embedded C, GPUs, AI chips and semiconductors, plus a weekly bug challenge and free AI prompts. From someone who has spent years debugging PCIe and DMA in the trenches.
   </p>
   <div class="hero-actions">
-    <a href="#packs" class="btn btn-primary">Browse prompt packs</a>
+    <a href="#interview" class="btn btn-primary">Browse interview questions</a>
     <a href="#predict" class="btn btn-secondary">Play: Predict the Bug</a>
   </div>
+  <!-- HERO-STATS:START (generated by _tools/build.py) -->
   <div class="hero-stats">
     <div>
-      <span class="stat-num">8</span>
-      <span class="stat-label">Prompt packs</span>
+      <span class="stat-num">105</span>
+      <span class="stat-label">Interview questions</span>
     </div>
     <div>
-      <span class="stat-num">185</span>
-      <span class="stat-label">Curated prompts</span>
+      <span class="stat-num">11</span>
+      <span class="stat-label">Topics</span>
     </div>
     <div>
       <span class="stat-num">15yrs</span>
       <span class="stat-label">Embedded systems exp.</span>
     </div>
+  </div>
+  <!-- HERO-STATS:END -->
+</section>
+
+<!-- INTERVIEW:START (generated by _tools/build.py; edit _content/interview) -->
+<section class="section iq" id="interview">
+  <div class="section-inner">
+    <div class="section-head">
+      <h2 class="section-title"><span class="prompt">$ ls</span> ./interview-questions/</h2>
+      <span class="section-sub">105 questions with real answers · <a href="/interview/">see all</a></span>
+    </div>
+    <form class="iq-search" action="/interview/" method="get" role="search">
+      <input name="q" type="search" placeholder="search: ltssm, hbm4, nvlink, dma, cuda..." aria-label="Search interview questions" />
+      <button type="submit">search</button>
+    </form>
+    <p class="iq-group">// embedded &amp; linux</p>
+    <div class="iq-grid"><a class="tcard" href="/interview/pcie-dma/"><span class="n">PCIe &amp; DMA</span><span class="c">28 questions</span><span class="b">Link training, TLPs, flow control, BARs, MSI-X, AER, DMA and the Linux PCI driver model.</span></a><a class="tcard" href="/interview/linux-device-drivers/"><span class="n">Linux device drivers</span><span class="c">4 questions</span><span class="b">Kernel memory, managed resources, locking and how drivers are really written.</span></a><a class="tcard" href="/interview/interrupts-concurrency/"><span class="n">Interrupts &amp; concurrency</span><span class="c">4 questions</span><span class="b">Top and bottom halves, latency, edge vs level, spinlocks and mutexes.</span></a><a class="tcard" href="/interview/embedded-c/"><span class="n">Embedded C</span><span class="c">3 questions</span><span class="b">volatile, padding, endianness, integer promotion and other C traps.</span></a><a class="tcard" href="/interview/rtos/"><span class="n">RTOS</span><span class="c">1 questions</span><span class="b">Scheduling, priority inversion and real-time design.</span></a></div>
+    <p class="iq-group">// hardware, gpus &amp; ai</p>
+    <div class="iq-grid"><a class="tcard" href="/interview/computer-hardware/"><span class="n">Computer hardware</span><span class="c">8 questions</span><span class="b">CPUs, motherboards, DDR5, NVMe SSDs, ARM vs x86 and data center servers.</span></a><a class="tcard" href="/interview/gpus-nvidia/"><span class="n">GPUs &amp; NVIDIA</span><span class="c">13 questions</span><span class="b">GPU architecture, CUDA, Tensor Cores, Blackwell, Rubin, H100 to GB200, RTX 50.</span></a><a class="tcard" href="/interview/ai-machine-learning/"><span class="n">AI &amp; machine learning</span><span class="c">12 questions</span><span class="b">LLMs, transformers, training vs inference, NPUs, AI chips, agentic AI.</span></a><a class="tcard" href="/interview/semiconductors-chipmaking/"><span class="n">Semiconductors &amp; chipmaking</span><span class="c">11 questions</span><span class="b">TSMC 2nm, process nodes, EUV, chiplets, CoWoS, HBM4, silicon photonics.</span></a><a class="tcard" href="/interview/interconnects-networking/"><span class="n">Interconnects &amp; networking</span><span class="c">10 questions</span><span class="b">PCIe 6.0, NVLink, CXL, NVMe, InfiniBand vs Ethernet, 800G, Thunderbolt 5.</span></a><a class="tcard" href="/interview/emerging-tech/"><span class="n">Emerging tech</span><span class="c">11 questions</span><span class="b">Quantum, photonic and neuromorphic computing, RISC-V, liquid cooling, HPC, edge.</span></a></div>
+  </div>
+</section>
+<!-- INTERVIEW:END -->
+
+<!-- PREDICT THE BUG -->
+<section class="predict-section" id="predict">
+  <div class="predict-inner">
+    <!-- CHALLENGE:START (generated by _tools/build.py from _content/challenges; edit there) -->
+    <span class="predict-label">// weekly challenge #7 · rtos</span>
+    <h2 class="predict-title">Predict the <span class="hi">Bug</span></h2>
+    <p class="predict-desc">One real embedded or kernel bug every week. Read the code, pick an answer, check it. Subscribers get the full write-up with the fix the following week.</p>
+
+<pre class="code-block"><span class="comment">// Week #7: FreeRTOS ADC interrupt - why does the scheduler crash after hours?</span>
+
+#include &lt;stdint.h&gt;
+#include <span class="str">&quot;FreeRTOS.h&quot;</span>
+#include <span class="str">&quot;queue.h&quot;</span>
+#include <span class="str">&quot;board.h&quot;</span>   <span class="comment">/* CMSIS device header, ADC registers */</span>
+
+<span class="comment">/* Cortex-M4, 4 NVIC priority bits. From FreeRTOSConfig.h:
+ *   configLIBRARY_LOWEST_INTERRUPT_PRIORITY       15
+ *   configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY   5
+ * A task blocks in xQueueReceive(sample_q, ...) and filters the samples. */</span>
+
+<span class="keyword">static</span> QueueHandle_t sample_q;
+
+<span class="keyword">void</span> <span class="fn">adc_init</span>(<span class="keyword">void</span>)
+{
+    sample_q = <span class="fn">xQueueCreate</span>(32, <span class="keyword">sizeof</span>(<span class="keyword">uint16_t</span>));
+    ADC1-&gt;CR |= ADC_CR_EOCIE;
+    <span class="fn">NVIC_SetPriority</span>(ADC1_IRQn, 2);
+    <span class="fn">NVIC_EnableIRQ</span>(ADC1_IRQn);
+}
+
+<span class="keyword">void</span> <span class="fn">ADC1_IRQHandler</span>(<span class="keyword">void</span>)
+{
+    BaseType_t woken = pdFALSE;
+    <span class="keyword">uint16_t</span> sample = ADC1-&gt;DR;   <span class="comment">/* reading DR clears the EOC flag */</span>
+
+    <span class="fn">xQueueSendFromISR</span>(sample_q, &amp;sample, &amp;woken);
+    <span class="fn">portYIELD_FROM_ISR</span>(woken);
+}</pre>
+
+    <div class="predict-options">
+      <button class="predict-opt" data-opt="A">A. Priority 2 is more urgent than configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY (5), so kernel critical sections don&#x27;t mask the ADC interrupt and it can change the queue and task lists while the kernel is halfway through updating them</button>
+      <button class="predict-opt" data-opt="B">B. xQueueSendFromISR() stores a pointer to sample, a local variable that no longer exists by the time the task reads the queue</button>
+      <button class="predict-opt" data-opt="C">C. portYIELD_FROM_ISR() switches to the woken task in the middle of the ADC interrupt, so the interrupt&#x27;s stack frame gets mixed up with the task&#x27;s stack</button>
+      <button class="predict-opt" data-opt="D">D. When the queue is full, xQueueSendFromISR() blocks inside the interrupt and stalls the scheduler, so the ISR must check the queue with uxQueueMessagesWaitingFromISR() first</button>
+    </div>
+
+    <div class="predict-result" id="predict-result" role="status" aria-live="polite"></div>
+
+    <div class="predict-leaderboard">
+      // new puzzle every week · <a href="#waitlist">get the write-up in your inbox →</a> · <a href="/challenges/">past challenges →</a>
+    </div>
+    <script>
+    (function () {
+      var CORRECT = "A", RIGHT = "A. Priority 2 is more urgent than configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY (5), so kernel critical sections don't mask the ADC interrupt and it can change the queue and task lists while the kernel is halfway through updating them", WHY = "On Cortex-M, FreeRTOS critical sections only mask interrupts with a priority number of 5 or higher, by writing BASEPRI. The ADC interrupt runs at 2, so it can fire inside a critical section and modify the queue and the kernel's lists while they are half-updated. Any interrupt that calls a FromISR function needs a priority number between 5 and 15.";
+      var opts = document.querySelectorAll('.predict-opt'), result = document.getElementById('predict-result');
+      opts.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var ok = b.dataset.opt === CORRECT;
+          opts.forEach(function (o) { o.disabled = true; if (o.dataset.opt === CORRECT) o.classList.add('correct'); });
+          if (!ok) b.classList.add('wrong');
+          result.textContent = (ok ? '✓ Correct. ' : '✗ Not quite. The answer is ' + RIGHT + '. ') + WHY;
+          result.style.borderColor = ok ? 'var(--green)' : 'var(--red)';
+          result.classList.add('show');
+          if (window.goatcounter && window.goatcounter.count)
+            window.goatcounter.count({ path: 'challenge-7-' + (ok ? 'right' : 'wrong'), event: true });
+        });
+      });
+    })();
+    </script>
+    <!-- CHALLENGE:END -->
   </div>
 </section>
 
@@ -474,79 +592,6 @@
       </div>
 
     </div>
-  </div>
-</section>
-
-<!-- PREDICT THE BUG -->
-<section class="predict-section" id="predict">
-  <div class="predict-inner">
-    <!-- CHALLENGE:START (generated by _tools/build.py from _content/challenges; edit there) -->
-    <span class="predict-label">// weekly challenge #7 · rtos</span>
-    <h2 class="predict-title">Predict the <span class="hi">Bug</span></h2>
-    <p class="predict-desc">One real embedded or kernel bug every week. Read the code, pick an answer, check it. Subscribers get the full write-up with the fix the following week.</p>
-
-<pre class="code-block"><span class="comment">// Week #7: FreeRTOS ADC interrupt - why does the scheduler crash after hours?</span>
-
-#include &lt;stdint.h&gt;
-#include <span class="str">&quot;FreeRTOS.h&quot;</span>
-#include <span class="str">&quot;queue.h&quot;</span>
-#include <span class="str">&quot;board.h&quot;</span>   <span class="comment">/* CMSIS device header, ADC registers */</span>
-
-<span class="comment">/* Cortex-M4, 4 NVIC priority bits. From FreeRTOSConfig.h:
- *   configLIBRARY_LOWEST_INTERRUPT_PRIORITY       15
- *   configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY   5
- * A task blocks in xQueueReceive(sample_q, ...) and filters the samples. */</span>
-
-<span class="keyword">static</span> QueueHandle_t sample_q;
-
-<span class="keyword">void</span> <span class="fn">adc_init</span>(<span class="keyword">void</span>)
-{
-    sample_q = <span class="fn">xQueueCreate</span>(32, <span class="keyword">sizeof</span>(<span class="keyword">uint16_t</span>));
-    ADC1-&gt;CR |= ADC_CR_EOCIE;
-    <span class="fn">NVIC_SetPriority</span>(ADC1_IRQn, 2);
-    <span class="fn">NVIC_EnableIRQ</span>(ADC1_IRQn);
-}
-
-<span class="keyword">void</span> <span class="fn">ADC1_IRQHandler</span>(<span class="keyword">void</span>)
-{
-    BaseType_t woken = pdFALSE;
-    <span class="keyword">uint16_t</span> sample = ADC1-&gt;DR;   <span class="comment">/* reading DR clears the EOC flag */</span>
-
-    <span class="fn">xQueueSendFromISR</span>(sample_q, &amp;sample, &amp;woken);
-    <span class="fn">portYIELD_FROM_ISR</span>(woken);
-}</pre>
-
-    <div class="predict-options">
-      <button class="predict-opt" data-opt="A">A. Priority 2 is more urgent than configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY (5), so kernel critical sections don&#x27;t mask the ADC interrupt and it can change the queue and task lists while the kernel is halfway through updating them</button>
-      <button class="predict-opt" data-opt="B">B. xQueueSendFromISR() stores a pointer to sample, a local variable that no longer exists by the time the task reads the queue</button>
-      <button class="predict-opt" data-opt="C">C. portYIELD_FROM_ISR() switches to the woken task in the middle of the ADC interrupt, so the interrupt&#x27;s stack frame gets mixed up with the task&#x27;s stack</button>
-      <button class="predict-opt" data-opt="D">D. When the queue is full, xQueueSendFromISR() blocks inside the interrupt and stalls the scheduler, so the ISR must check the queue with uxQueueMessagesWaitingFromISR() first</button>
-    </div>
-
-    <div class="predict-result" id="predict-result" role="status" aria-live="polite"></div>
-
-    <div class="predict-leaderboard">
-      // new puzzle every week · <a href="#waitlist">get the write-up in your inbox →</a> · <a href="/challenges/">past challenges →</a>
-    </div>
-    <script>
-    (function () {
-      var CORRECT = "A", RIGHT = "A. Priority 2 is more urgent than configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY (5), so kernel critical sections don't mask the ADC interrupt and it can change the queue and task lists while the kernel is halfway through updating them", WHY = "On Cortex-M, FreeRTOS critical sections only mask interrupts with a priority number of 5 or higher, by writing BASEPRI. The ADC interrupt runs at 2, so it can fire inside a critical section and modify the queue and the kernel's lists while they are half-updated. Any interrupt that calls a FromISR function needs a priority number between 5 and 15.";
-      var opts = document.querySelectorAll('.predict-opt'), result = document.getElementById('predict-result');
-      opts.forEach(function (b) {
-        b.addEventListener('click', function () {
-          var ok = b.dataset.opt === CORRECT;
-          opts.forEach(function (o) { o.disabled = true; if (o.dataset.opt === CORRECT) o.classList.add('correct'); });
-          if (!ok) b.classList.add('wrong');
-          result.textContent = (ok ? '✓ Correct. ' : '✗ Not quite. The answer is ' + RIGHT + '. ') + WHY;
-          result.style.borderColor = ok ? 'var(--green)' : 'var(--red)';
-          result.classList.add('show');
-          if (window.goatcounter && window.goatcounter.count)
-            window.goatcounter.count({ path: 'challenge-7-' + (ok ? 'right' : 'wrong'), event: true });
-        });
-      });
-    })();
-    </script>
-    <!-- CHALLENGE:END -->
   </div>
 </section>
 

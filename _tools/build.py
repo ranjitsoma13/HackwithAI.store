@@ -46,6 +46,21 @@ TECH_TOPICS = ["Computer hardware", "GPUs & NVIDIA", "AI & machine learning", "S
 TOPICS = EMBEDDED_TOPICS + TECH_TOPICS
 
 
+TOPIC_BLURB = {
+    "PCIe & DMA": "Link training, TLPs, flow control, BARs, MSI-X, AER, DMA and the Linux PCI driver model.",
+    "Linux device drivers": "Kernel memory, managed resources, locking and how drivers are really written.",
+    "Interrupts & concurrency": "Top and bottom halves, latency, edge vs level, spinlocks and mutexes.",
+    "Embedded C": "volatile, padding, endianness, integer promotion and other C traps.",
+    "RTOS": "Scheduling, priority inversion and real-time design.",
+    "Computer hardware": "CPUs, motherboards, DDR5, NVMe SSDs, ARM vs x86 and data center servers.",
+    "GPUs & NVIDIA": "GPU architecture, CUDA, Tensor Cores, Blackwell, Rubin, H100 to GB200, RTX 50.",
+    "AI & machine learning": "LLMs, transformers, training vs inference, NPUs, AI chips, agentic AI.",
+    "Semiconductors & chipmaking": "TSMC 2nm, process nodes, EUV, chiplets, CoWoS, HBM4, silicon photonics.",
+    "Interconnects & networking": "PCIe 6.0, NVLink, CXL, NVMe, InfiniBand vs Ethernet, 800G, Thunderbolt 5.",
+    "Emerging tech": "Quantum, photonic and neuromorphic computing, RISC-V, liquid cooling, HPC, edge.",
+}
+
+
 def topic_id(t):
     return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 LEVELS = {"Junior": 0, "Mid": 1, "Senior": 2}
@@ -136,6 +151,30 @@ article th { background:var(--bg2); font-family:'JetBrains Mono',monospace; font
 .qlist .a { color:var(--muted); font-size:.85rem; display:block; margin-top:.2rem; }
 .qlist .lvl { font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--amber); margin-left:.5rem; font-weight:400; }
 .intro { color:var(--muted); }
+.search { width:100%; margin:1.5rem 0 .5rem; background:var(--bg2); border:1px solid var(--border); color:var(--text);
+          font-family:'JetBrains Mono',monospace; font-size:.9rem; padding:.75rem .9rem; }
+.search:focus { outline:none; border-color:var(--cyan); }
+.results { list-style:none; margin-bottom:1rem; }
+.results li { border-top:1px solid var(--border); }
+.results a { display:block; padding:.6rem 0; color:var(--text); text-decoration:none; }
+.results a:hover { color:var(--cyan); }
+.results .t { font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--muted); margin-left:.5rem; }
+.results .none { color:var(--muted); padding:.6rem 0; font-size:.9rem; }
+.tgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1px; padding:1px; margin:1.5rem 0 2rem; }
+.tgrid .tcard { outline:1px solid var(--border); }
+.tcard { background:var(--bg2); padding:1rem 1.1rem; text-decoration:none; display:flex; flex-direction:column; gap:.35rem; }
+.tcard:hover { background:var(--bg3); }
+.tcard .n { font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--text); font-size:.92rem; }
+.tcard .c { font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--amber); }
+.tcard .b { color:var(--muted); font-size:.8rem; line-height:1.5; }
+.tgroup { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--muted); margin:2rem 0 0; }
+.lvlh { font-family:'JetBrains Mono',monospace; font-size:.85rem; color:var(--amber); margin:2rem 0 .25rem; }
+.qlist.compact a { padding:.55rem 0; }
+.qlist.compact .q { font-weight:500; }
+.chiprow { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.75rem; }
+.chiprow a { font-family:'JetBrains Mono',monospace; font-size:.7rem; border:1px solid var(--border); color:var(--muted);
+             padding:.2rem .6rem; text-decoration:none; }
+.chiprow a:hover { color:var(--cyan); border-color:var(--cyan); }
 footer { text-align:center; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted);
          padding:2rem 1rem; border-top:1px solid var(--border); }
 footer a { color:var(--muted); }
@@ -274,7 +313,7 @@ def build_question(q, all_qs):
     related = [r for r in all_qs if r["topic"] == q["topic"] and r is not q]
     related += [r for r in all_qs if r["topic"] != q["topic"]][: max(0, 4 - len(related))]
     rel = "".join(f'<li><a href="/interview/{r["slug"]}/">{esc(r["title"])}</a></li>' for r in related[:5])
-    body = f"""<div class="crumbs"><a href="/">home</a> / <a href="/interview/">interview</a> / {esc(q['topic'].lower())}</div>
+    body = f"""<div class="crumbs"><a href="/">home</a> / <a href="/interview/">interview</a> / <a href="/interview/{topic_id(q['topic'])}/">{esc(q['topic'].lower())}</a></div>
 <article>
   <h1>{esc(q['title'])}</h1>
   <div class="chips"><span class="chip">{esc(q['topic'])}</span><span class="chip level">{esc(q['level'])}</span></div>
@@ -284,7 +323,8 @@ def build_question(q, all_qs):
 </article>
 <section class="related"><h2>$ ls ../related/</h2><ul>{rel}</ul></section>
 {SIGNUP}"""
-    ld = [crumbs_ld([("Home", "/"), ("Interview questions", "/interview/"), (q["title"], path)]),
+    ld = [crumbs_ld([("Home", "/"), ("Interview questions", "/interview/"),
+                     (q["topic"], f"/interview/{topic_id(q['topic'])}/"), (q["title"], path)]),
           {"@context": "https://schema.org", "@type": "Article", "headline": q["title"][:110],
            "description": q["description"], "dateModified": TODAY, "mainEntityOfPage": SITE + path,
            "author": {"@type": "Person", "name": "HackWithAI"}}]
@@ -293,32 +333,130 @@ def build_question(q, all_qs):
     return path, page(title, q["description"], path, body, ld)
 
 
-def build_index(qs):
-    groups = []
+def topic_cards(qs):
+    cards = {}
     for t in TOPICS:
-        items = [q for q in qs if q["topic"] == t]
-        if not items:
-            continue
-        lis = "".join(
-            f'<li><a href="/interview/{q["slug"]}/"><span class="q">{esc(q["title"])}'
-            f'<span class="lvl">{esc(q["level"].lower())}</span></span><span class="a">{esc(q["answer"])}</span></a></li>'
-            for q in items)
-        groups.append(f'<section class="topic" id="{topic_id(t)}"><h2><span class="prompt">$ cd</span> {esc(t)}</h2><ul class="qlist">{lis}</ul></section>')
+        n = sum(1 for q in qs if q["topic"] == t)
+        if n:
+            cards[t] = (f'<a class="tcard" href="/interview/{topic_id(t)}/"><span class="n">{esc(t)}</span>'
+                        f'<span class="c">{n} questions</span><span class="b">{esc(TOPIC_BLURB[t])}</span></a>')
+    emb = "".join(cards[t] for t in EMBEDDED_TOPICS if t in cards)
+    tech = "".join(cards[t] for t in TECH_TOPICS if t in cards)
+    return emb, tech
+
+
+SEARCH_JS = """<script>
+(function () {
+  const box = document.getElementById('qsearch'), out = document.getElementById('qresults');
+  const data = JSON.parse(document.getElementById('qdata').textContent);
+  function run() {
+    const words = box.value.toLowerCase().split(/\\s+/).filter(Boolean);
+    if (!words.length) { out.innerHTML = ''; return; }
+    const hits = data.filter(d => words.every(w => d.k.includes(w))).slice(0, 25);
+    out.innerHTML = hits.length ? hits.map(d => '<li><a href="/interview/' + d.s + '/">' + d.t +
+      '<span class="t">' + d.g + '</span></a></li>').join('') : '<li class="none">No matches. Try another word.</li>';
+  }
+  box.addEventListener('input', run);
+  const q = new URLSearchParams(location.search).get('q');
+  if (q) { box.value = q; run(); }
+})();
+</script>"""
+
+
+def build_index(qs):
+    emb, tech = topic_cards(qs)
+    data = [{"t": esc(q["title"]), "s": q["slug"], "g": esc(q["topic"]),
+             "k": (q["title"] + " " + q["topic"] + " " + q["description"]).lower()} for q in qs]
+    qjson = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     body = f"""<div class="crumbs"><a href="/">home</a> / interview</div>
 <h1>Embedded, hardware &amp; AI interview questions</h1>
-<p class="intro">{len(qs)} questions that come up in embedded, firmware, Linux driver, hardware and AI infrastructure interviews,
-answered the way a senior engineer would answer them: what actually happens in the hardware, the code, and the follow-ups
-interviewers ask next.</p>
-<div class="topics">{" · ".join(f'<a href="#{topic_id(t)}">{esc(t)}</a>' for t in TOPICS if any(q["topic"] == t for q in qs))}</div>
-{''.join(groups)}
+<p class="intro">{len(qs)} questions with real answers: what actually happens in the hardware, the code, and the follow-ups
+interviewers ask next. Search, or pick a topic.</p>
+<input class="search" id="qsearch" type="search" placeholder="search: ltssm, hbm4, nvlink, dma, cuda..." aria-label="Search interview questions" autocomplete="off" />
+<ul class="results" id="qresults" aria-live="polite"></ul>
+<p class="tgroup">$ ls ./embedded/</p>
+<div class="tgrid">{emb}</div>
+<p class="tgroup">$ ls ./hardware-and-ai/</p>
+<div class="tgrid">{tech}</div>
+<script type="application/json" id="qdata">{qjson}</script>
+{SEARCH_JS}
 {SIGNUP}"""
     ld = [crumbs_ld([("Home", "/"), ("Interview questions", "/interview/")]),
           {"@context": "https://schema.org", "@type": "ItemList",
-           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/interview/{q['slug']}/",
-                                "name": q["title"]} for i, q in enumerate(qs)]}]
+           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/interview/{topic_id(t)}/",
+                                "name": f"{t} interview questions"} for i, t in enumerate(TOPICS)]}]
     desc = ("Interview questions with detailed answers: PCIe, DMA, Linux drivers, embedded C, GPUs and CUDA, AI chips, "
             "HBM, semiconductors, NVLink, CXL and data center hardware.")
     return page("Embedded, Hardware & AI Interview Questions (with Answers) | HackWithAI", desc, "/interview/", body, ld)
+
+
+def topic_page(t, qs):
+    items = [q for q in qs if q["topic"] == t]
+    tid = topic_id(t)
+    path = f"/interview/{tid}/"
+    sections = []
+    for lvl in LEVELS:
+        lv = [q for q in items if q["level"] == lvl]
+        if lv:
+            lis = "".join(f'<li><a href="/interview/{q["slug"]}/"><span class="q">{esc(q["title"])}</span></a></li>' for q in lv)
+            sections.append(f'<h2 class="lvlh">{lvl.lower()}</h2><ul class="qlist compact">{lis}</ul>')
+    others = "".join(f'<a href="/interview/{topic_id(o)}/">{esc(o)}</a>' for o in TOPICS
+                     if o != t and any(q["topic"] == o for q in qs))
+    body = f"""<div class="crumbs"><a href="/">home</a> / <a href="/interview/">interview</a> / {esc(t.lower())}</div>
+<h1>{esc(t)} interview questions</h1>
+<p class="intro">{len(items)} questions. {esc(TOPIC_BLURB[t])}</p>
+{''.join(sections)}
+<section class="related"><h2>$ ls ../other-topics/</h2><div class="chiprow">{others}</div></section>
+{SIGNUP}"""
+    ld = [crumbs_ld([("Home", "/"), ("Interview questions", "/interview/"), (t, path)]),
+          {"@context": "https://schema.org", "@type": "ItemList",
+           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/interview/{q['slug']}/",
+                                "name": q["title"]} for i, q in enumerate(items)]}]
+    desc = f"{t} interview questions with detailed answers. {TOPIC_BLURB[t]}"
+    suffix = "Embedded Interview Questions" if t in EMBEDDED_TOPICS else "Tech Interview Questions"
+    return path, page(f"{t} Interview Questions (with Answers) | {suffix}", desc, path, body, ld)
+
+
+def homepage_interview_block(qs):
+    emb, tech = topic_cards(qs)
+    return f"""<!-- INTERVIEW:START (generated by _tools/build.py; edit _content/interview) -->
+<section class="section iq" id="interview">
+  <div class="section-inner">
+    <div class="section-head">
+      <h2 class="section-title"><span class="prompt">$ ls</span> ./interview-questions/</h2>
+      <span class="section-sub">{len(qs)} questions with real answers · <a href="/interview/">see all</a></span>
+    </div>
+    <form class="iq-search" action="/interview/" method="get" role="search">
+      <input name="q" type="search" placeholder="search: ltssm, hbm4, nvlink, dma, cuda..." aria-label="Search interview questions" />
+      <button type="submit">search</button>
+    </form>
+    <p class="iq-group">// embedded &amp; linux</p>
+    <div class="iq-grid">{emb}</div>
+    <p class="iq-group">// hardware, gpus &amp; ai</p>
+    <div class="iq-grid">{tech}</div>
+  </div>
+</section>
+<!-- INTERVIEW:END -->"""
+
+
+def hero_stats_block(qs):
+    n_topics = len({q["topic"] for q in qs})
+    return f"""<!-- HERO-STATS:START (generated by _tools/build.py) -->
+  <div class="hero-stats">
+    <div>
+      <span class="stat-num">{len(qs)}</span>
+      <span class="stat-label">Interview questions</span>
+    </div>
+    <div>
+      <span class="stat-num">{n_topics}</span>
+      <span class="stat-label">Topics</span>
+    </div>
+    <div>
+      <span class="stat-num">15yrs</span>
+      <span class="stat-label">Embedded systems exp.</span>
+    </div>
+  </div>
+  <!-- HERO-STATS:END -->"""
 
 
 # ---------------------------------------------------------------- free prompt samples
@@ -630,7 +768,19 @@ def main():
         (d / "index.html").write_text(doc, encoding="utf-8")
         paths.append(path)
     (OUT / "index.html").write_text(build_index(qs), encoding="utf-8")
-    print(f"interview: {len(qs)} questions")
+    for t in TOPICS:
+        if not any(q["topic"] == t for q in qs):
+            continue
+        if topic_id(t) in slugs:
+            sys.exit(f"topic id {topic_id(t)!r} collides with a question slug")
+        path, doc = topic_page(t, qs)
+        d = ROOT / path.strip("/")
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(doc, encoding="utf-8")
+        paths.append(path)
+    replace_marked(ROOT / "index.html", "INTERVIEW", homepage_interview_block(qs))
+    replace_marked(ROOT / "index.html", "HERO-STATS", hero_stats_block(qs))
+    print(f"interview: {len(qs)} questions, {len(paths) - len(qs)} topic pages")
     write_sitemap(build_challenges() + build_prompts() + paths)
     print("sitemap.xml updated")
 
