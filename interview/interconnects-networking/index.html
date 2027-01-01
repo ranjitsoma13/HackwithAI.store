@@ -142,7 +142,6 @@ div.topics a:hover { text-decoration:underline; }
     <li><a href="/interview/">Interview Qs</a></li>
     <li><a href="/prompts/">Prompt Packs</a></li>
     <li><a href="/#predict">Predict the Bug</a></li>
-    <li><a class="cta" href="#signup">Weekly bug</a></li>
   </ul>
 </nav>
 <main>
@@ -151,38 +150,6 @@ div.topics a:hover { text-decoration:underline; }
 <p class="intro">30 questions. PCIe 6.0, NVLink, CXL, NVMe, InfiniBand vs Ethernet, 800G, Thunderbolt 5.</p>
 <h2 class="lvlh">junior</h2><ul class="qlist compact"><li><a href="/interview/usb-power-delivery-epr/"><span class="q">What is USB Power Delivery, and how does EPR reach 240 W?</span></a></li><li><a href="/interview/single-mode-vs-multimode-fiber/"><span class="q">Single-mode vs multimode fiber - what is the difference?</span></a></li><li><a href="/interview/thunderbolt-5-vs-usb4/"><span class="q">Thunderbolt 5 vs USB4 - what is the difference?</span></a></li></ul><h2 class="lvlh">mid</h2><ul class="qlist compact"><li><a href="/interview/pcie-7-and-8-roadmap/"><span class="q">What comes after PCIe 6.0? PCIe 7.0 and 8.0 explained</span></a></li><li><a href="/interview/nvlink-fusion-and-ualink/"><span class="q">What are NVLink Fusion and UALink?</span></a></li><li><a href="/interview/cxl-device-types/"><span class="q">What are CXL Type 1, Type 2 and Type 3 devices?</span></a></li><li><a href="/interview/nvme-over-fabrics/"><span class="q">What is NVMe over Fabrics (NVMe-oF)?</span></a></li><li><a href="/interview/rdma-and-roce/"><span class="q">What is RDMA, and how does RoCE work?</span></a></li><li><a href="/interview/osfp-vs-qsfp-dd/"><span class="q">OSFP vs QSFP-DD - which optical module form factor?</span></a></li><li><a href="/interview/usb4-tunneling/"><span class="q">How does USB4 tunneling work for PCIe, DisplayPort and USB?</span></a></li><li><a href="/interview/fc-zoning-san/"><span class="q">How does a Fibre Channel SAN work? Fabrics, zoning and LUN masking</span></a></li><li><a href="/interview/iscsi-vs-fc-vs-nvme-of/"><span class="q">iSCSI vs Fibre Channel vs NVMe-oF - which block storage network?</span></a></li><li><a href="/interview/active-copper-and-dac-cables/"><span class="q">DAC vs ACC vs AEC vs AOC - which cable for short data center links?</span></a></li><li><a href="/interview/open-ran/"><span class="q">What is Open RAN?</span></a></li><li><a href="/interview/ntn-satellite-5g/"><span class="q">What are non-terrestrial networks (NTN)? Satellite 5G and direct-to-device explained</span></a></li><li><a href="/interview/pcie-6-vs-pcie-5/"><span class="q">PCIe 6.0 vs PCIe 5.0 - what is the difference?</span></a></li><li><a href="/interview/nvidia-nvlink/"><span class="q">What is NVIDIA NVLink, and how does it compare with PCIe?</span></a></li><li><a href="/interview/nvme-protocol/"><span class="q">How does NVMe work under the hood?</span></a></li><li><a href="/interview/infiniband-vs-ethernet/"><span class="q">InfiniBand vs Ethernet for AI clusters - what is the difference?</span></a></li><li><a href="/interview/fibre-channel/"><span class="q">What is Fibre Channel, and is it still used?</span></a></li><li><a href="/interview/optical-interconnect/"><span class="q">What is an optical interconnect, and when does it replace copper?</span></a></li><li><a href="/interview/5g-advanced-and-6g/"><span class="q">What is 5G-Advanced, and what will 6G bring?</span></a></li></ul><h2 class="lvlh">senior</h2><ul class="qlist compact"><li><a href="/interview/pcie-signal-integrity-at-64gt/"><span class="q">How do signal integrity limits shape PCIe at 64 GT/s and beyond?</span></a></li><li><a href="/interview/nvlink-switch-and-nvl72/"><span class="q">How does an NVL72 rack work? NVLink Switch explained</span></a></li><li><a href="/interview/cxl-latency-numa-tiering/"><span class="q">How do CXL memory latency, NUMA and memory tiering work?</span></a></li><li><a href="/interview/nvme-zns-and-fdp/"><span class="q">What are NVMe Zoned Namespaces (ZNS) and Flexible Data Placement (FDP)?</span></a></li><li><a href="/interview/ultra-ethernet-consortium/"><span class="q">What is the Ultra Ethernet Consortium (UEC)?</span></a></li><li><a href="/interview/pam4-and-serdes-224g/"><span class="q">What is PAM4, and how do 112G and 224G SerDes work?</span></a></li><li><a href="/interview/cxl-memory-expansion/"><span class="q">Why do data centers use CXL memory? Expansion, pooling and tiering explained</span></a></li><li><a href="/interview/ethernet-800g/"><span class="q">What is 800G Ethernet, and how is it built?</span></a></li></ul>
 <section class="related"><h2>$ ls ../other-topics/</h2><div class="chiprow"><a href="/interview/pcie-dma/">PCIe &amp; DMA</a><a href="/interview/linux-device-drivers/">Linux device drivers</a><a href="/interview/interrupts-concurrency/">Interrupts &amp; concurrency</a><a href="/interview/embedded-c/">Embedded C</a><a href="/interview/rtos/">RTOS</a><a href="/interview/computer-hardware/">Computer hardware</a><a href="/interview/gpus-nvidia/">GPUs &amp; NVIDIA</a><a href="/interview/ai-machine-learning/">AI &amp; machine learning</a><a href="/interview/semiconductors-chipmaking/">Semiconductors &amp; chipmaking</a><a href="/interview/emerging-tech/">Emerging tech</a></div></section>
-
-<section class="signup" id="signup">
-  <h2>$ subscribe --weekly-bug</h2>
-  <p>One real embedded or kernel bug every week, with the answer the week after. Good interview practice, and free.</p>
-  <form id="signup-form" novalidate>
-    <input id="signup-email" type="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required />
-    <button type="submit">Send me the bug</button>
-  </form>
-  <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
-</section>
-<script>
-(function () {
-  const ACTION = 'https://app.kit.com/forms/10262468/subscriptions';
-  const form = document.getElementById('signup-form'), input = document.getElementById('signup-email'),
-        msg = document.getElementById('signup-msg');
-  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + c; };
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const email = input.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
-    const btn = form.querySelector('button'); btn.disabled = true;
-    try {
-      const body = new FormData(); body.append('email', email); body.append('email_address', email);
-      await fetch(ACTION, { method: 'POST', body, mode: 'no-cors' });
-      say("✓ You're on the list. Check your inbox to confirm.", 'ok'); form.reset();
-      if (window.goatcounter && window.goatcounter.count)
-        window.goatcounter.count({ path: 'waitlist-signup-interview', event: true });
-    } catch (err) { say('Something went wrong, please try again.', 'err'); }
-    finally { btn.disabled = false; }
-  });
-})();
-</script>
 
 </main>
 <footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/prompts/">free prompts</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>

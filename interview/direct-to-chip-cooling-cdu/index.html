@@ -133,7 +133,7 @@ div.topics { margin:1.25rem 0 0; font-family:'JetBrains Mono',monospace; font-si
 div.topics a { color:var(--cyan); white-space:nowrap; text-decoration:none; }
 div.topics a:hover { text-decoration:underline; }
 </style>
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "Emerging tech", "item": "https://hackwithai.store/interview/emerging-tech/"}, {"@type": "ListItem", "position": 4, "name": "How does direct-to-chip liquid cooling work? Cold plates and CDUs explained", "item": "https://hackwithai.store/interview/direct-to-chip-cooling-cdu/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "How does direct-to-chip liquid cooling work? Cold plates and CDUs explained", "description": "Direct-to-chip liquid cooling explained - cold plates on GPUs and CPUs, secondary coolant loops, coolant distribution units (CDUs) with heat exchangers and pumps, facility water loops, in-row vs in-rack CDUs, single-phase vs two-phase cooling, supply temperatures, leak detection and quick disconnects, and why AI racks above ~40 kW need it.", "dateModified": "2026-12-31", "mainEntityOfPage": "https://hackwithai.store/interview/direct-to-chip-cooling-cdu/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "Emerging tech", "item": "https://hackwithai.store/interview/emerging-tech/"}, {"@type": "ListItem", "position": 4, "name": "How does direct-to-chip liquid cooling work? Cold plates and CDUs explained", "item": "https://hackwithai.store/interview/direct-to-chip-cooling-cdu/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "How does direct-to-chip liquid cooling work? Cold plates and CDUs explained", "description": "Direct-to-chip liquid cooling explained - cold plates on GPUs and CPUs, secondary coolant loops, coolant distribution units (CDUs) with heat exchangers and pumps, facility water loops, in-row vs in-rack CDUs, single-phase vs two-phase cooling, supply temperatures, leak detection and quick disconnects, and why AI racks above ~40 kW need it.", "dateModified": "2027-01-01", "mainEntityOfPage": "https://hackwithai.store/interview/direct-to-chip-cooling-cdu/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
 </head>
 <body>
 <nav>
@@ -142,7 +142,6 @@ div.topics a:hover { text-decoration:underline; }
     <li><a href="/interview/">Interview Qs</a></li>
     <li><a href="/prompts/">Prompt Packs</a></li>
     <li><a href="/#predict">Predict the Bug</a></li>
-    <li><a class="cta" href="#signup">Weekly bug</a></li>
   </ul>
 </nav>
 <main>
@@ -238,38 +237,6 @@ div.topics a:hover { text-decoration:underline; }
   
 </article>
 <section class="related"><h2>$ ls ../related/</h2><ul><li><a href="/interview/edge-computing/">What is edge computing, and how is it different from cloud computing?</a></li><li><a href="/interview/qubits-superposition-entanglement/">What is a qubit? Superposition, entanglement and measurement explained</a></li><li><a href="/interview/pue-data-center-efficiency/">What is PUE, and how is data center efficiency measured?</a></li><li><a href="/interview/open-compute-project/">What is the Open Compute Project (OCP)?</a></li><li><a href="/interview/top500-and-hpl/">What is the TOP500 list, and how does HPL measure supercomputers?</a></li></ul></section>
-
-<section class="signup" id="signup">
-  <h2>$ subscribe --weekly-bug</h2>
-  <p>One real embedded or kernel bug every week, with the answer the week after. Good interview practice, and free.</p>
-  <form id="signup-form" novalidate>
-    <input id="signup-email" type="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required />
-    <button type="submit">Send me the bug</button>
-  </form>
-  <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
-</section>
-<script>
-(function () {
-  const ACTION = 'https://app.kit.com/forms/10262468/subscriptions';
-  const form = document.getElementById('signup-form'), input = document.getElementById('signup-email'),
-        msg = document.getElementById('signup-msg');
-  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + c; };
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const email = input.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
-    const btn = form.querySelector('button'); btn.disabled = true;
-    try {
-      const body = new FormData(); body.append('email', email); body.append('email_address', email);
-      await fetch(ACTION, { method: 'POST', body, mode: 'no-cors' });
-      say("✓ You're on the list. Check your inbox to confirm.", 'ok'); form.reset();
-      if (window.goatcounter && window.goatcounter.count)
-        window.goatcounter.count({ path: 'waitlist-signup-interview', event: true });
-    } catch (err) { say('Something went wrong, please try again.', 'err'); }
-    finally { btn.disabled = false; }
-  });
-})();
-</script>
 
 </main>
 <footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/prompts/">free prompts</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>

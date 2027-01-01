@@ -133,7 +133,7 @@ div.topics { margin:1.25rem 0 0; font-family:'JetBrains Mono',monospace; font-si
 div.topics a { color:var(--cyan); white-space:nowrap; text-decoration:none; }
 div.topics a:hover { text-decoration:underline; }
 </style>
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "Embedded C", "item": "https://hackwithai.store/interview/embedded-c/"}, {"@type": "ListItem", "position": 4, "name": "What is struct padding, and how do you control it?", "item": "https://hackwithai.store/interview/struct-padding-alignment/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "What is struct padding, and how do you control it?", "description": "C struct padding and alignment explained - why sizeof is bigger than you expect, how to reorder members, when to use __attribute__((packed)), and safe struct layouts for hardware and wire formats.", "dateModified": "2026-12-31", "mainEntityOfPage": "https://hackwithai.store/interview/struct-padding-alignment/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hackwithai.store/"}, {"@type": "ListItem", "position": 2, "name": "Interview questions", "item": "https://hackwithai.store/interview/"}, {"@type": "ListItem", "position": 3, "name": "Embedded C", "item": "https://hackwithai.store/interview/embedded-c/"}, {"@type": "ListItem", "position": 4, "name": "What is struct padding, and how do you control it?", "item": "https://hackwithai.store/interview/struct-padding-alignment/"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "What is struct padding, and how do you control it?", "description": "C struct padding and alignment explained - why sizeof is bigger than you expect, how to reorder members, when to use __attribute__((packed)), and safe struct layouts for hardware and wire formats.", "dateModified": "2027-01-01", "mainEntityOfPage": "https://hackwithai.store/interview/struct-padding-alignment/", "author": {"@type": "Person", "name": "HackWithAI"}}]</script>
 </head>
 <body>
 <nav>
@@ -142,7 +142,6 @@ div.topics a:hover { text-decoration:underline; }
     <li><a href="/interview/">Interview Qs</a></li>
     <li><a href="/prompts/">Prompt Packs</a></li>
     <li><a href="/#predict">Predict the Bug</a></li>
-    <li><a class="cta" href="#signup">Weekly bug</a></li>
   </ul>
 </nav>
 <main>
@@ -208,38 +207,6 @@ _Static_assert(sizeof(struct regs) == 0x14, &quot;size&quot;);
   
 </article>
 <section class="related"><h2>$ ls ../related/</h2><ul><li><a href="/interview/endianness/">What is endianness, and how do you write endian-safe code?</a></li><li><a href="/interview/integer-promotion-pitfalls/">What will this C code print? Integer promotion and signed/unsigned pitfalls</a></li><li><a href="/interview/pcie-bar-mmio/">What is a PCIe BAR and how does a Linux driver access it?</a></li><li><a href="/interview/pcie-protocol-layers/">What are the three layers of the PCIe protocol stack?</a></li></ul></section>
-
-<section class="signup" id="signup">
-  <h2>$ subscribe --weekly-bug</h2>
-  <p>One real embedded or kernel bug every week, with the answer the week after. Good interview practice, and free.</p>
-  <form id="signup-form" novalidate>
-    <input id="signup-email" type="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required />
-    <button type="submit">Send me the bug</button>
-  </form>
-  <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
-</section>
-<script>
-(function () {
-  const ACTION = 'https://app.kit.com/forms/10262468/subscriptions';
-  const form = document.getElementById('signup-form'), input = document.getElementById('signup-email'),
-        msg = document.getElementById('signup-msg');
-  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + c; };
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const email = input.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
-    const btn = form.querySelector('button'); btn.disabled = true;
-    try {
-      const body = new FormData(); body.append('email', email); body.append('email_address', email);
-      await fetch(ACTION, { method: 'POST', body, mode: 'no-cors' });
-      say("✓ You're on the list. Check your inbox to confirm.", 'ok'); form.reset();
-      if (window.goatcounter && window.goatcounter.count)
-        window.goatcounter.count({ path: 'waitlist-signup-interview', event: true });
-    } catch (err) { say('Something went wrong, please try again.', 'err'); }
-    finally { btn.disabled = false; }
-  });
-})();
-</script>
 
 </main>
 <footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/prompts/">free prompts</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>

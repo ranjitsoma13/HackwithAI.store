@@ -142,7 +142,6 @@ div.topics a:hover { text-decoration:underline; }
     <li><a href="/interview/">Interview Qs</a></li>
     <li><a href="/prompts/">Prompt Packs</a></li>
     <li><a href="/#predict">Predict the Bug</a></li>
-    <li><a class="cta" href="#signup">Weekly bug</a></li>
   </ul>
 </nav>
 <main>
@@ -150,38 +149,6 @@ div.topics a:hover { text-decoration:underline; }
 <h1>Predict the Bug: past challenges</h1>
 <p class="intro">A real embedded or Linux kernel bug every week. Each one has the code, four options and a full write-up of the fix.</p>
 <section class="topic"><ul class="qlist"><li><a href="/#predict"><span class="q">Week #8: Runtime PM sensor read - why does the first read after idle fail?<span class="lvl">this week</span></span><span class="a">Power management</span></a></li><li><a href="/challenges/week-7/"><span class="q">Week #7: FreeRTOS ADC interrupt - why does the scheduler crash after hours?</span><span class="a">RTOS · answer and write-up</span></a></li><li><a href="/challenges/week-6/"><span class="q">Week #6: Cortex-M7 UART DMA - why do unrelated variables get corrupted?</span><span class="a">Memory &amp; caches · answer and write-up</span></a></li><li><a href="/challenges/week-5/"><span class="q">Week #5: I2C bus timeout - why does recovery sometimes hang?</span><span class="a">Embedded C · answer and write-up</span></a></li><li><a href="/challenges/week-4/"><span class="q">Week #4: Driver stats lock - why does this hang under load?</span><span class="a">Linux device drivers · answer and write-up</span></a></li><li><a href="/challenges/week-3/"><span class="q">Week #3: PCIe DMA transfer - what&#x27;s wrong?</span><span class="a">PCIe &amp; DMA · answer and write-up</span></a></li></ul></section>
-
-<section class="signup" id="signup">
-  <h2>$ subscribe --weekly-bug</h2>
-  <p>One real embedded or kernel bug every week, with the answer the week after. Good interview practice, and free.</p>
-  <form id="signup-form" novalidate>
-    <input id="signup-email" type="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required />
-    <button type="submit">Send me the bug</button>
-  </form>
-  <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
-</section>
-<script>
-(function () {
-  const ACTION = 'https://app.kit.com/forms/10262468/subscriptions';
-  const form = document.getElementById('signup-form'), input = document.getElementById('signup-email'),
-        msg = document.getElementById('signup-msg');
-  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + c; };
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const email = input.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
-    const btn = form.querySelector('button'); btn.disabled = true;
-    try {
-      const body = new FormData(); body.append('email', email); body.append('email_address', email);
-      await fetch(ACTION, { method: 'POST', body, mode: 'no-cors' });
-      say("✓ You're on the list. Check your inbox to confirm.", 'ok'); form.reset();
-      if (window.goatcounter && window.goatcounter.count)
-        window.goatcounter.count({ path: 'waitlist-signup-interview', event: true });
-    } catch (err) { say('Something went wrong, please try again.', 'err'); }
-    finally { btn.disabled = false; }
-  });
-})();
-</script>
 
 </main>
 <footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/prompts/">free prompts</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>

@@ -142,7 +142,6 @@ div.topics a:hover { text-decoration:underline; }
     <li><a href="/interview/">Interview Qs</a></li>
     <li><a href="/prompts/" aria-current="page">Prompt Packs</a></li>
     <li><a href="/#predict">Predict the Bug</a></li>
-    <li><a class="cta" href="#signup">Weekly bug</a></li>
   </ul>
 </nav>
 <main>
@@ -152,38 +151,6 @@ div.topics a:hover { text-decoration:underline; }
 reason from your logs, registers and code instead of giving generic advice. 32 free prompts from
 8 packs.</p>
 <section class="topic"><ul class="qlist"><li><a href="/prompts/pcie-dma/"><span class="q">PCIe &amp; DMA Debugging Toolkit<span class="lvl">4 free · 30 in full pack</span></span><span class="a">Free PCIe and DMA debugging prompts for ChatGPT, Claude and other AI tools: link training at the wrong speed, decoding AER errors, MMIO reads returning 0xFFFFFFFF, and DMA data corruption.</span></a></li><li><a href="/prompts/gpio-irq/"><span class="q">GPIO &amp; Interrupt Debugging Pack<span class="lvl">4 free · 25 in full pack</span></span><span class="a">Free GPIO and interrupt debugging prompts for AI tools: a GPIO that won&#x27;t change state, an interrupt that never fires, interrupt storms, and ISR vs process-context races.</span></a></li><li><a href="/prompts/linux-kernel/"><span class="q">Linux Kernel Debugging Prompts<span class="lvl">4 free · 28 in full pack</span></span><span class="a">Free Linux kernel debugging prompts for AI tools: decode a kernel oops, read a KASAN report, understand a lockdep splat, and build an ftrace session for your problem.</span></a></li><li><a href="/prompts/linux-setup/"><span class="q">Linux Setup &amp; Config Pack<span class="lvl">4 free · 20 in full pack</span></span><span class="a">Free Linux setup prompts for AI tools: write a systemd service, debug a failing service, diagnose network problems, and harden SSH.</span></a></li><li><a href="/prompts/c-code-review/"><span class="q">AI-Assisted Code Review for Embedded C/C++<span class="lvl">4 free · 22 in full pack</span></span><span class="a">Free AI code review prompts for embedded C and C++: full function review, buffer overflow hunting, integer overflow and conversion bugs, and data shared between an ISR and the main loop.</span></a></li><li><a href="/prompts/tech-writing/"><span class="q">Technical Writing &amp; Documentation<span class="lvl">4 free · 20 in full pack</span></span><span class="a">Free technical writing prompts for AI tools: turn rough notes into a design doc, write a README people read, write a post-mortem, and explain a technical issue to non-technical stakeholders.</span></a></li><li><a href="/prompts/ai-chef/"><span class="q">AI Chef: Indian Kitchen Pack<span class="lvl">4 free · 15 in full pack</span></span><span class="a">Free AI cooking prompts for Indian kitchens: plan a week of meals, cook with what&#x27;s in the fridge, substitute missing ingredients, and rescue a dish that went wrong.</span></a></li><li><a href="/prompts/prompt-eng/"><span class="q">Prompt Engineering Fundamentals<span class="lvl">4 free · 25 in full pack</span></span><span class="a">Free prompt engineering prompts: upgrade a weak prompt, have the AI interview you to build a prompt, reduce hallucinations, and a reusable debugging prompt template.</span></a></li></ul></section>
-
-<section class="signup" id="signup">
-  <h2>$ subscribe --weekly-bug</h2>
-  <p>One real embedded or kernel bug every week, with the answer the week after. Good interview practice, and free.</p>
-  <form id="signup-form" novalidate>
-    <input id="signup-email" type="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required />
-    <button type="submit">Send me the bug</button>
-  </form>
-  <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
-</section>
-<script>
-(function () {
-  const ACTION = 'https://app.kit.com/forms/10262468/subscriptions';
-  const form = document.getElementById('signup-form'), input = document.getElementById('signup-email'),
-        msg = document.getElementById('signup-msg');
-  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + c; };
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const email = input.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
-    const btn = form.querySelector('button'); btn.disabled = true;
-    try {
-      const body = new FormData(); body.append('email', email); body.append('email_address', email);
-      await fetch(ACTION, { method: 'POST', body, mode: 'no-cors' });
-      say("✓ You're on the list. Check your inbox to confirm.", 'ok'); form.reset();
-      if (window.goatcounter && window.goatcounter.count)
-        window.goatcounter.count({ path: 'waitlist-signup-interview', event: true });
-    } catch (err) { say('Something went wrong, please try again.', 'err'); }
-    finally { btn.disabled = false; }
-  });
-})();
-</script>
 
 </main>
 <footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/prompts/">free prompts</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>

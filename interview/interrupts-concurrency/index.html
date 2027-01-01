@@ -142,7 +142,6 @@ div.topics a:hover { text-decoration:underline; }
     <li><a href="/interview/">Interview Qs</a></li>
     <li><a href="/prompts/">Prompt Packs</a></li>
     <li><a href="/#predict">Predict the Bug</a></li>
-    <li><a class="cta" href="#signup">Weekly bug</a></li>
   </ul>
 </nav>
 <main>
@@ -151,38 +150,6 @@ div.topics a:hover { text-decoration:underline; }
 <p class="intro">4 questions. Top and bottom halves, latency, edge vs level, spinlocks and mutexes.</p>
 <h2 class="lvlh">junior</h2><ul class="qlist compact"><li><a href="/interview/volatile-keyword/"><span class="q">What does volatile do in C, and what does it not do?</span></a></li><li><a href="/interview/edge-vs-level-interrupts/"><span class="q">Edge-triggered vs level-triggered interrupts - what is the difference?</span></a></li></ul><h2 class="lvlh">mid</h2><ul class="qlist compact"><li><a href="/interview/interrupt-latency/"><span class="q">What contributes to interrupt latency, and how do you measure and reduce it?</span></a></li></ul><h2 class="lvlh">senior</h2><ul class="qlist compact"><li><a href="/interview/memory-barriers-dma-wmb/"><span class="q">Why do drivers need memory barriers like wmb() and dma_wmb()?</span></a></li></ul>
 <section class="related"><h2>$ ls ../other-topics/</h2><div class="chiprow"><a href="/interview/pcie-dma/">PCIe &amp; DMA</a><a href="/interview/linux-device-drivers/">Linux device drivers</a><a href="/interview/embedded-c/">Embedded C</a><a href="/interview/rtos/">RTOS</a><a href="/interview/computer-hardware/">Computer hardware</a><a href="/interview/gpus-nvidia/">GPUs &amp; NVIDIA</a><a href="/interview/ai-machine-learning/">AI &amp; machine learning</a><a href="/interview/semiconductors-chipmaking/">Semiconductors &amp; chipmaking</a><a href="/interview/interconnects-networking/">Interconnects &amp; networking</a><a href="/interview/emerging-tech/">Emerging tech</a></div></section>
-
-<section class="signup" id="signup">
-  <h2>$ subscribe --weekly-bug</h2>
-  <p>One real embedded or kernel bug every week, with the answer the week after. Good interview practice, and free.</p>
-  <form id="signup-form" novalidate>
-    <input id="signup-email" type="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required />
-    <button type="submit">Send me the bug</button>
-  </form>
-  <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
-</section>
-<script>
-(function () {
-  const ACTION = 'https://app.kit.com/forms/10262468/subscriptions';
-  const form = document.getElementById('signup-form'), input = document.getElementById('signup-email'),
-        msg = document.getElementById('signup-msg');
-  const say = (t, c) => { msg.textContent = t; msg.className = 'msg ' + c; };
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const email = input.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
-    const btn = form.querySelector('button'); btn.disabled = true;
-    try {
-      const body = new FormData(); body.append('email', email); body.append('email_address', email);
-      await fetch(ACTION, { method: 'POST', body, mode: 'no-cors' });
-      say("✓ You're on the list. Check your inbox to confirm.", 'ok'); form.reset();
-      if (window.goatcounter && window.goatcounter.count)
-        window.goatcounter.count({ path: 'waitlist-signup-interview', event: true });
-    } catch (err) { say('Something went wrong, please try again.', 'err'); }
-    finally { btn.disabled = false; }
-  });
-})();
-</script>
 
 </main>
 <footer><a href="/">hackwithai.store</a> · <a href="/interview/">interview questions</a> · <a href="/prompts/">free prompts</a> · <a href="/challenges/">past challenges</a> · built by an engineer · Bay Area</footer>
