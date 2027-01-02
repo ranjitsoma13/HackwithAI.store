@@ -191,11 +191,11 @@ div.topics a:hover { text-decoration:underline; }
 # Where people can watch the videos. Paste a full profile URL; empty ones are hidden,
 # and if all are empty no "watch" section appears anywhere.
 SOCIAL = [
-    ("YouTube",   ""),
-    ("TikTok",    ""),
-    ("Instagram", ""),
-    ("Threads",   ""),
-    ("X",         ""),
+    ("YouTube",   "https://www.youtube.com/@hackwithai_dev"),
+    ("TikTok",    "https://www.tiktok.com/@hackwithai_dev"),
+    ("Instagram", "https://www.instagram.com/hackwithai_dev/"),
+    ("Threads",   "https://www.threads.com/@hackwithai_dev"),
+    ("X",         "https://x.com/hackwithai_dev"),
 ]
 
 
