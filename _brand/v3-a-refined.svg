@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<style>@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;800&amp;display=block');
+text{font-family:'JetBrains Mono',monospace;font-weight:800;}</style>
+<rect width="1024" height="1024" fill="#0D1117"/><text x="512" y="420" font-size="232" font-weight="800" text-anchor="middle" dominant-baseline="central"><tspan fill="#00D4FF">&gt;</tspan><tspan fill="#E6EDF3">hack</tspan></text>
+<text x="512" y="640" font-size="232" font-weight="800" text-anchor="middle" dominant-baseline="central"><tspan fill="#8B949E">w/</tspan><tspan fill="#00D4FF">ai</tspan><tspan fill="#F5A623">_</tspan></text>
+</svg>

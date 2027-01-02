@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<style>@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;800&amp;display=block');
+text{font-family:'JetBrains Mono',monospace;font-weight:800;}</style>
+<defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0f2a33"/><stop offset="1" stop-color="#0D1117"/></radialGradient></defs><rect width="1024" height="1024" fill="url(#g)"/><circle cx="512" cy="512" r="440" fill="none" stroke="#00D4FF" stroke-width="14" opacity=".55"/><text x="512" y="420" font-size="220" font-weight="800" text-anchor="middle" dominant-baseline="central"><tspan fill="#F5A623">&gt;</tspan><tspan fill="#E6EDF3">hack</tspan></text>
+<text x="512" y="640" font-size="220" font-weight="800" text-anchor="middle" dominant-baseline="central"><tspan fill="#E6EDF3">w/</tspan><tspan fill="#00D4FF">ai</tspan><tspan fill="#F5A623">_</tspan></text>
+</svg>
