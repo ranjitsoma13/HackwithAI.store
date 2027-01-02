@@ -4,10 +4,19 @@
     python3 _tools/make_video.py kv-cache            # uses _content/videos/kv-cache.md if present
     python3 _tools/make_video.py kv-cache --music path/to/track.mp3
     python3 _tools/make_video.py kv-cache --synth    # add the built-in original synth loop
+    python3 _tools/make_video.py kv-cache --voice --synth   # + Kokoro voiceover (free, offline)
 
 Output goes to _videos/<slug>/ (not published; folders starting with _ are skipped by the site):
     <slug>.mp4         silent, for adding music inside TikTok / Instagram / YouTube
-    <slug>-music.mp4   with --music or --synth
+    <slug>-voice.mp4   with --voice: narration only, add music in the app
+    <slug>-music.mp4   with --music or --synth (narration + ducked music if --voice)
+
+Voiceover needs Kokoro in its own virtual environment (one-time setup):
+    python3 -m venv --system-site-packages ~/.venvs/kokoro
+    ~/.venvs/kokoro/bin/pip install "kokoro>=0.9" soundfile
+Override the location with KOKORO_PY=/path/to/python. Spoken wording can be tuned per video
+with say_hook / say_points / say_visual / say_formula / say_end in _content/videos/<slug>.md,
+and pronunciation fixes go in the SAY list.
 
 Scenes: hook question -> key points one by one -> a table or code block from the page
 -> optional formula -> end card with the site and handle. Rendering uses headless Chrome
@@ -15,6 +24,7 @@ for each frame and ffmpeg for the cuts, fades and progress bar.
 """
 import argparse
 import html
+import os
 import pathlib
 import re
 import shutil
@@ -28,6 +38,8 @@ V_SRC = ROOT / "_content" / "videos"
 OUT = ROOT / "_videos"
 W, H, FPS = 1080, 1920, 30
 FADE = 0.35
+LOUD = "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100"  # typical loudness for TikTok / Reels / Shorts
+KOKORO_PY = os.environ.get("KOKORO_PY", str(pathlib.Path.home() / ".venvs/kokoro/bin/python"))
 CHROME = shutil.which("google-chrome") or shutil.which("chromium") or "google-chrome"
 
 
@@ -150,6 +162,27 @@ def hook_html(text):
     return " ".join(html.escape(w) for w in words[:-k]) + ' <span class="c">' + " ".join(html.escape(w) for w in words[-k:]) + "</span>"
 
 
+# How words are spoken. Kokoro reads most acronyms letter by letter (GPU, DMA, FP16);
+# add entries here for anything it mispronounces or skips. Regex -> replacement.
+SAY = [
+    (r"hackwithai\.store", "hack with A I dot store"),
+    (r"@hackwithai_dev", "at hack with A I dev"),
+    (r"\bPCIe\b", "P C I E"),
+    (r"\b(\d+)\s*GB\b", r"\1 gigabytes"), (r"\b(\d+)\s*MB\b", r"\1 megabytes"), (r"\b(\d+)\s*KB\b", r"\1 kilobytes"),
+    (r"\b(\d+)K\b", r"\1 K"),
+    (r"\be\.g\.", "for example"), (r"\bi\.e\.", "that is"), (r"\bvs\.?(?=\s)", "versus"),
+    (r"(?<=\w)_(?=\w)", " "), ("×", " times "), ("=", " equals "), ("~", "about "), ("→", ", "), ("·", ","),
+    ("&", " and "), (r"\+", " plus "), ("`", ""), (r"\*\*", ""), ("’", "'"),
+]
+
+
+def say(text):
+    for pat, rep in SAY:
+        text = re.sub(pat, rep, text)
+    text = re.sub(r"\s+([,.?!])", r"\1", re.sub(r"\s+", " ", text)).strip()
+    return text + "." if text and text[-1] not in ".?!" else text
+
+
 def scenes(meta, body, script):
     hook = script.get("hook") or meta["title"]
     pts = script.get("points") or auto_points(meta["answer"])
@@ -157,7 +190,7 @@ def scenes(meta, body, script):
         pts = [pts]
     out = []
     # 1. hook
-    out.append(("hook", 3.2, page(f'<div class="main"><div class="label">// interview question</div>'
+    out.append(("hook", 3.2, say(script.get("say_hook") or hook), page(f'<div class="main"><div class="label">// interview question</div>'
                                   f'<div class="hook">{hook_html(hook)}</div>'
                                   f'<div class="sub">Here’s the answer ↓</div></div>', meta)))
     # 2. points, revealed one by one
@@ -167,7 +200,9 @@ def scenes(meta, body, script):
             cls = "new" if j == i else ("on" if j < i else "hide")
             lis.append(f'<li class="{cls}">{inline(p)}</li>')
         secs = max(3.2, min(5.0, len(pts[i].split()) * 0.33 + 0.6))
-        out.append((f"point{i+1}", secs, page(f'<div class="main"><ul class="pts">{"".join(lis)}</ul></div>', meta)))
+        sp = script.get("say_points")
+        line = sp[i] if isinstance(sp, list) and i < len(sp) else pts[i]
+        out.append((f"point{i+1}", secs, say(line), page(f'<div class="main"><ul class="pts">{"".join(lis)}</ul></div>', meta)))
     # 3. visual from the page
     vis = script.get("visual", "table 1")
     kind, _, n = vis.partition(" ")
@@ -179,27 +214,27 @@ def scenes(meta, body, script):
             head = "".join(f"<th>{inline(c)}</th>" for c in rows[0])
             trs = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rows[1:])
             heading = ""
-            m = re.search(r"##\s+([^\n]+)\n+(?:[^\n]*\n)*?\|", body)
-            heads = re.findall(r"^##\s+(.+)$", body, re.M)
             # find the heading just before this table
             pos = [mm.start() for mm in re.finditer(r"((?:^\|.*\|\s*\n)+)", body + "\n", re.M)]
             if n < len(pos):
                 before = [h for h in re.finditer(r"^##\s+(.+)$", body, re.M) if h.start() < pos[n]]
                 if before:
                     heading = before[-1].group(1)
-            out.append(("visual", 6.5, page(f'<div class="main"><div class="title2"><span class="c">$</span> {inline(heading)}</div>'
+            out.append(("visual", 6.5, say(script.get("say_visual") or (f"{heading}, at a glance." if heading else "")),
+                        page(f'<div class="main"><div class="title2"><span class="c">$</span> {inline(heading)}</div>'
                                             f'<table><tr>{head}</tr>{trs}</table></div>', meta)))
     elif kind == "code":
         cs = code_blocks(body)
         if len(cs) > n:
-            out.append(("visual", 6.5, page(f'<div class="main"><pre>{html.escape(cs[n].rstrip())}</pre></div>', meta)))
+            out.append(("visual", 6.5, say(script.get("say_visual") or ""), page(f'<div class="main"><pre>{html.escape(cs[n].rstrip())}</pre></div>', meta)))
     # 4. optional formula
     if script.get("formula"):
         note = f'<div class="note">{inline(script["formula_note"])}</div>' if script.get("formula_note") else ""
-        out.append(("formula", 5.0, page(f'<div class="main"><div class="title2"><span class="c">$</span> the formula</div>'
+        spoken = script.get("say_formula") or ("The formula. " + script["formula"] + ". " + script.get("formula_note", ""))
+        out.append(("formula", 5.0, say(spoken), page(f'<div class="main"><div class="title2"><span class="c">$</span> the formula</div>'
                                          f'<div class="formula">{inline(script["formula"])}</div>{note}</div>', meta)))
     # 5. end card
-    out.append(("end", 4.5, page(f'<div class="main end"><div class="big"><span class="c">&gt;</span>hack<br>'
+    out.append(("end", 4.5, say(script.get("say_end") or "Get the full answer, and hundreds more interview questions, free at hackwithai.store"), page(f'<div class="main end"><div class="big"><span class="c">&gt;</span>hack<br>'
                                  f'<span class="m">w/</span><span class="c">ai</span><span class="a">_</span></div>'
                                  f'<div class="l1">Full answer + hundreds more<br>interview questions, free</div>'
                                  f'<div class="url">hackwithai.store</div><div class="h">@hackwithai_dev</div></div>', meta, show_top=False)))
@@ -265,44 +300,110 @@ def synth_loop(path, seconds, bpm=112):
         w.writeframes(data.tobytes())
 
 
-def build(slug, music=None, synth=False):
+def read_wav(path):
+    import numpy as np
+    with wave.open(str(path)) as w:
+        return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768, w.getframerate()
+
+
+def write_wav(path, data, sr):
+    import numpy as np
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes((np.clip(data, -1, 1) * 32767).astype(np.int16).tobytes())
+
+
+def narrate(sc, voice, speed, folder):
+    """Speak each scene's line with Kokoro; return {scene name: wav path}."""
+    import json
+    lines = [[name, text] for name, _, text, _ in sc if text]
+    if folder.exists():
+        shutil.rmtree(folder)
+    if not pathlib.Path(KOKORO_PY).exists():
+        sys.exit(f"Kokoro not found at {KOKORO_PY}. Set KOKORO_PY or see _tools/tts.py.")
+    subprocess.run([KOKORO_PY, str(ROOT / "_tools" / "tts.py"), voice, str(speed), str(folder)],
+                   input=json.dumps(lines), text=True, check=True, stdout=subprocess.DEVNULL)
+    return {name: folder / f"{name}.wav" for name, _ in lines}
+
+
+def build(slug, music=None, synth=False, voice=None, speed=1.1):
+    import numpy as np
     meta, body = find_question(slug)
     sp = V_SRC / f"{slug}.md"
     script = front_matter(sp.read_text(encoding="utf-8"))[0] if sp.exists() else {}
-    work = OUT / slug / "frames"
+    base = OUT / slug
+    work = base / "frames"
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True)
     sc = scenes(meta, body, script)
-    for i, (name, _, doc) in enumerate(sc):
+    # voiceover first, so each scene can stay up as long as its line takes to say
+    clips = {}
+    if voice:
+        clips = narrate(sc, voice, speed, base / "voice")
+        timed = []
+        for name, secs, text, doc in sc:
+            if name in clips:
+                a, sr = read_wav(clips[name])
+                lead = 0.25 if name == "hook" else 0.2 + FADE
+                floor = {"visual": 5.5, "formula": 4.5, "end": 4.0}.get(name, 2.6)  # time to read tables
+                secs = max(floor, lead + len(a) / sr + 0.45)
+            timed.append((name, secs, text, doc))
+        sc = timed
+    for i, (name, _, _, doc) in enumerate(sc):
         render_png(doc, work / f"{i:02d}-{name}.png")
     # ffmpeg: one input per scene, crossfade chain, progress bar
     args = ["ffmpeg", "-y", "-loglevel", "error"]
-    for i, (name, secs, _) in enumerate(sc):
+    for i, (name, secs, _, _) in enumerate(sc):
         args += ["-loop", "1", "-t", f"{secs + FADE:.2f}", "-framerate", str(FPS), "-i", str(work / f"{i:02d}-{name}.png")]
-    total = sum(s for _, s, _ in sc) + FADE
-    fc, prev, offset = [], "0:v", 0.0
+    total = sum(s for _, s, _, _ in sc) + FADE
+    fc, prev, offset, starts = [], "0:v", 0.0, [0.0]
     for i in range(1, len(sc)):
         offset += sc[i - 1][1]
+        starts.append(offset)
         kind = "fade" if sc[i][0].startswith("point") and sc[i - 1][0].startswith("point") else "smoothup"
         fc.append(f"[{prev}][{i}:v]xfade=transition={kind}:duration={FADE}:offset={offset:.2f}[v{i}]")
         prev = f"v{i}"
     fc.append(f"[{prev}]format=yuv420p,drawbox=x=0:y=0:w='iw*t/{total:.2f}':h=10:color=0x00D4FF@0.9:t=fill[out]")
-    silent = OUT / slug / f"{slug}.mp4"
+    silent = base / f"{slug}.mp4"
     subprocess.run(args + ["-filter_complex", ";".join(fc), "-map", "[out]", "-r", str(FPS),
                            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-movflags", "+faststart",
                            "-t", f"{total:.2f}", str(silent)], check=True)
     result = [silent]
+    aac = ["-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.2f}"]
+    vtrack = None
+    if clips:
+        sr = 24000
+        track = np.zeros(int((total + 1) * sr), dtype=np.float32)
+        for (name, _, _, _), st in zip(sc, starts):
+            if name in clips:
+                a, _ = read_wav(clips[name])
+                i = int((st + (0.25 if name == "hook" else 0.2 + FADE)) * sr)
+                track[i:i + len(a)] += a
+        vtrack = base / "voice.wav"
+        write_wav(vtrack, track / max(0.01, np.abs(track).max()) * 0.9, sr)
+        withv = base / f"{slug}-voice.mp4"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(vtrack),
+                        "-filter_complex", f"[1:a]aresample=44100,{LOUD}[a]"] + aac + [str(withv)], check=True)
+        result.append(withv)
     if synth and not music:
-        music = OUT / slug / "synth.wav"
+        music = base / "synth.wav"
         synth_loop(music, total)
     if music:
-        withm = OUT / slug / f"{slug}-music.mp4"
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(music),
-                        "-filter_complex", f"[1:a]atrim=0:{total:.2f},afade=t=out:st={max(0, total - 1.5):.2f}:d=1.5,volume=0.9[a]",
-                        "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(withm)], check=True)
+        withm = base / f"{slug}-music.mp4"
+        mus = f"[1:a]aresample=44100,atrim=0:{total:.2f},afade=t=out:st={max(0, total - 1.5):.2f}:d=1.5"
+        if vtrack:
+            # music sits under the voice and ducks further while it speaks
+            f = (f"{mus},volume=0.35[m];[2:a]aresample=44100,asplit=2[v1][v2];"
+                 f"[m][v1]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350[md];"
+                 f"[md][v2]amix=inputs=2:normalize=0,{LOUD}[a]")
+            inputs = ["-i", str(music), "-i", str(vtrack)]
+        else:
+            f, inputs = f"{mus},volume=0.9[a]", ["-i", str(music)]
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent)] + inputs +
+                       ["-filter_complex", f] + aac + [str(withm)], check=True)
         result.append(withm)
-    print(f"{slug}: {len(sc)} scenes, {total:.1f}s")
+    print(f"{slug}: {len(sc)} scenes, {total:.1f}s" + (f", voice {voice}" if voice else ""))
     for r in result:
         print("  ", r.relative_to(ROOT))
     return result
@@ -313,6 +414,9 @@ if __name__ == "__main__":
     ap.add_argument("slugs", nargs="+")
     ap.add_argument("--music", help="audio file you have the rights to use")
     ap.add_argument("--synth", action="store_true", help="add the built-in original synth loop")
+    ap.add_argument("--voice", nargs="?", const="af_heart", metavar="NAME",
+                    help="add a Kokoro voiceover (default voice af_heart; e.g. am_michael, bf_emma)")
+    ap.add_argument("--speed", type=float, default=1.1, help="voice speed (default 1.1)")
     a = ap.parse_args()
     for s in a.slugs:
-        build(s, a.music, a.synth)
+        build(s, a.music, a.synth, a.voice, a.speed)
